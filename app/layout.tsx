@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import "@/registry/default/tokens/tokens.css";
+import { site, siteOrigin } from "./site";
+import "./globals.css";
+
+const still = "/social/og-image.png";
+const gif = "/social/og-animated.gif";
+const poster = "/social/og-animated-poster.png";
+const alt =
+  "WizardCN, with a cracked burgundy wax seal on a parchment envelope.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
+  title: site.title,
+  description: site.description,
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    type: "website",
+    siteName: site.name,
+    images: [
+      { url: still, width: 1200, height: 630, type: "image/png", alt },
+      { url: gif, width: 1200, height: 630, type: "image/gif", alt },
+    ],
+    videos: [
+      {
+        url: `${siteOrigin}/social/og-animated.mp4`,
+        width: 1200,
+        height: 630,
+        type: "video/mp4",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [{ url: poster, alt }],
+  },
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}

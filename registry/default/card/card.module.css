@@ -1,0 +1,106 @@
+.card {
+  --_card-padding: var(--wz-space-6);
+  --_card-gap: var(--wz-space-5);
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: var(--_card-gap);
+  min-inline-size: 0;
+  padding: var(--_card-padding);
+  border: 1px solid var(--wz-border);
+  border-radius: var(--wz-radius-panel);
+  background: var(--wz-surface);
+  color: var(--wz-text);
+  box-shadow: var(--wz-shadow-panel);
+  font-family: var(--wz-font-body);
+  overflow-wrap: anywhere;
+}
+
+.card[data-variant="outline"] {
+  background: transparent;
+  border-color: var(--wz-border-control);
+  box-shadow: none;
+}
+
+.card[data-variant="featured"] {
+  position: relative;
+  background:
+    var(--wz-stone-patina),
+    radial-gradient(
+      ellipse at 88% 0,
+      color-mix(in srgb, var(--wz-metal) 10%, transparent),
+      transparent 52%
+    ),
+    var(--wz-surface-raised);
+  border-color: var(--wz-metal-edge);
+}
+
+.card[data-variant="featured"]::before,
+.card[data-variant="featured"]::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.card[data-variant="featured"]::before {
+  inset: 4px;
+  padding: 1px;
+  background:
+    var(--wz-brass-patina),
+    linear-gradient(
+      145deg,
+      var(--wz-metal),
+      var(--wz-metal-edge) 35%,
+      transparent 60%,
+      var(--wz-metal-edge)
+    );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.card[data-variant="featured"]::after {
+  --_corner: linear-gradient(var(--wz-metal), var(--wz-metal));
+  inset: 4px;
+  background:
+    var(--_corner) top left / 12px 1px,
+    var(--_corner) top left / 1px 12px,
+    var(--_corner) top right / 12px 1px,
+    var(--_corner) top right / 1px 12px,
+    var(--_corner) bottom left / 12px 1px,
+    var(--_corner) bottom left / 1px 12px,
+    var(--_corner) bottom right / 12px 1px,
+    var(--_corner) bottom right / 1px 12px;
+  background-repeat: no-repeat;
+}
+
+.card[data-density="compact"] {
+  --_card-padding: var(--wz-space-4);
+  --_card-gap: var(--wz-space-3);
+}
+
+.header {
+  display: grid;
+  gap: var(--wz-space-2);
+  min-inline-size: 0;
+}
+.title {
+  margin: 0;
+  font: 600 var(--wz-type-title)/1.22 var(--wz-font-engraved);
+  letter-spacing: 0.012em;
+}
+.description {
+  margin: 0;
+  color: var(--wz-text-muted);
+  font-size: var(--wz-type-sm);
+}
+.content {
+  min-inline-size: 0;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wz-space-2);
+}

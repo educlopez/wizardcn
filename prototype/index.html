@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee8db">
+<title>Sealed Letter — WizardCN</title>
+<style>
+:root{--page:#eee8db;--ink:#26211c;--sub:#645448;--line:#c7bba9;--accent:#722e2d;--gold:#be9b69;--display:Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' d='M0 0h175v175H0z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.13;mix-blend-mode:multiply;z-index:-1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid #862b2b;outline-offset:4px}
+.shell{width:min(1352px,calc(100% - 96px));margin-inline:auto}
+.mast{min-height:82px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font:600 24px/1 var(--display);letter-spacing:-.045em}
+.brand svg{width:30px;height:32px;color:var(--accent)}
+.folio,.eyebrow,.plate,.stage-caption,.serial{font:600 11px/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.folio{color:var(--sub)}
+.mast-actions{display:flex;gap:19px;align-items:center}
+.mast-actions .secondary{min-height:44px;gap:8px;font-size:12px}
+.mast-actions svg{width:16px;height:16px;flex:none}
+.hero{padding:43px 0 31px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.eyebrow{color:var(--accent);margin:0}
+h1,h2,h3,p{margin:0}
+h1{font:400 clamp(59px,7.4vw,112px)/.99 var(--display);letter-spacing:-.06em;margin:8px 0 0}
+.hero-note{max-width:265px;color:var(--sub);font-size:14px;line-height:1.55;padding-bottom:5px}
+.workbench{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(270px,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stage{position:relative;min-height:495px;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 44% 42%,#533824 0,#30221a 43%,#1d1916 78%);color:#dcc6a2}
+.stage::before,.stage::after{content:"";position:absolute;pointer-events:none}
+.stage::before{inset:0;background:var(--grain);opacity:.23;mix-blend-mode:soft-light;z-index:-1}
+.stage::after{inset:15px;border:1px solid #b694634d;box-shadow:0 0 0 3px #21150e55;z-index:6}
+.stage :focus-visible{outline-color:#f5ce8c}
+.stage .document :focus-visible{outline-color:var(--accent)}
+.stage-head,.stage-caption{position:absolute;left:31px;right:31px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:7;pointer-events:none}
+.stage-head{top:29px}.stage-caption{bottom:28px;font-size:9px;letter-spacing:.12em;color:#ceb68f}
+.plate{font-size:9px;color:#eed7ae}
+.instrument{position:absolute;width:min(70%,505px);aspect-ratio:1;left:50%;top:49%;transform:translate(-50%,-50%);color:var(--gold);opacity:.25;pointer-events:none;z-index:-1}
+.light{position:absolute;inset:8% 6%;z-index:-1;background:radial-gradient(ellipse at 42% 37%,#ba74392b,transparent 57%);pointer-events:none}
+.object{position:relative;isolation:isolate;width:min(70%,485px);aspect-ratio:1.65;margin-top:24px;transform:rotate(-6deg);perspective:1100px}
+.sheet{width:100%;height:100%;position:absolute;inset:0;overflow:visible;pointer-events:none}
+.back{z-index:0;filter:drop-shadow(3px 20px 14px #090503ab)}
+.front{z-index:4}
+.flap{height:57%;z-index:5;transform-origin:50% 0;transform-style:preserve-3d}
+.paper-grain{mix-blend-mode:multiply;opacity:.29}
+.seal{padding:0;border:0;background:none;position:absolute;top:46%;left:50%;width:21%;min-width:54px;min-height:54px;aspect-ratio:1;transform:translate(-50%,-50%);z-index:6;border-radius:50%;transition:scale 130ms ease}
+.seal:active{scale:.96}
+.seal svg,.wax-bits svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 5px 3px #3813039c)}
+.wax-bits{position:absolute;top:46%;left:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:6;display:none}
+.wax-bits svg{position:absolute;inset:0}
+.document{position:absolute;z-index:3;left:7%;right:7%;top:9%;padding:clamp(11px,2vw,25px) clamp(12px,2.2vw,33px) 21px;text-align:center;border:1px solid #9e805b;background:radial-gradient(ellipse at 38% 16%,#fcf0d8,#ecdbb5 85%);color:#38261f;box-shadow:0 7px 26px #170d0b55;transform:translateY(0);isolation:isolate}
+.document::before{content:"";position:absolute;inset:5px;border:1px solid #92724a70;pointer-events:none;z-index:-1}
+.document .serial{font-size:9px;color:#75492e;margin-bottom:5px;letter-spacing:.13em}
+.document h2{font:400 clamp(24px,3.3vw,43px)/1 var(--display);letter-spacing:-.055em}
+.document p:not(.serial){font-size:clamp(11px,1.15vw,14px);max-width:25ch;margin:8px auto 6px;line-height:1.35}
+.document button{background:none;border:0;padding:0 4px;text-underline-offset:4px;text-decoration:underline;font-size:13px;font-weight:650;min-height:44px;color:#652928}
+.stage[data-state="open"] .object,.stage[data-state="accepted"] .object{animation:settle 875ms both}
+.stage[data-state="open"] .flap,.stage[data-state="accepted"] .flap{z-index:1;animation:lift 510ms 115ms both}
+.stage[data-state="open"] .document,.stage[data-state="accepted"] .document{animation:extract 850ms both}
+.stage[data-state="open"] .wax-bits,.stage[data-state="accepted"] .wax-bits{display:block}
+.wax-bits .bite-a{animation:break-a 475ms both}.wax-bits .bite-b{animation:break-b 480ms both}.wax-bits .chips{animation:chips 400ms both}
+.stage[data-state="open"]:focus-within .document:focus-within{animation:none;transform:translateY(-45%) rotate(4deg);z-index:5;opacity:1}
+@keyframes settle{0%,13%{transform:rotate(-6deg)}30%{transform:rotate(-5deg) translateY(2%)}100%{transform:rotate(-4deg) translateY(12%)}}
+@keyframes lift{0%{transform:rotateX(0deg);z-index:5}45%{transform:rotateX(86deg);z-index:5}46%{z-index:1}100%{transform:rotateX(155deg);z-index:1}}
+@keyframes extract{0%,22%{transform:translateY(10%);opacity:0;z-index:2}30%{opacity:1}57%{transform:translateY(-62%) rotate(6deg);z-index:3}58%{z-index:5}100%{transform:translateY(-45%) rotate(4deg);opacity:1;z-index:5}}
+@keyframes break-a{0%{transform:none;opacity:1}18%{transform:translate(-4%,-3%) rotate(-5deg)}65%{opacity:1}100%{transform:translate(-39%,34%) rotate(-37deg);opacity:0}}
+@keyframes break-b{0%{transform:none;opacity:1}18%{transform:translate(6%,2%) rotate(9deg)}65%{opacity:1}100%{transform:translate(44%,48%) rotate(43deg);opacity:0}}
+@keyframes chips{0%,12%{opacity:0;transform:scale(.84)}25%{opacity:1}100%{opacity:0;transform:translate(9%,34%) scale(1.8) rotate(14deg)}}
+.notes{padding:29px 0 27px 31px;display:flex;flex-direction:column}
+.notes h2{font:400 clamp(33px,3.4vw,51px)/.99 var(--display);letter-spacing:-.055em;margin:15px 0}
+.notes .summary{color:var(--sub);font-size:14px;max-width:32ch}
+.steps{list-style:none;padding:0;margin:21px 0 18px}
+.steps li{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.steps li:first-child{border-top:1px solid var(--line)}
+.steps span{color:var(--accent);font:600 11px/1.7 var(--mono)}
+.controls{display:grid;gap:8px;margin-top:auto}
+.primary,.secondary{min-height:46px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;font-size:14px;font-weight:600;text-align:left;border-radius:3px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff6e5}
+.primary:hover{background:#5b2323}
+.secondary{background:#f5eee34f}
+.secondary:hover{background:#f7f0e5}
+.secondary[aria-pressed="true"]{border-color:#85634a;background:#e7d7bf}
+.controls svg{width:17px;height:17px;flex:none}
+.local-status{color:var(--sub);font-size:12px;margin-top:10px;min-height:18px}
+.footer{display:flex;justify-content:space-between;gap:20px;padding:17px 0 28px;color:var(--sub);font-size:12px}
+.footer span:first-child{font-family:var(--mono);letter-spacing:.09em}
+@media (max-width:900px){.shell{width:calc(100% - 48px)}.stage{min-height:440px}.notes{padding-left:22px}}
+@media (max-width:675px){.shell{width:calc(100% - 32px)}.mast{min-height:60px}.folio{display:none}.hero{display:block;padding:33px 0 22px}h1{font-size:clamp(46px,12.5vw,78px);margin-bottom:9px}.hero-note{max-width:36ch}.workbench{grid-template-columns:1fr}.stage{min-height:clamp(330px,85vw,440px)}.object{width:min(78%,415px)}.notes{padding:12px 0 23px}.notes .controls{order:-1;margin:0 0 19px}.stage::after{inset:10px}.stage-head,.stage-caption{left:20px;right:20px}.stage-head{top:20px}.stage-caption{bottom:20px}.footer{display:block}.footer span{display:block;margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){.seal{transition:none}.stage .object,.stage .flap,.stage .document,.stage svg{animation:none!important}.stage:is([data-state="open"],[data-state="accepted"]) .object{transform:rotate(-4deg) translateY(12%)}.stage:is([data-state="open"],[data-state="accepted"]) .flap{transform:rotateX(155deg)}.stage:is([data-state="open"],[data-state="accepted"]) .document{transform:translateY(-45%) rotate(4deg);z-index:5}.stage:is([data-state="open"],[data-state="accepted"]) .wax-bits{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <linearGradient id="body-paper" x2=".92" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#eddaa8"/><stop offset=".52" stop-color="#c6a276"/><stop offset="1" stop-color="#906340"/></linearGradient>
+  <linearGradient id="flap-paper" x1=".15" y1="0" x2=".83" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1dfb4"/><stop offset=".56" stop-color="#dec49a"/><stop offset="1" stop-color="#b18860"/></linearGradient>
+  <linearGradient id="pocket-paper" x1=".05" y1=".82" x2=".82" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#bea175"/><stop offset=".57" stop-color="#e6cb9e"/><stop offset="1" stop-color="#bb9369"/></linearGradient>
+  <radialGradient id="wax" cx=".36" cy=".27" r=".74"><stop stop-color="#ac5147"/><stop offset=".58" stop-color="#7c2528"/><stop offset=".87" stop-color="#541418"/><stop offset="1" stop-color="#b05f4c"/></radialGradient>
+  <radialGradient id="stamp" cx=".36" cy=".24" r=".78"><stop stop-color="#a44a42"/><stop offset="1" stop-color="#601e20"/></radialGradient>
+  <filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="14"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <path id="flap-shape" d="M3 9Q4 3 12 3L468 3Q477 4 477 10Q469 21 449 36L271 150Q241 173 211 150L29 36Q11 26 3 9Z"/>
+  <path id="wax-outline" d="M53 9Q60 9 64 12Q75 10 83 20Q91 27 92 43Q97 53 92 65Q93 78 80 85Q74 94 59 92Q50 98 37 93Q24 91 20 82Q9 77 11 64Q5 55 10 45Q8 34 16 26Q21 16 34 15Q43 8 53 9Z"/>
+  <g id="seal-art">
+    <use href="#wax-outline" fill="url(#wax)" stroke="#471817" stroke-width="1.1"/>
+    <use href="#wax-outline" fill="#fff" filter="url(#grain)" opacity=".19" style="mix-blend-mode:multiply"/>
+    <path d="M14 52C12 43 17 35 21 30M28 23Q42 12 54 15M72 16Q83 19 87 31M85 75Q80 85 68 88" fill="none" stroke="#e19472" stroke-linecap="round" opacity=".56" stroke-width="1.8"/>
+    <circle cx="51" cy="52" r="29" fill="url(#stamp)" stroke="#642022" stroke-width="2.7"/>
+    <circle cx="51" cy="53" r="26" fill="none" stroke="#d58971" stroke-width=".65" opacity=".68"/>
+    <path d="M33 41l8 22 10-17 9 17 8-22m-17-7v4M49 35h4" fill="none" stroke="#4d181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M33 40l8 22 10-17 9 17 8-22m-17-7v4M49 34h4" fill="none" stroke="#d4876f" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <clipPath id="wax-left"><path d="M0 0H51L54 22 46 35 52 47 43 61 49 70 45 84 54 100H0Z"/></clipPath>
+  <clipPath id="wax-right"><path d="M52 0H100V100H54L45 84 49 70 43 61 52 47 46 35 54 22Z"/></clipPath>
+</defs>
+</svg>
+<div class="shell">
+<header class="mast">
+  <div class="brand"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 1.5 30 9.6v16.8L16 34.5 2 26.4V9.6L16 1.5Z" stroke="currentColor"/><path d="m7 14 4.5 10 4.5-8 4.5 8L25 14m-9-7v4m-2-2h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>WizardCN</div>
+  <div class="mast-actions"><span class="folio">Taller de componentes / 001</span>
+    <button class="secondary" id="sound" aria-pressed="false"><span>Sonido <span aria-hidden="true" id="sound-label">desactivado</span></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3Z"/><path id="sound-mark" d="m13 8 4 4m0-4-4 4"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div><p class="eyebrow">01 / Correspondencia</p><h1>Sealed Letter</h1></div>
+    <p class="hero-note">Una invitación de producto, cerrada con cera. Ábrela para ver qué hay dentro.</p>
+  </div>
+  <div class="workbench">
+    <section class="stage" id="stage" data-state="sealed" aria-label="Vista previa de la carta">
+      <div class="stage-head"><span class="plate">Lámina 01</span><span class="plate" id="plate-state">Sellada</span></div>
+      <div class="light" aria-hidden="true"></div>
+      <svg class="instrument" viewBox="0 0 480 480" fill="none" aria-hidden="true">
+        <circle cx="240" cy="240" r="215" stroke="currentColor" stroke-width=".65"/>
+        <circle cx="240" cy="240" r="204" stroke="currentColor" stroke-dasharray="1 6"/>
+        <circle cx="240" cy="240" r="178" stroke="currentColor" stroke-width=".6"/>
+        <path d="M240 14v43m0 366v43M14 240h43m366 0h43M85 85l33 33m244 244 33 33M85 395l33-33m244-244 33-33M240 46l194 194-194 194L46 240Z" stroke="currentColor" stroke-width=".7"/>
+        <path d="M240 61l7 13-7 13-7-13Zm0 333 7 13-7 13-7-13ZM61 240l13-7 13 7-13 7Zm333 0 13-7 13 7-13 7Z" stroke="currentColor"/>
+      </svg>
+      <div class="object">
+        <svg class="sheet back" viewBox="0 0 480 291" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="2" y="3" width="476" height="285" rx="6" fill="url(#body-paper)" stroke="#725237" stroke-width="2"/>
+          <rect class="paper-grain" x="2" y="3" width="476" height="285" rx="5" fill="white" filter="url(#grain)"/>
+          <rect x="8" y="9" width="464" height="272" rx="3" fill="none" stroke="#60422b" opacity=".35"/>
+        </svg>
+        <article class="document" id="invitation" hidden aria-labelledby="letter-title">
+          <p class="serial" id="letter-kicker">Carta de acceso</p>
+          <h2 id="letter-title" tabindex="-1">The Scriptorium</h2>
+          <p id="letter-copy">Te han invitado al espacio de trabajo del equipo editorial.</p>
+          <button id="accept">Aceptar invitación</button>
+        </article>
+        <svg class="sheet front" viewBox="0 0 480 291" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M3 49Q3 42 11 45L220 176L259 176L469 45Q477 42 477 49V282Q477 287 471 287H9Q3 287 3 281Z" fill="#c0a077"/>
+          <path d="M3 282L202 131Q238 104 279 132L477 282Q474 287 469 287H10Q5 287 3 282Z" fill="url(#pocket-paper)" stroke="#7c5d41" stroke-width=".9" />
+          <path class="paper-grain" d="M3 51Q3 42 11 45L220 176L259 176L469 45Q477 42 477 51V282Q477 287 471 287H9Q3 287 3 281Z" fill="white" filter="url(#grain)"/>
+          <path d="M11 279L204 137Q238 112 275 138L469 278" fill="none" stroke="#f4e0b8" stroke-opacity=".54"/>
+          <path d="M10 278h460" stroke="#96744d" opacity=".5"/>
+        </svg>
+        <svg class="sheet flap" viewBox="0 0 480 167" preserveAspectRatio="none" aria-hidden="true">
+          <use href="#flap-shape" fill="url(#flap-paper)" stroke="#6f4c30" stroke-width="1.4"/>
+          <use class="paper-grain" href="#flap-shape" fill="white" filter="url(#grain)"/>
+          <path d="M8 9H471M17 17Q28 26 46 39L217 145Q239 160 262 145L437 39Q455 27 463 18" fill="none" stroke="#f7e5bd" stroke-width="1.3" opacity=".62"/>
+          <path d="M45 28h48m-48 5h29m309-5h48m-29 5h29" stroke="#937650" stroke-width=".8" opacity=".58"/>
+        </svg>
+        <button class="seal" id="seal" aria-label="Abrir carta desde el sello" aria-controls="invitation" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal-art"/></svg></button>
+        <div class="wax-bits" aria-hidden="true">
+          <svg class="bite-a" viewBox="0 0 100 100"><use href="#seal-art" clip-path="url(#wax-left)"/><path d="m52 12 2 10-8 13 6 12-9 14 6 9-4 14 7 10" stroke="#eca88c" stroke-width="1" fill="none"/></svg>
+          <svg class="bite-b" viewBox="0 0 100 100"><use href="#seal-art" clip-path="url(#wax-right)"/></svg>
+          <svg class="chips" viewBox="0 0 100 100" fill="#a44f43"><path d="m44 38 5-3-1 6zm11 15 6 3-7 3zm-13 23 6 1-2 5zm22-49 4-2 1 4z"/></svg>
+        </div>
+      </div>
+      <div class="stage-caption"><span>Correspondencia del taller</span><span>Cera / papel</span></div>
+    </section>
+    <section class="notes" aria-labelledby="notes-title">
+      <p class="eyebrow">Prueba de interacción</p>
+      <h2 id="notes-title">Rompe<br>el sello.</h2>
+      <p class="summary">Invita a alguien a un espacio de trabajo. El gesto abre la carta; aceptar sigue siendo una acción aparte.</p>
+      <ol class="steps">
+        <li><span>01</span> La cera se quiebra.</li>
+        <li><span>02</span> La solapa se levanta.</li>
+        <li><span>03</span> Sale la invitación.</li>
+      </ol>
+      <div class="controls">
+        <button class="primary" id="open" aria-controls="invitation" aria-expanded="false"><span id="open-label">Abrir carta</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+      </div>
+      <p class="local-status" id="status" role="status">Demo local. No envía invitaciones.</p>
+    </section>
+  </div>
+</main>
+<footer class="footer"><span>WizardCN / Prototipo 01</span><span>Ilustración y sonidos originales.</span></footer>
+</div>
+<script>
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const stage = byId('stage');
+  const open = byId('open');
+  const seal = byId('seal');
+  const sound = byId('sound');
+  const invitation = byId('invitation');
+  const accept = byId('accept');
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let audio, master, noise, focusDelay;
+  const activeSources = new Set();
+  let soundOn = false;
+  let cycle = 0;
+
+  function setupAudio() {
+    if (audio) return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('Web Audio no disponible');
+    audio = new Audio();
+    master = audio.createGain();
+    master.gain.value = .69;
+    const compressor = audio.createDynamicsCompressor();
+    master.connect(compressor).connect(audio.destination);
+    noise = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+    const samples = noise.getChannelData(0);
+    let seed = 21;
+    for (let i = 0; i < samples.length; i++) {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      samples[i] = seed / 2147483648 - 1;
+    }
+  }
+
+  function track(source, time, duration, nodes, offset) {
+    activeSources.add(source);
+    source.onended = () => {
+      activeSources.delete(source);
+      source.disconnect();
+      nodes.forEach((node) => node.disconnect());
+    };
+    source.start(time, offset);
+    source.stop(time + duration + .006);
+  }
+
+  function texture(time, {duration, from, to, q, volume, shape, offset}) {
+    const src = audio.createBufferSource();
+    src.buffer = noise;
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+    filter.type = 'bandpass';
+    filter.Q.value = q;
+    filter.frequency.setValueAtTime(from, time);
+    filter.frequency.exponentialRampToValueAtTime(to, time + duration);
+    gain.gain.setValueCurveAtTime(
+      Float32Array.from(shape, (level) => level * volume), time, duration
+    );
+    src.connect(filter).connect(gain).connect(master);
+    track(src, time, duration, [filter, gain], offset);
+  }
+
+  function playOpening() {
+    if (!soundOn || !audio || audio.state !== 'running') return;
+    const t = audio.currentTime + .012;
+    const quick = prefersReduced.matches;
+
+    // The wax gives in irregular fractures, with a dull body but no tonal hit.
+    const fracture = [0, 1, .43, .64, .26, .18, .05, 0];
+    texture(t, {duration:.046, from:860, to:490, q:.63, volume:.46, shape:fracture, offset:.043});
+    texture(t + .008, {duration:.025, from:2700, to:1650, q:.86, volume:.29, shape:fracture, offset:.19});
+    texture(t + .031, {duration:.036, from:1440, to:810, q:.68, volume:.32, shape:fracture, offset:.51});
+    texture(t + .059, {duration:.026, from:2300, to:1170, q:.78, volume:.15, shape:fracture, offset:.36});
+    texture(t + .086, {duration:.029, from:1710, to:975, q:.72, volume:.09, shape:fracture, offset:.77});
+
+    // The fold flexes, the sheet drags against the pocket, then its edge lets go.
+    texture(t + (quick ? .07 : .121), {
+      duration:quick ? .16 : .29, from:1720, to:2360, q:.59, volume:.37, offset:.07,
+      shape:[0, .21, .67, .47, 1, .61, .77, .3, .12, 0]
+    });
+    texture(t + (quick ? .15 : .264), {
+      duration:quick ? .24 : .44, from:2200, to:1540, q:.59, volume:.47, offset:.42,
+      shape:[0, .19, .63, .49, .94, .72, 1, .51, .67, .3, .41, .11, 0]
+    });
+    texture(t + (quick ? .345 : .651), {
+      duration:.16, from:3050, to:1290, q:.68, volume:.27, offset:.71,
+      shape:[0, .62, .9, .45, .6, .23, .08, 0]
+    });
+  }
+
+  function stopAudio() {
+    for (const source of activeSources) {
+      try { source.stop(); } catch { /* Already ended. */ }
+    }
+    activeSources.clear();
+  }
+
+  function show(state) {
+    stage.dataset.state = state;
+    byId('plate-state').textContent = {sealed:'Sellada', open:'Abierta', accepted:'Aceptada'}[state];
+  }
+
+  function openLetter(trigger) {
+    if (stage.dataset.state !== 'sealed') return;
+    if (trigger === open && matchMedia('(max-width: 675px)').matches) {
+      const bounds = stage.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > innerHeight) stage.scrollIntoView({block:'nearest', behavior:'instant'});
+    }
+    show('open');
+    invitation.hidden = false;
+    seal.hidden = true;
+    seal.setAttribute('aria-expanded', 'true');
+    open.setAttribute('aria-expanded', 'true');
+    byId('open-label').textContent = 'Volver a sellar';
+    byId('status').textContent = 'Carta abierta. Ya puedes aceptar la invitación.';
+    if (soundOn) {
+      const attempt = ++cycle;
+      audio.resume().then(() => { if (attempt === cycle) playOpening(); }).catch(() => {
+        byId('status').textContent = 'Carta abierta. No se pudo reproducir el sonido.';
+      });
+    }
+    if (trigger === seal) open.focus({preventScroll:true});
+    const focusAtStart = document.activeElement;
+    if (prefersReduced.matches) byId('letter-title').focus({preventScroll:true});
+    else focusDelay = setTimeout(() => {
+      if (stage.dataset.state === 'open' && document.activeElement === focusAtStart) {
+        byId('letter-title').focus({preventScroll:true});
+      }
+    }, 860);
+  }
+
+  function reset() {
+    clearTimeout(focusDelay);
+    cycle++;
+    stopAudio();
+    show('sealed');
+    invitation.hidden = true;
+    seal.hidden = false;
+    seal.setAttribute('aria-expanded', 'false');
+    open.setAttribute('aria-expanded', 'false');
+    byId('open-label').textContent = 'Abrir carta';
+    byId('letter-kicker').textContent = 'Carta de acceso';
+    byId('letter-title').textContent = 'The Scriptorium';
+    byId('letter-copy').textContent = 'Te han invitado al espacio de trabajo del equipo editorial.';
+    accept.hidden = false;
+    byId('status').textContent = 'Carta sellada de nuevo.';
+  }
+
+  seal.addEventListener('click', () => openLetter(seal));
+  open.addEventListener('click', () => stage.dataset.state === 'sealed' ? openLetter(open) : reset());
+  accept.addEventListener('click', () => {
+    if (stage.dataset.state !== 'open') return;
+    clearTimeout(focusDelay);
+    show('accepted');
+    byId('letter-kicker').textContent = 'Acceso confirmado';
+    byId('letter-title').textContent = 'Ya estás dentro';
+    byId('letter-copy').textContent = 'Has aceptado la invitación a The Scriptorium en esta demo.';
+    accept.hidden = true;
+    byId('letter-title').focus({preventScroll:true});
+    byId('status').textContent = 'Invitación aceptada en la demo.';
+  });
+
+  sound.addEventListener('click', async () => {
+    if (soundOn) {
+      soundOn = false;
+      cycle++;
+      stopAudio();
+    } else {
+      try {
+        setupAudio();
+        await audio.resume();
+        soundOn = true;
+      } catch {
+        byId('status').textContent = 'No se pudo activar el sonido. La carta funciona en silencio.';
+        return;
+      }
+    }
+    sound.setAttribute('aria-pressed', String(soundOn));
+    byId('sound-label').textContent = soundOn ? 'activado' : 'desactivado';
+    byId('sound-mark').setAttribute('d', soundOn ? 'M13 7a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10' : 'm13 8 4 4m0-4-4 4');
+  });
+})();
+</script>
+</body>
+</html>

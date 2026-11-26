@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WizardCN — Sealed Letter</title>
+<style>
+:root{--page:#eee8db;--ink:#26211c;--sub:#645448;--line:#c7bba9;--accent:#722e2d;--gold:#be9b69;--display:Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='175' height='175'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='175' height='175' fill='%23fff' filter='url(%23g)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--page);color:var(--ink)}
+.card{position:relative;display:grid;grid-template-columns:474px 1fr;inset:24px;width:1152px;height:582px;border:1px solid var(--line);background:var(--page)}
+.card:before,.stage:before{position:absolute;inset:0;content:"";background:var(--grain);pointer-events:none}
+.card:before{mix-blend-mode:multiply;opacity:.07}
+.copy{position:relative;padding:43px 29px 38px 41px;display:flex;flex-direction:column}
+.markline{display:flex;align-items:center;gap:13px}
+.markline svg{width:39px;height:44px;color:var(--accent)}
+.kicker,.foot,.plate{font:600 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.kicker,.foot{color:var(--sub)}
+.title{margin:auto 0;transform:translateY(-1px)}
+.title h1{margin:0 0 15px;font:400 94px/.9 var(--display);letter-spacing:-.063em}
+.title p{margin:0;font:400 29px/1.26 var(--display);letter-spacing:-.028em;color:var(--sub)}
+.title p em{color:var(--accent)}
+.foot{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding-top:18px}
+.foot b{color:var(--accent)}
+.stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 44% 42%,#533824 0,#30221a 43%,#1d1916 78%);color:#dcc6a2}
+.stage:before{opacity:.18;mix-blend-mode:soft-light;z-index:-1}
+.stage:after{position:absolute;inset:14px;border:1px solid #b6946358;content:"";pointer-events:none}
+.plate{position:absolute;top:30px;left:32px;right:32px;display:flex;justify-content:space-between;color:#e0c597;font-size:10px}
+.instrument{position:absolute;width:510px;height:510px;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--gold);opacity:.25;z-index:-1}
+.object{position:absolute;width:490px;height:297px;left:50%;top:50%;transform:translate(-50%,-47%) rotate(-8deg);isolation:isolate;perspective:1000px}
+.sheet{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.back{z-index:0;filter:drop-shadow(4px 19px 14px #090503ab)}
+.front{z-index:2}
+.flap{height:57%;z-index:3;transform-origin:50% 0;transform-style:preserve-3d}
+.paper-grain{mix-blend-mode:multiply;opacity:.18}
+.seal,.wax-bits{position:absolute;top:48%;left:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4}
+.seal svg,.wax-bits svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 5px 3px #3813039c)}
+.sliver{position:absolute;width:9%;height:4%;left:46%;top:54%;background:#78332a;clip-path:polygon(0 90%,42% 28%,49% 45%,63% 9%,95% 23%,70% 76%);transform:rotate(-11deg);opacity:0;z-index:4}
+</style>
+<body>
+  <!-- SVG_DEFS -->
+  <main class="card" aria-label="WizardCN · Sealed Letter">
+    <header class="copy">
+      <div class="markline"><!-- MARK --><span class="kicker">Component library</span></div>
+      <div class="title">
+        <h1>WizardCN</h1>
+        <p>UI components,<br><em>under a spell.</em></p>
+      </div>
+      <div class="foot"><b>01</b><span>Sealed Letter</span></div>
+    </header>
+    <div class="stage" aria-label="A burgundy wax seal bursts apart on a parchment envelope">
+      <div class="plate"><span>Material study</span><span>Wax / paper</span></div>
+      <!-- INSTRUMENT -->
+      <div class="object">
+        <!-- ENVELOPE -->
+        <div class="sliver" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+  <script defer src="./anim.js"></script>
+</body>
+</html>

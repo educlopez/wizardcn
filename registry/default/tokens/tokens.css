@@ -1,0 +1,146 @@
+@import "./type.css";
+
+/* WizardCN reserves --wz-*; no host styles or generic shadcn tokens are changed. */
+:root {
+  --wz-paper-50: #fff8ea;
+  --wz-paper-100: #f8f0e1;
+  --wz-paper-200: #eee8db;
+  --wz-paper-300: #e4d9c6;
+  --wz-paper-400: #c7bba9;
+  --wz-ink-500: #786754;
+  --wz-ink-600: #645448;
+  --wz-ink-700: #493b30;
+  --wz-ink-800: #352a23;
+  --wz-ink-900: #26211c;
+  --wz-ink-950: #1d1916;
+  --wz-wax-300: #efad9d;
+  --wz-wax-400: #dfa08e;
+  --wz-wax-700: #722e2d;
+  --wz-wax-800: #592222;
+  --wz-brass-300: #edc887;
+  --wz-brass-500: #be9b69;
+  --wz-rose-100: #f6dfd5;
+  --wz-rose-300: #ffa9a1;
+  --wz-rose-700: #a03135;
+  --wz-rose-800: #7e2428;
+  --wz-rose-950: #3b211f;
+
+  --wz-stone-950: #0a1017;
+  --wz-stone-900: #121d26;
+  --wz-stone-850: #1a2831;
+  --wz-stone-800: #22333e;
+  --wz-stone-700: #2c414d;
+  --wz-stone-500: #889592;
+  --wz-stone-300: #b8c4c7;
+  --wz-brass-200: #ecd7aa;
+  --wz-brass-350: #d9bb82;
+  --wz-brass-600: #9b8154;
+  --wz-brass-750: #72512f;
+  --wz-spell-250: #aad7f5;
+  --wz-spell-750: #2b5978;
+
+  --wz-stone-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27192%27%20height%3D%27192%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%25%27%20y%3D%270%25%27%20width%3D%27100%25%27%20height%3D%27100%25%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.061%20.094%27%20numOctaves%3D%274%27%20seed%3D%2718%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%20.66%200%200%200%200%20.74%200%200%200%200%20.79%201.25%200%200%200%20-.54%27%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%27linear%27%20slope%3D%27.22%27%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M0%200h192v192H0z%27%20filter%3D%27url%28%23n%29%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2385979d%27%20stroke-width%3D%27.55%27%20opacity%3D%27.09%27%3E%3Cpath%20d%3D%27M0%2054%2013%2059l18-4%2024%2016%2042-5%2019%2015%2024%202%2018-20%2034-9M24%20192l-3-20%2015-35-5-17%206-20-6-45%27%2F%3E%3Cpath%20d%3D%27m0%20147%2036-10%2028%207%2029-10%2024%202%2030-8%2018%208%2027%2011%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --wz-brass-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2796%27%3E%3Cfilter%20id%3D%27b%27%20x%3D%270%25%27%20y%3D%270%25%27%20width%3D%27100%25%27%20height%3D%27100%25%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.13%20.63%27%20numOctaves%3D%273%27%20seed%3D%2733%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20type%3D%27matrix%27%20values%3D%270%200%200%200%20.92%200%200%200%200%20.71%200%200%200%200%20.37%201.4%200%200%200%20-.59%27%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%27linear%27%20slope%3D%27.30%27%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Cpath%20d%3D%27M0%200h96v96H0z%27%20filter%3D%27url%28%23b%29%27%2F%3E%3C%2Fsvg%3E");
+
+  --wz-space-1: 0.25rem;
+  --wz-space-2: 0.5rem;
+  --wz-space-3: 0.75rem;
+  --wz-space-4: 1rem;
+  --wz-space-5: 1.25rem;
+  --wz-space-6: 1.5rem;
+  --wz-space-8: 2rem;
+  --wz-space-10: 2.5rem;
+  --wz-radius-control: 0.1875rem;
+  --wz-radius-panel: 0.125rem;
+  --wz-control-sm: 2.25rem;
+  --wz-control-md: 2.75rem;
+  --wz-control-lg: 3.25rem;
+  --wz-touch-target: 2.75rem;
+  --wz-font-body: system-ui, sans-serif;
+  --wz-font-engraved: "WizardCN Cinzel", Georgia, "Times New Roman", serif;
+  --wz-font-display: var(--wz-font-engraved);
+  --wz-font-editorial: Georgia, "Times New Roman", serif;
+  --wz-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --wz-type-sm: 0.875rem;
+  --wz-type-base: 1rem;
+  --wz-type-title: 1.5rem;
+  --wz-motion-fast: 140ms;
+  --wz-focus-width: 2px;
+  --wz-focus-offset: 3px;
+}
+
+:where(
+  :root,
+  [data-wizardcn-theme="midnight"],
+  [data-wizardcn-theme="candlelight"]
+) {
+  --wz-canvas: var(--wz-stone-950);
+  --wz-surface: var(--wz-stone-900);
+  --wz-surface-raised: var(--wz-stone-850);
+  --wz-surface-muted: var(--wz-stone-800);
+  --wz-surface-hover: var(--wz-stone-700);
+  --wz-field: var(--wz-stone-950);
+  --wz-text: var(--wz-paper-50);
+  --wz-text-muted: var(--wz-stone-300);
+  --wz-border: #53616a;
+  --wz-border-control: var(--wz-stone-500);
+  --wz-metal: var(--wz-brass-350);
+  --wz-metal-edge: var(--wz-brass-600);
+  --wz-accent: var(--wz-brass-200);
+  --wz-accent-hover: var(--wz-paper-50);
+  --wz-on-accent: var(--wz-stone-950);
+  --wz-action-surface: var(--wz-stone-800);
+  --wz-action-hover: var(--wz-stone-700);
+  --wz-action-text: var(--wz-brass-200);
+  --wz-action-edge: var(--wz-brass-600);
+  --wz-focus: var(--wz-spell-250);
+  --wz-info: var(--wz-spell-250);
+  --wz-success: #a6d8b7;
+  --wz-warning: #f0ca86;
+  --wz-danger: var(--wz-rose-300);
+  --wz-danger-hover: var(--wz-paper-50);
+  --wz-on-danger: var(--wz-rose-950);
+  --wz-error-surface: var(--wz-rose-950);
+  --wz-disabled-surface: var(--wz-stone-800);
+  --wz-disabled-text: var(--wz-stone-300);
+  --wz-shadow-panel: 0 1px 0 #ffffff08, 0 12px 24px #0003;
+  --wz-shadow-field: inset 0 2px 6px #0007;
+  --wz-stone-patina: var(--wz-stone-grain);
+  --wz-brass-patina: var(--wz-brass-grain);
+}
+
+:where([data-wizardcn-theme="parchment"]) {
+  --wz-canvas: var(--wz-paper-200);
+  --wz-surface: var(--wz-paper-50);
+  --wz-surface-raised: var(--wz-paper-100);
+  --wz-surface-muted: var(--wz-paper-300);
+  --wz-surface-hover: var(--wz-paper-200);
+  --wz-field: var(--wz-paper-50);
+  --wz-text: var(--wz-ink-900);
+  --wz-text-muted: var(--wz-ink-600);
+  --wz-border: var(--wz-paper-400);
+  --wz-border-control: var(--wz-ink-500);
+  --wz-metal: var(--wz-brass-750);
+  --wz-metal-edge: var(--wz-brass-750);
+  --wz-accent: var(--wz-brass-750);
+  --wz-accent-hover: var(--wz-ink-900);
+  --wz-on-accent: var(--wz-paper-50);
+  --wz-action-surface: var(--wz-stone-800);
+  --wz-action-hover: var(--wz-stone-700);
+  --wz-action-text: var(--wz-brass-200);
+  --wz-action-edge: var(--wz-brass-750);
+  --wz-focus: var(--wz-spell-750);
+  --wz-info: var(--wz-spell-750);
+  --wz-success: #245e40;
+  --wz-warning: #715018;
+  --wz-danger: var(--wz-rose-700);
+  --wz-danger-hover: var(--wz-rose-800);
+  --wz-on-danger: var(--wz-paper-50);
+  --wz-error-surface: var(--wz-rose-100);
+  --wz-disabled-surface: var(--wz-paper-300);
+  --wz-disabled-text: var(--wz-ink-600);
+  --wz-shadow-panel: 0 1px 2px #30201a14, 0 8px 26px #30201a0c;
+  --wz-shadow-field: inset 0 1px 4px #30201a12;
+  --wz-stone-patina: none;
+  --wz-brass-patina: var(--wz-brass-grain);
+}

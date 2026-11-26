@@ -1,0 +1,123 @@
+.sheet {
+  max-width: 86rem;
+  margin: auto;
+  padding: clamp(1rem, 3vw, 3rem);
+  font-family: var(--wz-font-body);
+  color: var(--wz-text);
+  background: var(--wz-canvas);
+}
+.hero,
+.route {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(1.5rem, 6vw, 7rem);
+  align-items: center;
+  padding: clamp(2rem, 5vw, 5rem) 0;
+}
+.meta,
+.label,
+.hero figcaption,
+.sheet footer {
+  font: 0.72rem/1.6 var(--wz-font-mono);
+  letter-spacing: 0.08em;
+  color: var(--wz-accent);
+}
+.hero h1 {
+  font: clamp(3.8rem, 7vw, 7rem)/0.94 var(--wz-font-editorial);
+  letter-spacing: -0.06em;
+  margin: 1.3rem 0;
+}
+.hero h1 em {
+  color: var(--wz-metal);
+}
+.dek {
+  max-width: 39ch;
+  line-height: 1.65;
+  margin: 1.4rem 0;
+}
+.hero small {
+  display: block;
+  color: var(--wz-text-muted);
+  margin-top: 0.7rem;
+}
+.hero figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 24rem;
+  margin: 0;
+  padding: 2.5rem 1rem;
+  background:
+    var(--wz-stone-grain),
+    radial-gradient(
+      ellipse at center,
+      var(--wz-surface-muted),
+      var(--wz-surface)
+    );
+  border-block: 3px double var(--wz-metal-edge);
+}
+.hero figure h2 {
+  font: 1.4rem var(--wz-font-editorial);
+}
+.label,
+.hero figcaption {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+}
+.label {
+  top: 1rem;
+}
+.hero figcaption {
+  bottom: 1rem;
+  text-align: center;
+}
+.letter {
+  width: min(87%, 25rem);
+  text-align: center;
+}
+.letter p {
+  font: 0.88rem/1.45 var(--wz-font-editorial);
+}
+.route {
+  align-items: start;
+  border-top: 1px solid var(--wz-metal-edge);
+}
+.route h2 {
+  font: clamp(2rem, 4vw, 4rem)/1.1 var(--wz-font-editorial);
+  margin: 1rem 0;
+}
+.route ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.route li {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--wz-border);
+}
+.route li span {
+  color: var(--wz-metal);
+  font-family: var(--wz-font-mono);
+}
+.route li a {
+  color: var(--wz-text);
+  font: 1.45rem var(--wz-font-editorial);
+}
+.route li p {
+  margin: 0.45rem 0;
+  color: var(--wz-text-muted);
+}
+.sheet footer {
+  border-top: 1px solid var(--wz-metal-edge);
+  padding: 1rem 0;
+}
+@media (max-width: 720px) {
+  .hero,
+  .route {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
