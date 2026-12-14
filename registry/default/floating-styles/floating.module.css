@@ -1,0 +1,81 @@
+.surface {
+  z-index: var(--wz-floating-layer, 70);
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 1.5rem);
+  border: 1px solid var(--wz-metal-edge);
+  border-radius: var(--wz-radius-panel);
+  background: var(--wz-surface-raised);
+  color: var(--wz-text);
+  box-shadow:
+    0 12px 30px #0006,
+    inset 0 0 0 2px var(--wz-surface);
+  font: 0.9rem/1.5 var(--wz-font-body);
+  overflow-wrap: anywhere;
+}
+.menu {
+  min-inline-size: min(12rem, calc(100vw - 1.5rem));
+  padding: 0.3rem;
+  max-block-size: var(--radix-dropdown-menu-content-available-height);
+  overflow: auto;
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+.item {
+  padding: 0.48rem 0.68rem;
+  min-block-size: 2.5rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  outline: none;
+  cursor: default;
+  border-inline-start: 2px solid transparent;
+}
+.item[data-highlighted] {
+  background: var(--wz-surface-hover);
+  border-inline-start-color: var(--wz-accent);
+}
+.item[data-disabled] {
+  color: var(--wz-text-muted);
+  opacity: 0.58;
+}
+.label {
+  padding: 0.35rem 0.7rem;
+  font: 0.69rem/1.4 var(--wz-font-mono);
+  color: var(--wz-accent);
+  text-transform: uppercase;
+}
+.rule {
+  border-block-start: 1px solid var(--wz-border);
+  margin: 0.28rem 0.3rem;
+}
+.popover {
+  inline-size: min(20rem, calc(100vw - 1.5rem));
+  max-block-size: var(--radix-popover-content-available-height);
+  overflow: auto;
+  padding: 1rem;
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+.tooltip {
+  max-inline-size: min(18rem, calc(100vw - 1.5rem));
+  padding: 0.4rem 0.65rem;
+  font-size: 0.8rem;
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .surface:is(
+    [data-state="open"],
+    [data-state="delayed-open"],
+    [data-state="instant-open"]
+  ) {
+    animation: plate-seat 155ms cubic-bezier(0.22, 0.75, 0.22, 1);
+  }
+  @keyframes plate-seat {
+    0% {
+      opacity: 0;
+      scale: 0.97;
+    }
+    70% {
+      scale: 1.005;
+    }
+  }
+}

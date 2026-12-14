@@ -22,6 +22,7 @@ export type DialogContentProps = ComponentPropsWithRef<
   container?: ComponentPropsWithRef<typeof Primitive.Portal>["container"];
   showClose?: boolean;
   closeLabel?: string;
+  placement?: "center" | "start" | "end" | "bottom";
 };
 
 export function DialogContent({
@@ -33,6 +34,7 @@ export function DialogContent({
   container,
   showClose = true,
   closeLabel = "Close dialog",
+  placement = "center",
   ...props
 }: DialogContentProps) {
   return (
@@ -43,6 +45,7 @@ export function DialogContent({
         className={join(styles.content, className)}
         data-variant={variant}
         data-size={size}
+        data-placement={placement}
         data-close={showClose || undefined}
         data-wizardcn-theme={theme}
       >

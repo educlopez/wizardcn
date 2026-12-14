@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Control workbench · Spellwork</title>
+    <link rel="stylesheet" href="./charm-button.css" />
+    <link rel="stylesheet" href="./charm-controls.css" />
+    <link rel="stylesheet" href="./charm-pickers.css" />
+    <link rel="stylesheet" href="./controls-lab.css" />
+    <script type="module" src="./controls-lab.js"></script>
+  </head>
+  <body>
+    <main class="bench">
+      <a class="back" href="./button.html">← Enchanted button</a>
+      <header class="bench-heading">
+        <p class="folio">Field notes / 02</p>
+        <h1>Control workbench</h1>
+        <p>
+          Working form controls. Ink for writing, wax for marking, light for
+          adjusting and brass for opening.
+        </p>
+      </header>
+
+      <svg aria-hidden="true" focusable="false" class="definitions">
+        <defs>
+          <symbol id="pen" viewBox="0 0 24 24">
+            <path
+              d="M4 20 6 13 16 3 21 8 11 18 4 20Zm2-7 5 5m-4-1 5-5m1-5 5 5"
+            />
+          </symbol>
+          <symbol id="plume" viewBox="0 0 26 26">
+            <path d="M4 22Q12 8 23 3L22 11l-4 3 2 1L12 21H6m-2 2L19 8" />
+            <path d="m9 17 1-4m3 1 4-1" />
+          </symbol>
+          <symbol id="star-cut" viewBox="0 0 24 24">
+            <path d="M12 1q0 11 11 11-11 0-11 11 0-11-11-11Q12 12 12 1Z" />
+          </symbol>
+          <symbol id="keyhole" viewBox="0 0 24 24">
+            <path
+              d="M9 10a3 3 0 1 1 6 0c0 1.2-.5 2-1.3 2.6L16 18H8l2.3-5.4A3 3 0 0 1 9 10Z"
+            />
+          </symbol>
+        </defs>
+      </svg>
+
+      <form class="sheet" id="settings">
+        <header class="panel-top">
+          <span class="folio">01 / Form</span>
+          <h2>Cabinet settings</h2>
+        </header>
+        <div class="grid">
+          <div class="field">
+            <label for="workspace-name">Name</label>
+            <span class="ink-control" data-ink>
+              <input
+                id="workspace-name"
+                name="name"
+                required
+                minlength="3"
+                maxlength="64"
+                placeholder="North cabinet"
+                aria-describedby="name-help"
+              />
+              <svg class="nib" aria-hidden="true"><use href="#pen" /></svg>
+            </span>
+            <small id="name-help">At least three characters.</small>
+          </div>
+          <label class="field"
+            ><span>Contact email</span>
+            <span class="ink-control" data-ink>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="name@example.com"
+              />
+              <svg class="nib" aria-hidden="true"><use href="#pen" /></svg>
+            </span>
+          </label>
+          <div class="field picker-field" data-select>
+            <label for="access-level" id="access-label">Access level</label>
+            <span class="ink-control select-control picker-native" data-ink>
+              <select id="access-level" name="role">
+                <option>Viewer</option>
+                <option>Editor</option>
+              </select>
+              <svg class="nib" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+            </span>
+          </div>
+          <div class="field picker-field" data-date>
+            <label for="review-date" id="review-label">Review date</label>
+            <span class="ink-control native-edge picker-native" data-ink
+              ><input id="review-date" type="date" name="review"
+            /></span>
+          </div>
+          <label class="field"
+            ><span>Notes</span>
+            <span class="ink-control" data-ink>
+              <textarea name="notes" rows="3" placeholder="Optional"></textarea>
+              <svg class="nib" aria-hidden="true"><use href="#pen" /></svg>
+            </span>
+          </label>
+          <div class="field">
+            <label for="workspace-file">Attachment</label>
+            <span class="ink-control native-edge" data-ink data-file-picker
+              ><input
+                type="file"
+                id="workspace-file"
+                name="attachment"
+                aria-describedby="attachment-help"
+            /><span class="file-face" aria-hidden="true"><span>Choose file</span><span class="file-name">No file selected</span></span></span>
+            <small id="attachment-help">Files stay on this device.</small>
+          </div>
+        </div>
+        <div class="seal-grid">
+          <fieldset>
+            <legend>Visibility</legend>
+            <label class="seal-control"
+              ><input
+                type="radio"
+                name="visibility"
+                value="Private"
+                checked
+              /><span class="wax" aria-hidden="true"></span>Private</label
+            >
+            <label class="seal-control"
+              ><input type="radio" name="visibility" value="Shared" /><span
+                class="wax"
+                aria-hidden="true"
+              ></span
+              >Shared</label
+            >
+          </fieldset>
+          <fieldset>
+            <legend>Preferences</legend>
+            <label class="seal-control"
+              ><input type="checkbox" name="review-required" /><span
+                class="wax"
+                aria-hidden="true"
+              ></span
+              >Require review</label
+            >
+            <label class="feather-control"
+              ><input
+                type="checkbox"
+                role="switch"
+                name="digest"
+                checked
+              /><span class="feather-seat" aria-hidden="true"
+                ><svg><use href="#plume" /></svg></span
+              >Weekly digest</label
+            >
+          </fieldset>
+          <div class="field range-field">
+            <span
+              ><label for="light">Light intensity</label>
+              <output id="light-value" for="light" aria-live="off"
+                >42%</output
+              ></span
+            >
+            <span class="prism-control" data-prism>
+              <input
+                id="light"
+                name="light"
+                type="range"
+                min="0"
+                max="100"
+                value="42"
+              />
+              <span class="rail" aria-hidden="true"></span
+              ><span class="crystal" aria-hidden="true"></span>
+            </span>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="charm" data-charm data-intensity="quiet"
+            ><button class="charm-button" type="submit">
+              <span class="charm-face">Save settings</span>
+            </button></span
+          >
+          <span class="charm" data-charm data-intensity="quiet"
+            ><button class="charm-button" type="reset">
+              <span class="charm-face">Reset</span>
+            </button></span
+          >
+        </div>
+        <div class="feedback" aria-live="polite" id="form-feedback"></div>
+      </form>
+
+      <section class="sheet panel-study" aria-labelledby="panels-title">
+        <header class="panel-top">
+          <span class="folio">02 / Surfaces</span>
+          <h2 id="panels-title">Latches and overlays</h2>
+        </header>
+        <div class="surface-grid">
+          <div>
+            <p>
+              Break a seal or slide a brass latch. Focus enters the panel
+              immediately.
+            </p>
+            <div class="actions">
+              <span class="charm" data-charm data-intensity="quiet"
+                ><button
+                  class="charm-button"
+                  data-open-dialog="preview"
+                  type="button"
+                >
+                  <span class="charm-face">Open dialog</span>
+                </button></span
+              >
+              <span class="charm" data-charm data-intensity="quiet"
+                ><button
+                  class="charm-button"
+                  data-open-dialog="drawer"
+                  type="button"
+                >
+                  <span class="charm-face">Open drawer</span>
+                </button></span
+              >
+            </div>
+          </div>
+          <details class="disclosure">
+            <summary>
+              <svg aria-hidden="true"><use href="#keyhole" /></svg> About these
+              settings
+            </summary>
+            <p>
+              This form only updates the local demo. It does not change any
+              account or upload files.
+            </p>
+          </details>
+        </div>
+      </section>
+      <noscript
+        ><p>
+          The form controls are native. Panels and demo feedback require
+          JavaScript.
+        </p></noscript
+      >
+    </main>
+
+    <dialog id="preview" class="charm-panel" aria-labelledby="preview-title">
+      <div class="panel-latch" aria-hidden="true">
+        <svg><use href="#keyhole" /></svg>
+      </div>
+      <p class="folio">Preview</p>
+      <h2 id="preview-title">Settings summary</h2>
+      <p id="preview-text">No settings have been saved in this demo yet.</p>
+      <form method="dialog" class="actions">
+        <span class="charm" data-charm data-intensity="quiet"
+          ><button class="charm-button" autofocus>
+            <span class="charm-face">Close</span>
+          </button></span
+        >
+      </form>
+    </dialog>
+    <dialog
+      id="drawer"
+      class="charm-panel charm-drawer"
+      aria-labelledby="drawer-title"
+    >
+      <div class="panel-latch" aria-hidden="true">
+        <svg><use href="#keyhole" /></svg>
+      </div>
+      <p class="folio">Side panel</p>
+      <h2 id="drawer-title">Digest delivery</h2>
+      <p>Check whether the weekly digest is enabled in the demo form.</p>
+      <p id="digest-state"></p>
+      <form method="dialog" class="actions">
+        <span class="charm" data-charm data-intensity="quiet"
+          ><button class="charm-button" autofocus>
+            <span class="charm-face">Close</span>
+          </button></span
+        >
+      </form>
+    </dialog>
+  </body>
+</html>

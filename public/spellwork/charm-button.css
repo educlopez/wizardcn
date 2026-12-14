@@ -1,0 +1,127 @@
+.charm {
+  --charm-ink: #fff0d3;
+  --charm-rim: #d19a87;
+  --charm-glass: #26334d;
+  --charm-light: #dbedff;
+  --charm-fire: #a39eff;
+  --charm-gold: #ffcc9e;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  vertical-align: middle;
+}
+.charm-button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--charm-ink);
+  font:
+    700 0.94rem/1.2 system-ui,
+    sans-serif;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+}
+.charm-face {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 0.68rem;
+  padding: 0.62rem 1.15rem;
+  min-height: inherit;
+  border: 1px solid var(--charm-rim);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, #ffffff1e, transparent 58%, #080b1688),
+    var(--charm-glass);
+  box-shadow:
+    inset 0 0 0 3px #181725,
+    inset 0 0 0 4px #d496785e,
+    0 3px 0 #0f101a;
+}
+.charm-face::before,
+.charm-face::after {
+  content: "";
+  position: absolute;
+  border: solid #e5ab8d;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.charm-face::before {
+  left: 5px;
+  top: 5px;
+  border-width: 1px 0 0 1px;
+  border-radius: 2px 0 0;
+}
+.charm-face::after {
+  right: 5px;
+  bottom: 5px;
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 2px;
+}
+.charm-sigil {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: var(--charm-gold);
+  stroke-width: 1.2;
+}
+.charm-button:hover:not(:disabled) .charm-face {
+  background-color: color-mix(in srgb, var(--charm-glass), #dae2ff 16%);
+}
+.charm-button:focus-visible {
+  outline: 2px solid var(--charm-focus, #ffe3a9);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.charm-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.charm-paper {
+  --charm-glass: #4e2e4a;
+  --charm-rim: #785054;
+  --charm-focus: #603858;
+  --charm-light: #533067;
+  --charm-fire: #996db6;
+  --charm-gold: #814850;
+}
+.charm-paper .charm-sigil { stroke: #f5b88d; }
+.charm[data-intensity="quiet"] .charm-face {
+  padding-inline: 0.98rem;
+}
+.charm-fx {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .charm-face {
+    transition:
+      transform 150ms cubic-bezier(0.22, 0.7, 0.25, 1.3),
+      background-color 140ms;
+  }
+  .charm-button:not(:disabled):active .charm-face {
+    transform: scale(0.965, 0.84) translateY(3px);
+    transition-duration: 65ms;
+  }
+}
+@media (forced-colors: active) {
+  .charm-face {
+    border: 1px solid ButtonText;
+  }
+  .charm-button:focus-visible {
+    outline-color: Highlight;
+  }
+  .charm-fx {
+    display: none;
+  }
+}

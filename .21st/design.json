@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "project": {
+    "name": "wizardcn",
+    "productType": "UI registry for SaaS",
+    "stack": [
+      "nextjs",
+      "react",
+      "shadcn",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "registry/default/tokens/tokens.css"
+    ],
+    "components": [
+      "registry/default"
+    ],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md",
+      "DIRECTION.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "--color-background": {
+        "value": "var(--background)",
+        "source": "app/globals.css"
+      },
+      "--color-foreground": {
+        "value": "var(--foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-primary": {
+        "value": "var(--primary)",
+        "source": "app/globals.css"
+      },
+      "--color-primary-foreground": {
+        "value": "var(--primary-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-border": {
+        "value": "var(--border)",
+        "source": "app/globals.css"
+      },
+      "--color-muted-foreground": {
+        "value": "var(--muted-foreground)",
+        "source": "app/globals.css"
+      },
+      "--background": {
+        "value": "var(--wz-canvas)",
+        "source": "app/globals.css"
+      },
+      "--foreground": {
+        "value": "var(--wz-text)",
+        "source": "app/globals.css"
+      },
+      "--muted-foreground": {
+        "value": "var(--wz-text-muted)",
+        "source": "app/globals.css"
+      },
+      "--border": {
+        "value": "var(--wz-border)",
+        "source": "app/globals.css"
+      },
+      "--primary": {
+        "value": "var(--wz-accent)",
+        "source": "app/globals.css"
+      },
+      "--primary-foreground": {
+        "value": "var(--wz-on-accent)",
+        "source": "app/globals.css"
+      }
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [
+      "radix-ui"
+    ],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:shadcn",
+      "source": "components.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-14T13:18:15.731Z"
+}

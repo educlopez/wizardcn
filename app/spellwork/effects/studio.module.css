@@ -1,0 +1,258 @@
+.specimen {
+	width: 100%;
+	min-width: 0;
+	display: grid;
+	gap: 1rem;
+}
+.folio p,
+.beamPlate p,
+.relay p,
+.mascotStage p {
+	margin: 0;
+	color: #e0c6d0;
+}
+.tag,
+.eyebrow {
+	font:
+		0.72rem / 1.35 ui-monospace,
+		monospace;
+}
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+	align-items: center;
+}
+.tag {
+	color: #efd0a7;
+	background: #3a2a3e;
+	border: 1px solid #8e6377;
+	border-radius: 0.24rem;
+	padding: 0.3rem 0.44rem;
+}
+.eyebrow {
+	color: #eab886 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.085em;
+}
+.folioFrame {
+	--folio-height: 19rem;
+	border: 1px solid #9a716f;
+	border-radius: 0.38rem;
+	background: #1f1729;
+	isolation: isolate;
+}
+.folioFrame canvas[content="drawable"] {
+	position: relative !important;
+	height: var(--folio-height) !important;
+}
+.folio {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	min-height: var(--folio-height);
+	gap: clamp(0.75rem, 4vw, 2.1rem);
+	padding: clamp(0.65rem, 3vw, 2rem);
+	background: radial-gradient(at 23% 30%, #503445, transparent 68%), #292036;
+	border-radius: 0.38rem;
+}
+.folio[data-leaf="II"] {
+	background: radial-gradient(at 23% 30%, #594144, transparent 68%), #292036;
+}
+.folio[data-leaf="III"] {
+	background: radial-gradient(at 23% 30%, #664738, transparent 68%), #2b2236;
+}
+.folio :is(h3, p),
+.beamPlate :is(h3, p) {
+	margin: 0.35rem 0;
+}
+.folio h3,
+.beamPlate h3,
+.relay h3,
+.mascotStage h3 {
+	font:
+		400 clamp(1.4rem, 3.8vw, 3rem) / 1.07 Georgia,
+		serif;
+	color: #ffdfb4;
+}
+.folio > div > span {
+	display: inline-flex;
+	margin-top: 0.7rem;
+}
+.folio figure {
+	margin: 0;
+	padding: 0.4rem;
+	border: 1px solid #c38d676b;
+	border-radius: 0.3rem;
+	background: #201827;
+}
+.folio img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+.folio figcaption {
+	color: #e8c1a8;
+	font:
+		0.73rem ui-monospace,
+		monospace;
+	margin: 0.38rem 0.15rem 0;
+}
+.beamGrid,
+.beamControls,
+.relaySection {
+	display: grid;
+	gap: 1rem;
+}
+.beamControls,
+.benchControls {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: end;
+}
+.beamControls > span {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+.beamPlate {
+	padding: 1.1rem;
+	min-height: 9.5rem;
+	background: radial-gradient(at 28% -23%, #6b4c4a, transparent 79%), #31263a;
+	border: 1px solid #986d7a;
+	border-radius: 10px;
+	display: grid;
+	align-content: start;
+	gap: 0.55rem;
+}
+.beamPlate h3,
+.relay h3,
+.mascotStage h3 {
+	font-size: clamp(1.4rem, 3vw, 2.35rem);
+	margin: 0.12rem 0;
+}
+.beamPlate .tag {
+	justify-self: start;
+}
+.relay {
+	display: grid;
+	gap: 0.8rem;
+	padding: 0.75rem;
+	background: #241b2f;
+	border: 1px solid #8d667f;
+	border-radius: 1rem;
+}
+.relayHeader {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+}
+.status {
+	color: #f3d9b8;
+	font: 0.8rem system-ui;
+	min-height: 1.2rem;
+	margin: 0;
+}
+.mascotGrid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+.mascotBench > div:last-child,
+.beamGrid > div:last-child {
+	justify-self: center;
+}
+.roster {
+	margin-top: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+	display: grid;
+	gap: 0.38rem;
+	align-content: start;
+}
+.rosterItem {
+	display: flex;
+	align-items: center;
+	gap: 0.36rem;
+	text-align: start;
+	padding: 0.15rem 0.65rem 0.15rem 0.13rem;
+	min-height: 54px;
+	border: 1px solid #765269;
+	border-radius: 0.26rem;
+	background: #2c2035;
+	color: #fce4c7;
+	font: inherit;
+	cursor: pointer;
+}
+.rosterItem[aria-pressed="true"] {
+	border-color: #f6bf8c;
+	background: #503347;
+	box-shadow: inset 2px 0 #f6bf8c;
+}
+.rosterItem:focus-visible {
+	outline: 2px solid #ffd08f;
+	outline-offset: 3px;
+}
+.rosterItem strong,
+.rosterItem small {
+	display: block;
+}
+.rosterItem small {
+	color: #e3bacb;
+	font-size: 0.73rem;
+}
+.mascotBench {
+	min-width: 0;
+	display: grid;
+	align-content: start;
+	gap: 1rem;
+}
+.mascotStage {
+	isolation: isolate;
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	min-height: 19rem;
+	text-align: center;
+	background: radial-gradient(
+		ellipse at 50% 46%,
+		#634860 0,
+		#36233f 34%,
+		#20172a 82%
+	);
+	border: 1px solid #956c81;
+	border-radius: 0.38rem;
+	padding: 0.8rem;
+	position: relative;
+}
+.mascotStage::before {
+	content: "";
+	position: absolute;
+	inset: 8% 17%;
+	z-index: -1;
+	border: 1px dashed #c6948270;
+	border-radius: 50%;
+	pointer-events: none;
+}
+.benchControls {
+	display: grid;
+	gap: 0.65rem;
+}
+@media (max-width: 560px) {
+	.folioFrame {
+		--folio-height: 27rem;
+	}
+	.folio,
+	.mascotGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.mascotStage {
+		min-height: 18rem;
+	}
+}
+.jsonLink {
+	color: #ffcca0;
+	text-underline-offset: 0.2em;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Spellwork — Charms in practice</title>
+    <link rel="stylesheet" href="./spellwork.css" />
+    <script type="module" src="./spellwork.js"></script>
+  </head>
+  <body>
+    <svg
+      class="definitions"
+      aria-hidden="true"
+      focusable="false"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="wood" x2="0.85" y2="1">
+          <stop stop-color="#f6c995" />
+          <stop offset=".25" stop-color="#b66c73" />
+          <stop offset=".65" stop-color="#59364c" />
+          <stop offset="1" stop-color="#2c1c37" />
+        </linearGradient>
+        <linearGradient id="plume" x2=".8" y2="1">
+          <stop stop-color="#ffebbc" />
+          <stop offset=".33" stop-color="#e4ab81" />
+          <stop offset=".73" stop-color="#986d9e" />
+          <stop offset="1" stop-color="#5a4275" />
+        </linearGradient>
+        <linearGradient id="crystal" x2=".5" y2="1">
+          <stop stop-color="#fff5c3" />
+          <stop offset=".35" stop-color="#e79d7a" />
+          <stop offset="1" stop-color="#a660ad" />
+        </linearGradient>
+        <symbol id="star" viewBox="-12 -12 24 24">
+          <path d="M0-12Q1-2 12 0Q1 2 0 12Q-1 2-12 0Q-1-2 0-12Z" />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 32 32">
+          <path
+            d="m16 2 2 11 12 3-12 2-2 12-2-12L2 16l12-3Z"
+            fill="none"
+            stroke="currentColor"
+          />
+          <circle cx="16" cy="16" r="2" fill="currentColor" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="mast">
+      <a href="./" class="brand"
+        ><svg aria-hidden="true" width="27" height="27" viewBox="0 0 32 32">
+          <use href="#spark" />
+        </svg>
+        Spellwork</a
+      >
+      <a class="edition" href="./docs">Component library →</a>
+      <button class="sound" id="sound" aria-pressed="false" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path
+            d="M3 9h4l4-4v14l-4-4H3Zm12 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"
+          /></svg
+        ><span>Sound: off</span>
+      </button>
+    </header>
+    <main>
+      <header class="intro">
+        <div>
+          <p class="label"><span>Folio 01</span> Atlas of spells</p>
+          <h1>Trabajo de <em>varita</em></h1>
+        </div>
+        <p>
+          Three implements for conjuring, levitation and light. Try them: each
+          gesture leaves a different trace.
+        </p>
+      </header>
+      <div class="plates">
+        <article class="plate casting" aria-labelledby="cast-title">
+          <div class="plate-top">
+            <span>01 / Conjuring</span><span>Button</span>
+          </div>
+          <div class="stage cast-stage" id="cast-stage" aria-hidden="true">
+            <svg
+              class="astrolabe"
+              viewBox="0 0 640 345"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g stroke="currentColor" stroke-width=".75">
+                <circle cx="335" cy="166" r="135" />
+                <circle cx="335" cy="166" r="125" stroke-dasharray="1 6" />
+                <circle cx="335" cy="166" r="111" />
+                <ellipse
+                  cx="335"
+                  cy="166"
+                  rx="211"
+                  ry="62"
+                  transform="rotate(-24 335 166)"
+                />
+                <ellipse
+                  cx="335"
+                  cy="166"
+                  rx="175"
+                  ry="57"
+                  transform="rotate(26 335 166)"
+                />
+                <path
+                  d="M55 166h535M335 18v296M335 39l127 127-127 127-127-127Zm-95 34 190 190m-190 0L430 73"
+                />
+                <path
+                  d="m111 66 44 14 35-33m297 210 42 17 42-38M80 238l27-19 26 9m375-141 21-45 44 31"
+                />
+              </g>
+              <g fill="#e1ba98">
+                <circle cx="111" cy="66" r="2" />
+                <circle cx="155" cy="80" r="2" />
+                <circle cx="190" cy="47" r="2" />
+                <circle cx="487" cy="257" r="2" />
+                <circle cx="529" cy="274" r="2" />
+                <circle cx="571" cy="236" r="2" />
+                <circle cx="529" cy="42" r="2" />
+                <circle cx="573" cy="73" r="2" />
+                <use href="#star" x="202" y="156" width="17" height="17" />
+                <use href="#star" x="452" y="156" width="17" height="17" />
+                <use href="#star" x="325" y="31" width="20" height="20" />
+              </g>
+            </svg>
+            <svg
+              class="wand"
+              viewBox="0 0 380 205"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M26 170c21-21 31-37 60-47l38-8L353 30l-5 7-215 102-29 16c-27 4-49 10-66 26l-15 2Z"
+                fill="#190f21"
+                transform="translate(0 6)"
+              />
+              <path
+                d="M26 170c21-21 31-37 60-47l38-8L353 30l-5 7-215 102-29 16c-27 4-49 10-66 26l-15 2Z"
+                fill="url(#wood)"
+                stroke="#f1b08a"
+                stroke-width="1.6"
+              />
+              <g fill="none" stroke-linecap="round">
+                <path
+                  d="M35 171c32-22 60-22 91-46l214-90M63 150l34-14m42-10L326 45m-174 73 135-57"
+                  stroke="#f9ce9d"
+                  stroke-width="1.3"
+                />
+                <path
+                  d="m43 157 6 14m6-25 8 18m10-26 7 20m9-28 7 23m6-29 8 22m6-27 7 19"
+                  stroke="#4a2d4b"
+                  stroke-width="5"
+                />
+                <path
+                  d="m44 156 6 13m7-24 8 17m10-26 6 19m9-27 8 22m5-27 8 21m7-27 6 17"
+                  stroke="#edb586"
+                  stroke-width="1.2"
+                />
+              </g>
+              <circle class="tip" cx="353" cy="32" r="2" fill="#ffe5ac" />
+            </svg>
+          </div>
+          <div class="details">
+            <div>
+              <h2 id="cast-title">Expecto Patronum</h2>
+              <p>Charge the tip and release a burst.</p>
+            </div>
+            <button type="button" class="cast" id="cast">
+              <svg aria-hidden="true" viewBox="0 0 32 32">
+                <use href="#spark" /></svg
+              >Cast spell
+            </button>
+          </div>
+          <p id="cast-result" class="readout" role="status">Wand at rest.</p>
+        </article>
+        <article class="plate feather-plate" aria-labelledby="f-title">
+          <div class="plate-top">
+            <span>02 / Levitation</span><span>Switch</span>
+          </div>
+          <div
+            class="stage feather-stage"
+            id="feather-stage"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 240 132" class="feather-art">
+              <ellipse
+                class="shade"
+                cx="121"
+                cy="107"
+                rx="62"
+                ry="9"
+                fill="#121121"
+              />
+              <path
+                d="M39 107c23-21 136-21 163 0l-9 13c-39 16-109 16-145 0Z"
+                fill="#292039"
+                stroke="#8c6886"
+              />
+              <ellipse
+                cx="121"
+                cy="107"
+                rx="82"
+                ry="15"
+                fill="none"
+                stroke="#a16f97"
+              />
+              <ellipse
+                cx="121"
+                cy="107"
+                rx="67"
+                ry="10"
+                fill="none"
+                stroke="#8c6886"
+                stroke-dasharray="2 4"
+              />
+              <g class="feather">
+                <path
+                  d="M64 100c15-30 47-68 86-70 15 0 27-9 46-22l-10 22-18 17 13-5-21 22-17 10 8-2c-25 23-61 27-72 21Z"
+                  fill="url(#plume)"
+                  stroke="#f1b893"
+                  stroke-width="1.4"
+                />
+                <g
+                  fill="none"
+                  stroke="#fff1bc"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M57 108Q111 57 184 20m-106 70 1-13m7 7 2-19m8 13 3-22m9 15 6-24m8 17 6-23m8 16 6-21m8 13 8-13m-63 49 24 1m-13-10 27-2m-13-7 27-4m-12-5 28-8m-14-2 24-11"
+                  />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="details compact">
+            <div>
+              <h2 id="f-title">Leviosa</h2>
+              <p id="feather-result">Quill at rest</p>
+            </div>
+            <label class="toggle"
+              ><input
+                id="leviosa"
+                type="checkbox"
+                role="switch"
+                aria-label="Lift quill" /><span aria-hidden="true"></span
+            ></label>
+          </div>
+        </article>
+        <article class="plate light-plate" aria-labelledby="l-title">
+          <div class="plate-top">
+            <span>03 / Illumination</span><span>Slider</span>
+          </div>
+          <div class="stage prism-stage" id="prism-stage" aria-hidden="true">
+            <svg class="prism-art" viewBox="0 0 240 126">
+              <g class="orbit" fill="none" stroke="#b899a8" stroke-width=".7">
+                <ellipse
+                  cx="120"
+                  cy="64"
+                  rx="93"
+                  ry="26"
+                  transform="rotate(-14 120 64)"
+                />
+                <ellipse
+                  cx="120"
+                  cy="64"
+                  rx="92"
+                  ry="24"
+                  transform="rotate(13 120 64)"
+                />
+                <path d="M16 65h208m-104-58v112" />
+                <circle cx="120" cy="63" r="51" stroke-dasharray="1 5" />
+              </g>
+              <ellipse
+                class="glow"
+                cx="120"
+                cy="62"
+                rx="35"
+                ry="41"
+                fill="#f3a373"
+              />
+              <path
+                d="m120 14 27 48-27 47-27-47Z"
+                fill="url(#crystal)"
+                stroke="#ffdbad"
+                stroke-width="1.4"
+              />
+              <path
+                d="m120 14 9 48-9 47-9-47Zm-27 48 27-12 27 12-27 10Z"
+                fill="#fff1b1"
+                fill-opacity=".4"
+                stroke="#fff0b7"
+                stroke-width=".9"
+              />
+              <g fill="#edbc9c">
+                <use href="#star" x="35" y="54" width="16" height="16" />
+                <use href="#star" x="189" y="47" width="13" height="13" />
+              </g>
+            </svg>
+          </div>
+          <div class="details light">
+            <div>
+              <h2 id="l-title">Lumos</h2>
+              <p>Crystal light</p>
+            </div>
+            <output for="lumos" id="light-result">42%</output>
+          </div>
+          <input
+            id="lumos"
+            class="range"
+            type="range"
+            min="0"
+            max="100"
+            value="42"
+            step="1"
+            aria-label="Lumos intensity"
+          />
+        </article>
+      </div>
+      <footer>
+        <a href="./button.html">See the enchanted button →</a
+        ><a href="./controls.html">Try the control workbench →</a
+        ><span>Original artwork · Unofficial project</span>
+      </footer>
+    </main>
+    <canvas id="effects" aria-hidden="true"></canvas>
+  </body>
+</html>

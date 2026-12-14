@@ -31,7 +31,9 @@
       "title": "Button",
       "description": "Native buttons and links with variants, sizes, and a loading state.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/tokens"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
       "files": [
         {
           "path": "registry/default/button/button.tsx",
@@ -50,7 +52,9 @@
       "title": "Input",
       "description": "Native text input with outlined, filled, invalid, read-only, and disabled styles.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/tokens"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
       "files": [
         {
           "path": "registry/default/input/input.tsx",
@@ -69,7 +73,9 @@
       "title": "Card",
       "description": "Composable card with default, outline, and featured variants and two densities.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/tokens"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
       "files": [
         {
           "path": "registry/default/card/card.tsx",
@@ -88,7 +94,10 @@
       "title": "Alert",
       "description": "Parchment notices with wax seals, optional owl delivery, five tones and opt-in live announcements.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/tokens", "@wizardcn/sealed-letter"],
+      "registryDependencies": [
+        "@wizardcn/tokens",
+        "@wizardcn/sealed-letter"
+      ],
       "files": [
         {
           "path": "registry/default/alert/alert.tsx",
@@ -112,8 +121,12 @@
       "title": "Dialog",
       "description": "Engraved modal panels with focus management, two appearances and three sizes.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/tokens"],
-      "dependencies": ["@radix-ui/react-dialog@1.3.1"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dialog@1.3.1"
+      ],
       "files": [
         {
           "path": "registry/default/dialog/dialog.tsx",
@@ -132,8 +145,12 @@
       "title": "Tabs",
       "description": "Engraved or line navigation with horizontal and vertical orientation.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/tokens"],
-      "dependencies": ["@radix-ui/react-tabs@1.2.1"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
+      "dependencies": [
+        "@radix-ui/react-tabs@1.2.1"
+      ],
       "files": [
         {
           "path": "registry/default/tabs/tabs.tsx",
@@ -180,7 +197,9 @@
       "title": "Ink Map",
       "description": "A parchment navigation map with ink trails and a native link directory.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/tokens"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
       "files": [
         {
           "path": "registry/default/ink-map/ink-map.tsx",
@@ -209,7 +228,9 @@
       "title": "Workspace Styles",
       "description": "Workspace styles for WizardCN.",
       "type": "registry:item",
-      "registryDependencies": ["@wizardcn/tokens"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
       "files": [
         {
           "path": "registry/default/workspace-styles/workspace.module.css",
@@ -228,7 +249,9 @@
       "title": "Sidebar",
       "description": "Section navigation with real links and a current location.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles"],
+      "registryDependencies": [
+        "@wizardcn/workspace-styles"
+      ],
       "files": [
         {
           "path": "registry/default/sidebar/sidebar.tsx",
@@ -242,7 +265,9 @@
       "title": "Navbar",
       "description": "Responsive brand and primary navigation with an optional action.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles"],
+      "registryDependencies": [
+        "@wizardcn/workspace-styles"
+      ],
       "files": [
         {
           "path": "registry/default/navbar/navbar.tsx",
@@ -254,14 +279,21 @@
     {
       "name": "form-controls",
       "title": "Form Controls",
-      "description": "Labeled fields, select, textarea, checkbox, radio group and switch built on native controls.",
+      "description": "Accessible native form controls, with engraved switches and an ink-set selection.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles"],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
       "files": [
         {
           "path": "registry/default/form-controls/form-controls.tsx",
           "type": "registry:component",
           "target": "@components/wizardcn/form-controls/form-controls.tsx"
+        },
+        {
+          "path": "registry/default/form-controls/form-controls.module.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/form-controls/form-controls.module.css"
         }
       ]
     },
@@ -270,7 +302,9 @@
       "title": "Table",
       "description": "A semantic table with a caption and a horizontally scrollable container.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles"],
+      "registryDependencies": [
+        "@wizardcn/workspace-styles"
+      ],
       "files": [
         {
           "path": "registry/default/table/table.tsx",
@@ -284,7 +318,9 @@
       "title": "Filters",
       "description": "Controlled search, category selection and reset for collections.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles"],
+      "registryDependencies": [
+        "@wizardcn/workspace-styles"
+      ],
       "files": [
         {
           "path": "registry/default/filters/filters.tsx",
@@ -298,7 +334,10 @@
       "title": "Data Table",
       "description": "Client-side sorting and pagination with an empty state and typed columns.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles", "@wizardcn/table"],
+      "registryDependencies": [
+        "@wizardcn/workspace-styles",
+        "@wizardcn/table"
+      ],
       "files": [
         {
           "path": "registry/default/data-table/data-table.tsx",
@@ -312,7 +351,9 @@
       "title": "Charts",
       "description": "Bar and line charts with an accessible list of values.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles"],
+      "registryDependencies": [
+        "@wizardcn/workspace-styles"
+      ],
       "files": [
         {
           "path": "registry/default/charts/charts.tsx",
@@ -326,7 +367,9 @@
       "title": "Marketing Sections",
       "description": "Composable landing hero, feature and plan grids, FAQ and final call to action.",
       "type": "registry:component",
-      "registryDependencies": ["@wizardcn/workspace-styles"],
+      "registryDependencies": [
+        "@wizardcn/workspace-styles"
+      ],
       "files": [
         {
           "path": "registry/default/marketing-sections/marketing-sections.tsx",
@@ -384,6 +427,1677 @@
           "path": "registry/default/dispatch-landing/dispatch-landing.tsx",
           "type": "registry:component",
           "target": "@components/wizardcn/dispatch-landing/dispatch-landing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "An accessible side or bottom sheet with a brass rail.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/default/drawer/drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/drawer/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "title": "Status",
+      "description": "Badge, progress, skeleton, empty state and live status.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/default/status/status.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/status/status.tsx"
+        },
+        {
+          "path": "registry/default/status/status.module.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/status/status.module.css"
+        }
+      ]
+    },
+    {
+      "name": "disclosure",
+      "title": "Disclosure",
+      "description": "Native collapsible sections with optional accordion grouping.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/default/disclosure/disclosure.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/disclosure/disclosure.tsx"
+        },
+        {
+          "path": "registry/default/disclosure/disclosure.module.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/disclosure/disclosure.module.css"
+        }
+      ]
+    },
+    {
+      "name": "floating-styles",
+      "title": "Floating Styles",
+      "description": "Common materials for floating components.",
+      "type": "registry:item",
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/default/floating-styles/floating.module.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/floating-styles/floating.module.css"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "description": "Keyboard-driven action menus with an engraved selection rail.",
+      "type": "registry:component",
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu@2.2.4"
+      ],
+      "registryDependencies": [
+        "@wizardcn/tokens",
+        "@wizardcn/floating-styles"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/dropdown-menu/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "description": "An anchored panel for small forms and actions.",
+      "type": "registry:component",
+      "dependencies": [
+        "@radix-ui/react-popover@1.3.4"
+      ],
+      "registryDependencies": [
+        "@wizardcn/tokens",
+        "@wizardcn/floating-styles"
+      ],
+      "files": [
+        {
+          "path": "registry/default/popover/popover.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/popover/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "description": "A short supplementary label for hover and focus.",
+      "type": "registry:component",
+      "dependencies": [
+        "@radix-ui/react-tooltip@1.4.4"
+      ],
+      "registryDependencies": [
+        "@wizardcn/tokens",
+        "@wizardcn/floating-styles"
+      ],
+      "files": [
+        {
+          "path": "registry/default/tooltip/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/tooltip/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "Explicit confirmation with the safe action focused first.",
+      "type": "registry:component",
+      "dependencies": [
+        "@radix-ui/react-alert-dialog@1.2.4"
+      ],
+      "registryDependencies": [
+        "@wizardcn/tokens",
+        "@wizardcn/dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/default/alert-dialog/alert-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/alert-dialog/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "description": "Dismissible notifications with a shared viewport.",
+      "type": "registry:component",
+      "dependencies": [
+        "@radix-ui/react-toast@1.3.4"
+      ],
+      "registryDependencies": [
+        "@wizardcn/tokens"
+      ],
+      "files": [
+        {
+          "path": "registry/default/toast/toast.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/toast/toast.tsx"
+        },
+        {
+          "path": "registry/default/toast/toast.module.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/toast/toast.module.css"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-core",
+      "title": "Spellwork Core",
+      "description": "Scoped styles and shared motion primitives for the Spellwork collection.",
+      "type": "registry:item",
+      "files": [
+        {
+          "path": "registry/default/spellwork-core/runtime.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/runtime.ts"
+        },
+        {
+          "path": "registry/default/spellwork-core/field.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-core/field.tsx"
+        },
+        {
+          "path": "registry/default/spellwork-core/panel.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-core/panel.tsx"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/spellwork.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/spellwork.css"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-button.js",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-button.js"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-button.d.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-button.d.ts"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-light.js",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-light.js"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-light.d.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-light.d.ts"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-pickers.js",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-pickers.js"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-pickers.d.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-pickers.d.ts"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-entrances.js",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-entrances.js"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-entrances.d.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-entrances.d.ts"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-button",
+      "title": "Spellwork Button",
+      "description": "A brass and enamel button with a perimeter charge and release.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-button/spellwork-button.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-button/spellwork-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-input",
+      "title": "Spellwork Input",
+      "description": "A native text field with an engraved nib and an ink trace.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-input/spellwork-input.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-input/spellwork-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-textarea",
+      "title": "Spellwork Textarea",
+      "description": "A multiline ink field that preserves native editing and resizing.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-textarea/spellwork-textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-textarea/spellwork-textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-file-input",
+      "title": "Spellwork File Input",
+      "description": "A native file chooser with an English attachment face and ink response.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-file-input/spellwork-file-input.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-file-input/spellwork-file-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-checkbox",
+      "title": "Spellwork Checkbox",
+      "description": "A native checkbox that stamps its mark into wax.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-checkbox/spellwork-checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-checkbox/spellwork-checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-radio-group",
+      "title": "Spellwork Radio Group",
+      "description": "Single choice with diamond wax marks and native keyboard navigation.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-radio-group/spellwork-radio-group.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-radio-group/spellwork-radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-switch",
+      "title": "Spellwork Switch",
+      "description": "A levitating quill inside a native switch.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-switch/spellwork-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-switch/spellwork-switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-slider",
+      "title": "Spellwork Slider",
+      "description": "A crystal that follows the value and radiates light as it moves.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-slider/spellwork-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-slider/spellwork-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-select",
+      "title": "Spellwork Select",
+      "description": "An illuminated listbox with a native select fallback.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-select/spellwork-select.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-select/spellwork-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-date-picker",
+      "title": "Spellwork Date Picker",
+      "description": "A keyboard-operable almanac with a native date input fallback.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-date-picker/spellwork-date-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-date-picker/spellwork-date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-dialog",
+      "title": "Spellwork Dialog",
+      "description": "A native modal with a seal that blooms at the latch.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-dialog/spellwork-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-dialog/spellwork-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-drawer",
+      "title": "Spellwork Drawer",
+      "description": "A side panel with a light charge along its brass rails.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-drawer/spellwork-drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-drawer/spellwork-drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-disclosure",
+      "title": "Spellwork Disclosure",
+      "description": "Native details with a turning clasp and illuminated edge.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-disclosure/spellwork-disclosure.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-disclosure/spellwork-disclosure.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-card",
+      "title": "Spellwork Card",
+      "description": "An engraved surface for related content and actions.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-card/spellwork-card.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-card/spellwork-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-alert",
+      "title": "Spellwork Alert",
+      "description": "A quiet, readable notice with optional live announcements.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-alert/spellwork-alert.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-alert/spellwork-alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-badge",
+      "title": "Spellwork Badge",
+      "description": "Compact labels with distinct neutral, success, warning and danger tones.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-badge/spellwork-badge.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-badge/spellwork-badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-avatar",
+      "title": "Spellwork Avatar",
+      "description": "An initials medallion with an optional image.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-avatar/spellwork-avatar.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-avatar/spellwork-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-kbd",
+      "title": "Spellwork Kbd",
+      "description": "A small engraved keycap for a keyboard shortcut.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-kbd/spellwork-kbd.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-kbd/spellwork-kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-separator",
+      "title": "Spellwork Separator",
+      "description": "A horizontal or vertical dividing rule.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-separator/spellwork-separator.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-separator/spellwork-separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-progress",
+      "title": "Spellwork Progress",
+      "description": "An accessible native progress track for a known or unknown value.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-progress/spellwork-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-progress/spellwork-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-skeleton",
+      "title": "Spellwork Skeleton",
+      "description": "A low-motion loading placeholder that stays out of the accessibility tree.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-skeleton/spellwork-skeleton.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-skeleton/spellwork-skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-spinner",
+      "title": "Spellwork Spinner",
+      "description": "A rotating crystal with a readable loading state.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-spinner/spellwork-spinner.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-spinner/spellwork-spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-empty",
+      "title": "Spellwork Empty",
+      "description": "An empty tray with text and room for a next action.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-empty/spellwork-empty.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-empty/spellwork-empty.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-aspect-ratio",
+      "title": "Spellwork Aspect Ratio",
+      "description": "Keeps media inside a stable frame at a custom ratio.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-aspect-ratio/spellwork-aspect-ratio.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-aspect-ratio/spellwork-aspect-ratio.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-breadcrumb",
+      "title": "Spellwork Breadcrumb",
+      "description": "A trail of real links with the current page identified.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-breadcrumb/spellwork-breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-breadcrumb/spellwork-breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-pagination",
+      "title": "Spellwork Pagination",
+      "description": "Previous and next actions with a compact page window.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-pagination/spellwork-pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-pagination/spellwork-pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-tabs",
+      "title": "Spellwork Tabs",
+      "description": "Tabbed content with keyboard navigation and a flash on activation.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "@radix-ui/react-tabs@1.2.1"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-tabs/spellwork-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-tabs/spellwork-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-table",
+      "title": "Spellwork Table",
+      "description": "A semantic table inside a scrollable frame.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-foundations"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-table/spellwork-table.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-table/spellwork-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-data-table",
+      "title": "Spellwork Data Table",
+      "description": "Filter, sort and page records without leaving the table.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-table",
+        "@wizardcn/spellwork-pagination",
+        "@wizardcn/spellwork-input"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-data-table/spellwork-data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-data-table/spellwork-data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-collapsible",
+      "title": "Spellwork Collapsible",
+      "description": "Native details with a brief luminous opening trace.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-collapsible/spellwork-collapsible.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-collapsible/spellwork-collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-accordion",
+      "title": "Spellwork Accordion",
+      "description": "Grouped disclosures with native single- or multiple-open behavior.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-accordion/spellwork-accordion.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-accordion/spellwork-accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-toggle",
+      "title": "Spellwork Toggle",
+      "description": "A pressed-state button with an etched edge response.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-toggle/spellwork-toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-toggle/spellwork-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-toggle-group",
+      "title": "Spellwork Toggle Group",
+      "description": "A related set of single- or multiple-choice toggle buttons.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-toggle-group/spellwork-toggle-group.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-toggle-group/spellwork-toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-dropdown-menu",
+      "title": "Spellwork Dropdown Menu",
+      "description": "A keyboard-driven action menu edged with a pulse of light.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-button"
+      ],
+      "dependencies": [
+        "@radix-ui/react-dropdown-menu@2.2.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-dropdown-menu/spellwork-dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-dropdown-menu/spellwork-dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-popover",
+      "title": "Spellwork Popover",
+      "description": "An anchored panel for small settings and actions.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-button"
+      ],
+      "dependencies": [
+        "@radix-ui/react-popover@1.3.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-popover/spellwork-popover.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-popover/spellwork-popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-tooltip",
+      "title": "Spellwork Tooltip",
+      "description": "A brief description for hover and keyboard focus.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "@radix-ui/react-tooltip@1.4.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-tooltip/spellwork-tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-tooltip/spellwork-tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-alert-dialog",
+      "title": "Spellwork Alert Dialog",
+      "description": "An explicit confirmation panel with a luminous seal.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-button"
+      ],
+      "dependencies": [
+        "@radix-ui/react-alert-dialog@1.2.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-alert-dialog/spellwork-alert-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-alert-dialog/spellwork-alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-toast",
+      "title": "Spellwork Toast",
+      "description": "Dismissible notifications in a shared viewport.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-button"
+      ],
+      "dependencies": [
+        "@radix-ui/react-toast@1.3.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-toast/spellwork-toast.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-toast/spellwork-toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-attachment",
+      "title": "Spellwork Attachment",
+      "description": "A document row with an optional image, metadata and link.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-attachment/spellwork-attachment.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-attachment/spellwork-attachment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-bubble",
+      "title": "Spellwork Bubble",
+      "description": "A message surface for incoming, outgoing and exceptional content.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-bubble/spellwork-bubble.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-bubble/spellwork-bubble.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-button-group",
+      "title": "Spellwork Button Group",
+      "description": "Connect related actions in a labeled horizontal or vertical group.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-button-group/spellwork-button-group.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-button-group/spellwork-button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-calendar",
+      "title": "Spellwork Calendar",
+      "description": "An inline DayPicker calendar with selection modes and keyboard navigation.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "react-day-picker@10.0.3"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-calendar/spellwork-calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-calendar/spellwork-calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-carousel",
+      "title": "Spellwork Carousel",
+      "description": "Browse one panel at a time with manual controls and position feedback.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-carousel/spellwork-carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-carousel/spellwork-carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-chart",
+      "title": "Spellwork Chart",
+      "description": "Horizontal comparison bars with text labels and visible values.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-chart/spellwork-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-chart/spellwork-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-code-block",
+      "title": "Spellwork Code Block",
+      "description": "A scrollable code specimen with clipboard feedback.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-foundations"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-code-block/spellwork-code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-code-block/spellwork-code-block.tsx"
+        }
+      ],
+      "dependencies": [
+        "prismjs@1.30.0",
+        "@types/prismjs@1.26.6"
+      ]
+    },
+    {
+      "name": "spellwork-combobox",
+      "title": "Spellwork Combobox",
+      "description": "Search available options and commit a selection from a popover.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "cmdk@1.1.1",
+        "@radix-ui/react-popover@1.3.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-combobox/spellwork-combobox.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-combobox/spellwork-combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-command",
+      "title": "Spellwork Command",
+      "description": "Filter commands from the keyboard and execute the selected action.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "cmdk@1.1.1"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-command/spellwork-command.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-command/spellwork-command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-context-menu",
+      "title": "Spellwork Context Menu",
+      "description": "A context menu for actions on a specific record.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "@radix-ui/react-context-menu@2.4.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-context-menu/spellwork-context-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-context-menu/spellwork-context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-direction",
+      "title": "Spellwork Direction",
+      "description": "Provide text direction to styled content and compatible Radix primitives.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "@radix-ui/react-direction@1.2.2"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-direction/spellwork-direction.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-direction/spellwork-direction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-field",
+      "title": "Spellwork Field",
+      "description": "Pair a control with a programmatic label, description or error.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-field/spellwork-field.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-field/spellwork-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-hover-card",
+      "title": "Spellwork Hover Card",
+      "description": "A supplementary preview for a link, with the destination still reachable directly.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "@radix-ui/react-hover-card@1.2.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-hover-card/spellwork-hover-card.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-hover-card/spellwork-hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-input-group",
+      "title": "Spellwork Input Group",
+      "description": "Add a visible prefix or suffix to a labeled input.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-input-group/spellwork-input-group.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-input-group/spellwork-input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-input-otp",
+      "title": "Spellwork Input OTP",
+      "description": "An autofill-friendly one-time code input with individually styled slots.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "input-otp@1.5.0"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-input-otp/spellwork-input-otp.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-input-otp/spellwork-input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-item",
+      "title": "Spellwork Item",
+      "description": "A content row with optional media and actions.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-item/spellwork-item.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-item/spellwork-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-label",
+      "title": "Spellwork Label",
+      "description": "Use a styled native label to name a form control.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-label/spellwork-label.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-label/spellwork-label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-marker",
+      "title": "Spellwork Marker",
+      "description": "Highlight important words without changing the reading order.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-marker/spellwork-marker.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-marker/spellwork-marker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-menubar",
+      "title": "Spellwork Menubar",
+      "description": "Organize keyboard-navigable action menus in a persistent bar.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "@radix-ui/react-menubar@1.2.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-menubar/spellwork-menubar.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-menubar/spellwork-menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-message",
+      "title": "Spellwork Message",
+      "description": "A conversational row with author, portrait, time and message content.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-avatar",
+        "@wizardcn/spellwork-bubble"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-message/spellwork-message.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-message/spellwork-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-message-scroller",
+      "title": "Spellwork Message Scroller",
+      "description": "Follow newly appended messages without pulling readers away from history.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-foundations"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-message-scroller/spellwork-message-scroller.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-message-scroller/spellwork-message-scroller.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-native-select",
+      "title": "Spellwork Native Select",
+      "description": "Use the platform option picker with a Spellwork field.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-native-select/spellwork-native-select.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-native-select/spellwork-native-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-navigation-menu",
+      "title": "Spellwork Navigation Menu",
+      "description": "Top-level links and grouped destinations for a site or application.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "@radix-ui/react-navigation-menu@1.4.4"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-navigation-menu/spellwork-navigation-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-navigation-menu/spellwork-navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-questionnaire",
+      "title": "Spellwork Questionnaire",
+      "description": "Guide users through text, single-choice and multiple-choice prompts.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-questionnaire/spellwork-questionnaire.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-questionnaire/spellwork-questionnaire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-resizable",
+      "title": "Spellwork Resizable",
+      "description": "A split pane that responds to pointer and keyboard resizing.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "react-resizable-panels@4.27.3"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-resizable/spellwork-resizable.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-resizable/spellwork-resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-scroll-area",
+      "title": "Spellwork Scroll Area",
+      "description": "A labeled native scroll region with a themed scrollbar.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-foundations"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-scroll-area/spellwork-scroll-area.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-scroll-area/spellwork-scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-sheet",
+      "title": "Spellwork Sheet",
+      "description": "A modal sheet anchored to the start, end or bottom edge.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-button"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-sheet/spellwork-sheet.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-sheet/spellwork-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-sidebar",
+      "title": "Spellwork Sidebar",
+      "description": "Collapsible application navigation with named sections and an active link.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-sidebar/spellwork-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-sidebar/spellwork-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-trace",
+      "title": "Spellwork Trace",
+      "description": "Make execution steps, progress and failures easy to scan.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-trace/spellwork-trace.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-trace/spellwork-trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-typography",
+      "title": "Spellwork Typography",
+      "description": "Set a visual hierarchy independently of the semantic HTML tag.",
+      "type": "registry:component",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-typography/spellwork-typography.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-typography/spellwork-typography.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-foundations",
+      "title": "Spellwork Foundations",
+      "description": "Opt-in hover, native scrollbars, control sizes, spacing and fluid typography.",
+      "type": "registry:style",
+      "files": [
+        {
+          "path": "registry/default/spellwork-foundations/spellwork-foundations.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-foundations/spellwork-foundations.css"
+        },
+        {
+          "path": "registry/default/spellwork-foundations/spellwork-fluid-hover.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-foundations/spellwork-fluid-hover.tsx"
+        },
+        {
+          "path": "registry/default/spellwork-foundations/spellwork-scroll.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-foundations/spellwork-scroll.ts"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-report-ledger",
+      "title": "Report Ledger",
+      "description": "A sortable, filterable dashboard records panel with avatars.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-data-table",
+        "@wizardcn/spellwork-badge",
+        "@wizardcn/spellwork-native-select",
+        "@wizardcn/spellwork-avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-report-ledger/spellwork-report-ledger.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-report-ledger/spellwork-report-ledger.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-digest-settings",
+      "title": "Digest Settings",
+      "description": "An accessible notification preferences form with save feedback.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-input",
+        "@wizardcn/spellwork-switch",
+        "@wizardcn/spellwork-native-select",
+        "@wizardcn/spellwork-button",
+        "@wizardcn/spellwork-alert"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-digest-settings/spellwork-digest-settings.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-digest-settings/spellwork-digest-settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-auth-block",
+      "title": "Auth Blocks",
+      "description": "Login and signup compositions with validated forms and delegated auth handlers.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-input",
+        "@wizardcn/spellwork-button",
+        "@wizardcn/spellwork-alert"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-auth-block/spellwork-auth-block.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-auth-block/spellwork-auth-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-sidebar-block",
+      "title": "Sidebar Blocks",
+      "description": "Application navigation with search, version selection and collapsible groups.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-foundations",
+        "@wizardcn/spellwork-input",
+        "@wizardcn/spellwork-native-select",
+        "@wizardcn/spellwork-calendar",
+        "@wizardcn/spellwork-dialog",
+        "@wizardcn/spellwork-dropdown-menu",
+        "@wizardcn/spellwork-popover",
+        "@wizardcn/spellwork-tabs",
+        "@wizardcn/spellwork-switch"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-sidebar-block/spellwork-sidebar-block.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-sidebar-block/spellwork-sidebar-block.tsx"
+        },
+        {
+          "path": "registry/default/spellwork-sidebar-block/spellwork-sidebar-recipes.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-sidebar-block/spellwork-sidebar-recipes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-dashboard-block",
+      "title": "Dashboard Block",
+      "description": "An application shell with period filters, chart and report ledger.",
+      "type": "registry:block",
+      "registryDependencies": [
+        "@wizardcn/spellwork-chart-suite",
+        "@wizardcn/spellwork-native-select",
+        "@wizardcn/spellwork-sidebar-block",
+        "@wizardcn/spellwork-report-ledger"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-dashboard-block/spellwork-dashboard-block.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-dashboard-block/spellwork-dashboard-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-chart-suite",
+      "title": "Spellwork Chart Suite",
+      "description": "Themed area, bar, line, pie, radar, and radial charts with accessible data tables.",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "dependencies": [
+        "recharts@3.11.3",
+        "react-is@19.3.1"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-chart-suite/spellwork-chart-suite.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-chart-suite/spellwork-chart-suite.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-fx-core",
+      "title": "Visual motion policy",
+      "description": "Shared reduced-motion, forced-colors and visibility policy.",
+      "type": "registry:lib",
+      "files": [
+        {
+          "path": "registry/default/spellwork-fx-core/motion.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-fx-core/motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-beam",
+      "title": "Border Beam",
+      "description": "An intent-driven or continuous animated border, powered by Border Beam.",
+      "type": "registry:ui",
+      "dependencies": [
+        "border-beam@1.4.1"
+      ],
+      "registryDependencies": [
+        "@wizardcn/spellwork-fx-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-beam/spellwork-beam.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-beam/spellwork-beam.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-voice",
+      "title": "Voice Relay",
+      "description": "A local audio-reactive glow with explicit microphone opt-in.",
+      "type": "registry:ui",
+      "dependencies": [
+        "voice-glow@0.5.0"
+      ],
+      "registryDependencies": [
+        "@wizardcn/spellwork-fx-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-voice/spellwork-voice.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-voice/spellwork-voice.tsx"
+        },
+        {
+          "path": "registry/default/spellwork-voice/microphone.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-voice/microphone.ts"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-veil",
+      "title": "Veil Transition",
+      "description": "Scoped Glimm sweeps with optional HTML-in-Canvas motion.",
+      "type": "registry:ui",
+      "dependencies": [
+        "glimm@0.5.0"
+      ],
+      "registryDependencies": [
+        "@wizardcn/spellwork-fx-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-veil/spellwork-veil.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-veil/spellwork-veil.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-familiar",
+      "title": "Agent Familiar",
+      "description": "Seven bundled Open Bot Avatar silhouettes with live states and a static fallback.",
+      "type": "registry:ui",
+      "dependencies": [
+        "open-bot-avatar@0.5.2"
+      ],
+      "registryDependencies": [
+        "@wizardcn/spellwork-fx-core"
+      ],
+      "files": [
+        {
+          "path": "registry/default/spellwork-familiar/spellwork-familiar.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-familiar/spellwork-familiar.tsx"
+        },
+        {
+          "path": "registry/default/spellwork-familiar/familiar.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-familiar/familiar.css"
+        },
+        {
+          "path": "registry/default/spellwork-familiar/familiar-art.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-familiar/familiar-art.ts"
+        },
+        {
+          "path": "registry/default/spellwork-familiar/familiar-finish.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-familiar/familiar-finish.ts"
+        },
+        {
+          "path": "registry/default/spellwork-familiar/familiar-definitions.json",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-familiar/familiar-definitions.json"
         }
       ]
     }

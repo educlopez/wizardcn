@@ -14,8 +14,9 @@ export default function Home() {
           WizardCN
         </a>
         <nav aria-label="Main navigation">
-          <a href="/components">Components</a>
-          <a href="/templates">Templates</a>
+          <a href="/spellwork/docs">Components</a>
+          <a href="/spellwork">Spellwork</a>
+
         </nav>
       </header>
       <main>
@@ -34,7 +35,7 @@ export default function Home() {
               components for the everyday work of forms, messages and
               dashboards.
             </p>
-            <ButtonLink href="/components" size="lg">
+            <ButtonLink href="/spellwork/docs" size="lg">
               Explore the library
             </ButtonLink>
           </div>
@@ -51,7 +52,7 @@ export default function Home() {
                 "01",
                 "The component library",
                 "Controls, navigation and correspondence",
-                "/components",
+                "/spellwork/docs",
               ],
               [
                 "02",
@@ -86,7 +87,7 @@ export default function Home() {
       </main>
       <footer className={s.bottom}>
         WizardCN · Original artwork and foley{" "}
-        <a href="/templates">Browse templates →</a>
+        <a href="/spellwork/blocks">Browse blocks →</a>
       </footer>
     </div>
   );

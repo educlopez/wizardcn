@@ -1,0 +1,69 @@
+.command {
+	width: min(100%, 36rem);
+	margin-block: 1.2rem;
+}
+.families {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.22rem 0.55rem;
+	margin: 1.65rem 0;
+	border-bottom: 1px solid #76546a;
+}
+.families a {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 0.62rem;
+	min-height: 44px;
+	color: #e5c7d7;
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+}
+.families a[aria-current="page"] {
+	color: #ffdcad;
+	border-color: #eeb784;
+	background: #2e2137;
+}
+.families a:focus-visible {
+	outline: 2px solid #ffd08f;
+	outline-offset: 3px;
+}
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+.card {
+	min-width: 0;
+	border: 1px solid #76566c;
+	background: #251c30;
+	padding: clamp(0.65rem, 2vw, 1.15rem);
+	border-radius: 0.4rem;
+	scroll-margin-top: 7rem;
+}
+.card h2 {
+	margin: 0.25rem 0;
+}
+.card > p {
+	color: #d8b8cb;
+	font-size: 0.87rem;
+	margin: 0.5rem 0 1rem;
+}
+.plot {
+	position: relative;
+	min-width: 0;
+	display: grid;
+	gap: 0.55rem;
+}
+.plot :global(.sw-tab) {
+	font-size: 0.76rem;
+	min-height: 37px;
+}
+.range {
+	width: fit-content;
+	max-width: 100%;
+}
+@media (max-width: 780px) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

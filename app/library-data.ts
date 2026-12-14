@@ -19,6 +19,75 @@ type Documentation = {
 };
 
 const copy = {
+  "alert-dialog": {
+    group: "Feedback",
+    summary: "Explicit confirmation with the safe action focused first.",
+    usage: `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/wizardcn/alert-dialog/alert-dialog";
+
+export function RemoveDraft() {
+  return <AlertDialog><AlertDialogTrigger>Discard draft</AlertDialogTrigger><AlertDialogContent>
+    <AlertDialogTitle>Discard draft?</AlertDialogTitle><AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+    <AlertDialogCancel>Keep draft</AlertDialogCancel><AlertDialogAction>Discard</AlertDialogAction>
+  </AlertDialogContent></AlertDialog>;
+}`,
+    note: "Keep both cancel and confirm available. Use a regular dialog for routine, non-confirmation content.",
+  },
+  toast: {
+    group: "Feedback",
+    summary:
+      "Brief dismissible feedback with keyboard access to the notification viewport.",
+    usage: `import { ToastProvider, Toast, ToastTitle, ToastClose, ToastViewport } from "@/components/wizardcn/toast/toast";
+
+export function SavedNotice({ open }: { open: boolean }) {
+  return <ToastProvider><Toast open={open}><ToastTitle>Saved</ToastTitle><ToastClose>Dismiss</ToastClose></Toast><ToastViewport /></ToastProvider>;
+}`,
+    note: "Use one provider and viewport per application area. Pair controlled open with onOpenChange; never rely on a toast for an error that requires action.",
+  },
+  drawer: {
+    group: "Feedback",
+    summary: "Side and bottom sheets with keyboard focus management.",
+    usage:
+      'import { Drawer, DrawerTrigger, DrawerContent, DrawerTitle, DrawerDescription } from "@/components/wizardcn/drawer/drawer";\n\nexport function Example() {\n  return <Drawer><DrawerTrigger>Settings</DrawerTrigger><DrawerContent><DrawerTitle>Settings</DrawerTitle><DrawerDescription>Edit this workspace.</DrawerDescription></DrawerContent></Drawer>;\n}',
+    note: "Use side=start, end or bottom. Keep the title and description available to assistive technology.",
+  },
+  status: {
+    group: "Feedback",
+    summary:
+      "Badges, progress, loading placeholders, empty states and live notices.",
+    usage:
+      'import { Badge, Progress } from "@/components/wizardcn/status/status";\n\nexport function Example() {\n  return <><Badge tone="success">Ready</Badge><Progress label="Storage used" value={42} /></>;\n}',
+    note: "Mount StatusNotice before adding text. Skeleton is decorative; label the surrounding loading state.",
+  },
+  disclosure: {
+    group: "Navigation",
+    summary:
+      "Native collapsible sections with a brass hinge and optional single-open grouping.",
+    usage:
+      'import { Disclosure } from "@/components/wizardcn/disclosure/disclosure";\n\nexport function Example() {\n  return <Disclosure label="Workspace access">Invite members to share access.</Disclosure>;\n}',
+    note: "Use the same name on sibling disclosures to group them; use a different name for each separate group.",
+  },
+  "dropdown-menu": {
+    group: "Navigation",
+    summary:
+      "An action menu with arrow navigation, typeahead and focus return.",
+    usage:
+      'import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/wizardcn/dropdown-menu/dropdown-menu";\n\nexport function Example() {\n  return <DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem>Open report</DropdownMenuItem></DropdownMenuContent></DropdownMenu>;\n}',
+    note: "Use onSelect for actions and asChild for links. Put forms inside a popover or drawer instead.",
+  },
+  popover: {
+    group: "Feedback",
+    summary: "An anchored panel for settings, filters and lightweight actions.",
+    usage:
+      'import { Popover, PopoverTrigger, PopoverContent } from "@/components/wizardcn/popover/popover";\n\nexport function Example() {\n  return <Popover><PopoverTrigger>Filters</PopoverTrigger><PopoverContent aria-label="Filters">Choose a date range.</PopoverContent></Popover>;\n}',
+    note: "Give the panel an accessible name; pass theme explicitly if its portal should use parchment.",
+  },
+  tooltip: {
+    group: "Feedback",
+    summary: "Supplementary information for hover and keyboard focus.",
+    usage:
+      'import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/wizardcn/tooltip/tooltip";\n\nexport function Example() {\n  return <TooltipProvider><Tooltip><TooltipTrigger>Workspace access</TooltipTrigger><TooltipContent>Invitation only</TooltipContent></Tooltip></TooltipProvider>;\n}',
+    note: "Do not put interactive controls or essential information inside a tooltip.",
+  },
   sidebar: {
     group: "Navigation",
     summary: "Section navigation with real links and a current location.",
@@ -42,13 +111,13 @@ export function Example() {
   "form-controls": {
     group: "Forms",
     summary:
-      "Labeled fields, select, textarea, checkbox, radio group and switch built on native controls.",
+      "Native fields, select, textarea, checkbox, radio, slider, file input and switch with a shared WizardCN finish.",
     usage: `import { Field, Select } from "@/components/wizardcn/form-controls/form-controls";
 
 export function Example() {
   return <Field label="Team"><Select name="team"><option>Atlas</option></Select></Field>;
 }`,
-    note: "Labeled fields, select, textarea, checkbox, radio group and switch built on native controls. See it in the Scriptorium templates.",
+    note: "Pass one labelable control to Field. Set hint and error for programmatic descriptions; pass name for native FormData. FileInput only selects files; it never uploads.",
   },
   table: {
     group: "Data",
@@ -265,7 +334,10 @@ export function WorkspaceMap() {
 export type LibrarySlug = keyof typeof copy;
 
 export const libraryItems = registry.items
-  .filter((item) => item.type === "registry:component")
+  .filter(
+    (item) =>
+      item.type === "registry:component" && !item.name.startsWith("spellwork-"),
+  )
   .map((item) => {
     const slug = item.name as LibrarySlug;
     if (!Object.hasOwn(copy, slug)) {

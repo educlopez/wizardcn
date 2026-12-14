@@ -1,0 +1,15 @@
+.preview {
+	min-height: 100dvh;
+	color: #fce5cc;
+	background: radial-gradient(at 48% 0%, #3b2a46, transparent 71%), #1d1729;
+	padding: clamp(0.65rem, 3vw, 2rem);
+	font: 400 0.9rem / 1.5 system-ui;
+	color-scheme: dark;
+	display: flow-root;
+}
+.preview :where(a) {
+	text-underline-offset: 0.2em;
+}
+.preview :where(p) {
+	margin: 0.45rem 0;
+}

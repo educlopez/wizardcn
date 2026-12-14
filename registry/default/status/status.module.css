@@ -1,0 +1,66 @@
+.badge,
+.readout,
+.empty,
+.notice {
+  font-family: var(--wz-font-body);
+}
+.badge,
+.notice {
+  --_ink: var(--wz-accent);
+}
+[data-tone="success"]:is(.badge, .notice) {
+  --_ink: var(--wz-success);
+}
+[data-tone="warning"]:is(.badge, .notice) {
+  --_ink: var(--wz-warning);
+}
+[data-tone="danger"]:is(.badge, .notice) {
+  --_ink: var(--wz-danger);
+}
+.badge {
+  display: inline-flex;
+  padding: 0.22rem 0.58rem;
+  border: 1px solid currentColor;
+  color: var(--_ink);
+  font-size: 0.75rem;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--_ink) 10%, var(--wz-surface));
+}
+.readout {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--wz-text);
+}
+.readout progress {
+  inline-size: 100%;
+  block-size: 0.7rem;
+  accent-color: var(--wz-metal);
+}
+.skeleton {
+  min-block-size: 1.15em;
+  border-radius: var(--wz-radius-control);
+  background: var(--wz-surface-muted);
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  border-block: 1px solid var(--wz-border);
+  color: var(--wz-text-muted);
+}
+.empty strong {
+  color: var(--wz-text);
+  font: 650 1.15rem var(--wz-font-engraved);
+}
+.empty svg {
+  inline-size: 2.5rem;
+  color: var(--wz-metal);
+}
+.notice:not(:empty) {
+  border-inline-start: 3px solid var(--_ink);
+  padding: 0.75rem 1rem;
+  background: var(--wz-surface-muted);
+  color: var(--wz-text);
+}

@@ -15,6 +15,17 @@ Open `http://localhost:3000`. The catalog is at `/components`; each component ha
 
 To add a catalog entry, declare the component and its files in `registry.json`, add the usage and category to `app/library-data.ts`, and supply its demos in `app/components/component-demos.tsx`. The homepage cards, sidebar and generated routes use that shared index.
 
+## Spellwork
+
+The Spellwork edition lives at `/spellwork/docs`. Use **Cmd+K** or **Ctrl+K** to jump to components, foundations and patterns.
+
+- `/spellwork/docs/coverage` tracks the 66 shadcn equivalents separately from Spellwork originals.
+- `/spellwork/docs/system` documents the separately installable `spellwork-foundations`: shared hover, scrollbar, size, spacing and typography utilities.
+- `/spellwork/blocks` stacks installable blocks with isolated responsive previews and source files.
+- `/spellwork/charts` shows installable area, bar, line, pie, radar, radial and tooltip examples.
+- The Effects category in `/spellwork/docs` has installable Veil Transition, Border Beam, Voice Relay, and Agent Familiar components, each with its own preview and source.
+- See the [component-by-component motion review](docs/spellwork-catalog-review.md) before adding another effect to a routine interaction.
+
 ## Install the foundations
 
 Run this from a React + TypeScript shadcn project with CSS Modules. Replace the origin with the one running WizardCN:

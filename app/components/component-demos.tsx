@@ -25,6 +25,7 @@ import {
 } from "./interaction-demos";
 import { WorkspaceDemo } from "./workspace-demos";
 import { InkMapDemo } from "./ink-map-demo";
+import { BasicWorkbenchDemo } from "./foundation-workbench";
 import styles from "./library.module.css";
 
 function ButtonDemo() {
@@ -141,6 +142,16 @@ function CardDemo() {
 
 export function ComponentDemo({ slug }: { slug: LibrarySlug }) {
   switch (slug) {
+    case "form-controls":
+    case "alert-dialog":
+    case "toast":
+    case "drawer":
+    case "status":
+    case "disclosure":
+    case "dropdown-menu":
+    case "popover":
+    case "tooltip":
+      return <BasicWorkbenchDemo kind={slug} />;
     case "button":
       return <ButtonDemo />;
     case "input":
@@ -336,6 +347,15 @@ function LetterVariants() {
 
 export function ComponentVariants({ slug }: { slug: LibrarySlug }) {
   switch (slug) {
+    case "alert-dialog":
+    case "toast":
+    case "drawer":
+    case "status":
+    case "disclosure":
+    case "dropdown-menu":
+    case "popover":
+    case "tooltip":
+      return <BasicWorkbenchDemo kind={slug} alternate />;
     case "button":
       return <ButtonVariants />;
     case "input":
