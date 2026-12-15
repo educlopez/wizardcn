@@ -17,8 +17,7 @@
   background: none;
   color: var(--charm-ink);
   font:
-    700 0.94rem/1.2 system-ui,
-    sans-serif;
+    700 0.94rem/1.2 var(--sw-font-body, system-ui, sans-serif);
   text-align: center;
   cursor: pointer;
   position: relative;

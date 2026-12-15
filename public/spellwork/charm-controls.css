@@ -47,8 +47,7 @@ fieldset legend {
   border-radius: 4px;
   padding: 0.55rem 2.45rem 0.55rem 0.7rem;
   font:
-    1rem/1.4 system-ui,
-    sans-serif;
+    1rem/1.4 var(--sw-font-body, system-ui, sans-serif);
 }
 .ink-control textarea {
   resize: vertical;

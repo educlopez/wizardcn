@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CatalogSearch } from "./docs/catalog-search";
 import { catalog } from "./docs/catalog";
-import { SpellworkMark } from "./mark";
 import { SpellworkChapterLink } from "./chapter-link";
 import { SpellworkVeilProvider } from "@/registry/default/spellwork-veil/spellwork-veil";
 import "@/registry/default/spellwork-foundations/spellwork-foundations.css";
@@ -23,15 +22,15 @@ export default function SpellworkLayout({ children }: { children: ReactNode }) {
 				<a className={s.skip} href="#spellwork-content">
 					Skip to content
 				</a>
-				<header className={s.header}>
-					<div className={s.bar}>
+				<header className={s.header} data-folio-nav="">
+					<div className={s.bar} data-folio-nav-bar="">
 						<Link
 							href="/spellwork"
 							className={s.brand}
-							aria-label="Spellwork home"
+							aria-label="Wizardcn home"
 						>
-							<SpellworkMark />
-							<span>Spellwork</span>
+							<img src="/spellwork/art/wizardcn-mark.svg" width="32" height="32" alt="" />
+							<span>Wizardcn</span>
 						</Link>
 						<nav aria-label="Primary">
 							{nav.map(([title, href]) =>

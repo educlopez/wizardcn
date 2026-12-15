@@ -1,4 +1,5 @@
 "use client";
+import { avatarPhotos } from "../../portraits";
 import { useEffect, useState } from "react";
 import {
 	SpellworkReportLedger,
@@ -14,7 +15,7 @@ const reports: LedgerReport[] = [
 		id: "r-01",
 		title: "Night inventory",
 		assignee: "Alma Vesper",
-		avatar: "/spellwork/art/gryffindor.webp",
+		avatar: avatarPhotos.alma.src,
 		state: "Filed",
 		pages: 14,
 	},
@@ -22,7 +23,7 @@ const reports: LedgerReport[] = [
 		id: "r-02",
 		title: "West stair survey",
 		assignee: "Elias Thorn",
-		avatar: "/spellwork/art/slytherin.webp",
+		avatar: avatarPhotos.elias.src,
 		state: "In review",
 		pages: 8,
 	},
@@ -30,7 +31,7 @@ const reports: LedgerReport[] = [
 		id: "r-03",
 		title: "Glass atlas",
 		assignee: "Alma Vesper",
-		avatar: "/spellwork/art/gryffindor.webp",
+		avatar: avatarPhotos.alma.src,
 		state: "Draft",
 		pages: 27,
 	},
@@ -38,7 +39,7 @@ const reports: LedgerReport[] = [
 		id: "r-04",
 		title: "Owl loft register",
 		assignee: "Elias Thorn",
-		avatar: "/spellwork/art/slytherin.webp",
+		avatar: avatarPhotos.elias.src,
 		state: "In review",
 		pages: 16,
 	},
@@ -46,7 +47,7 @@ const reports: LedgerReport[] = [
 		id: "r-05",
 		title: "Copper seals",
 		assignee: "Alma Vesper",
-		avatar: "/spellwork/art/gryffindor.webp",
+		avatar: avatarPhotos.alma.src,
 		state: "Filed",
 		pages: 12,
 	},

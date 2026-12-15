@@ -1,0 +1,8 @@
+Allo Text Display is a landing-page subset of Josh Puckett's Allo 1.2.4.
+Source: https://allo.joshpuckett.me/
+License: Allo-OFL.txt (SIL Open Font License 1.1).
+
+Built from AlloVariable.ttf with FontTools varLib.instancer and pyftsubset.
+Weight is limited to 400–700, roundness is fixed at the original default (50),
+and optical size retains its full 9–32 range. The WOFF2 keeps Extended Latin,
+common punctuation and marks, directional arrows, and OpenType layout features.

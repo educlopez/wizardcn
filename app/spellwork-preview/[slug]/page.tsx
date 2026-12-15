@@ -15,6 +15,7 @@ export async function generateMetadata({
 }) {
 	const { slug } = await params;
 	return {
+		robots: { index: false },
 		title:
 			(blocks.find((block) => block.id === slug)?.title ?? "Block") +
 			" · Spellwork Preview",

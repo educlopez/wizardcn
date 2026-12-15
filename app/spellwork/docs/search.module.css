@@ -4,16 +4,16 @@
 	gap: 0.45rem;
 	min-height: 40px;
 	padding: 0.3rem 0.6rem;
-	color: #ffe9cf;
-	background: #2c2234;
-	border: 1px solid #735566;
+	color: var(--catalog-trigger-ink, #ffe9cf);
+	background: var(--catalog-trigger-bg, #2c2234);
+	border: 1px solid var(--catalog-trigger-line, #735566);
 	border-radius: 0.28rem;
 	white-space: nowrap;
-	font: 650 0.78rem system-ui;
+	font: 650 0.78rem var(--wizard-font);
 	cursor: pointer;
 }
 .trigger:hover {
-	background: #3d2c43;
+	background: var(--catalog-trigger-hover, #3d2c43);
 }
 .trigger svg,
 .query svg {
@@ -22,6 +22,7 @@
 	flex: none;
 	color: #f5be8b;
 }
+.trigger svg { color: var(--catalog-trigger-icon, #f5be8b); }
 .keys,
 .close {
 	padding: 0.15em 0.38em;
@@ -32,6 +33,11 @@
 	font:
 		0.67rem ui-monospace,
 		monospace;
+}
+.trigger .keys {
+	background: var(--catalog-key-bg, #3e2c43);
+	color: var(--catalog-key-ink, #f3d9bd);
+	border-color: var(--catalog-key-line, #755467);
 }
 .overlay {
 	position: fixed;
@@ -70,7 +76,7 @@
 	background: transparent;
 	color: inherit;
 	border: 0;
-	font: 1rem system-ui;
+	font: 1rem var(--wizard-font);
 }
 .query input::placeholder {
 	color: #c4aab7;
@@ -82,7 +88,8 @@
 	box-shadow: inset 0 -2px #f4bc8e;
 }
 .close {
-	block-size: 32px;
+	min-inline-size: 44px;
+	min-block-size: 44px;
 	cursor: pointer;
 }
 .results {
@@ -113,10 +120,10 @@
 .result small,
 .hint {
 	color: #dbc1c7;
-	font: 0.75rem / 1.4 system-ui;
+	font: 0.75rem / 1.4 var(--wizard-font);
 }
 .group {
-	font: 0.69rem system-ui;
+	font: 0.69rem var(--wizard-font);
 	text-align: end;
 	color: #f3c396;
 	margin-inline-start: 0.5rem;

@@ -83,6 +83,7 @@ export function SpellworkSlider({
             id={id}
             name={name}
             type="range"
+            aria-valuetext={format(current)}
             min={min}
             max={max}
             step={safeStep}

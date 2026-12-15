@@ -152,8 +152,7 @@
 }
 .calendar-panel h2 {
   font:
-    normal clamp(1.3rem, 4vw, 1.75rem)/1.1 Georgia,
-    serif;
+    normal clamp(1.3rem, 4vw, 1.75rem)/1.1 var(--sw-font-display, Georgia, serif);
   color: #fbd9bb;
   padding-bottom: 0.85rem;
   border-bottom: 1px solid #9a6f83;
@@ -169,8 +168,7 @@
   margin: 0;
   text-align: center;
   font:
-    normal 1.25rem/1.2 Georgia,
-    serif;
+    normal 1.25rem/1.2 var(--sw-font-display, Georgia, serif);
 }
 .calendar-grid {
   border-collapse: separate;

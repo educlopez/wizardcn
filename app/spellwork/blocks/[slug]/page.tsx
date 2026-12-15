@@ -10,6 +10,11 @@ export const dynamicParams = false;
 export function generateStaticParams() {
 	return blocks.map((block) => ({ slug: block.id }));
 }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+	const { slug } = await params;
+	const block = blocks.find((item) => item.id === slug);
+	return block ? { title: `${block.title} · Wizardcn Blocks`, description: block.description } : {};
+}
 export default async function BlockPage({
 	params,
 }: {

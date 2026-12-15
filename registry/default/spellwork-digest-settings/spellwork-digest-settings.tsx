@@ -63,6 +63,7 @@ export function SpellworkDigestSettings({
 						label="Delivery email"
 						name="email"
 						type="email"
+						autoComplete="email"
 						value={email}
 						required={delivery}
 						disabled={!delivery || status === "pending"}

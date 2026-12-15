@@ -11,6 +11,16 @@ export const dynamicParams = false;
 export function generateStaticParams() {
 	return families.map(([family]) => ({ family }));
 }
+export async function generateMetadata({ params }: { params: Promise<{ family: string }> }) {
+	const { family } = await params;
+	const current = families.find(([id]) => id === family);
+	if (!current) return {};
+	const title = family === "tooltip" ? current[1] : `${current[1]} charts`;
+	return {
+		title: `${title} · Wizardcn Charts`,
+		description: recipes[current[0]].map((recipe) => recipe.title).join(" · "),
+	};
+}
 export default async function ChartGallery({
 	params,
 }: {
