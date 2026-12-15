@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { FolioLine } from "./folio-gallery";
 import { useFolioMotion } from "./folio-motion";
 import { FolioSpecimen } from "./folio-specimens";
 import { portraitCredits } from "./portraits";
@@ -43,12 +42,13 @@ export function FolioFooter() {
 					ease: "none",
 					scrollTrigger: { trigger: footer, start: "top bottom", end: "bottom bottom", scrub: .65 },
 				});
-				const words = gsap.utils.toArray<HTMLElement>("[data-folio-word]", footer);
-				ScrollTrigger.create({
-					trigger: "[data-footer-signature]",
-					start: "top 94%",
-					onEnter: () => gsap.fromTo(words, { yPercent: 95 }, {
-						yPercent: 0, duration: .78, stagger: .033, ease: "power3.out", clearProps: "transform",
+				const emblem = footer.querySelector("[data-footer-signature] img");
+				if (emblem) ScrollTrigger.create({
+					trigger: emblem,
+					start: "top 90%",
+					once: true,
+					onEnter: () => gsap.fromTo(emblem, { y: 18 }, {
+						y: 0, duration: .65, ease: "power3.out", clearProps: "transform",
 					}),
 				});
 			}, footer);
@@ -82,7 +82,7 @@ export function FolioFooter() {
 				</nav>
 			</div>
 			<Link className={s.signature} data-footer-signature="" aria-label="Wizardcn, back to top" href="#spellwork-content">
-				<FolioLine text="Wizardcn" />
+				<img src="/spellwork/art/wizardcn-emblem.svg" width="2402" height="1402" alt="" loading="lazy" decoding="async" />
 			</Link>
 			<div className={s.bottom}>
 				<p>React components, blocks, and effects for shadcn.</p>

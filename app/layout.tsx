@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: site.title,
   description: site.description,
+  icons: { icon: { url: "/spellwork/art/wizardcn-mark.svg", type: "image/svg+xml" } },
   openGraph: {
     title: site.title,
     description: site.description,
