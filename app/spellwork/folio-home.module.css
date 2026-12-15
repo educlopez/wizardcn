@@ -6,7 +6,7 @@
 	--folio-purple: #211830;
 	--folio-gold: #eabf77;
 	--folio-pad: clamp(1.15rem, 3.8vw, 4.65rem);
-	--folio-top: 58px;
+	--folio-top: calc(var(--wizardcn-header-emblem-height) + .7rem + 1px);
 	--folio-display-tracking: -.012em;
 	--folio-display-leading: 1.07;
 	font-family: Allo, system-ui, sans-serif;
@@ -187,7 +187,7 @@
 }
 .carrier[data-in-flight] { visibility: visible; }
 @media (max-width: 720px) {
-	.home { --folio-top: 90px; }
+	.home { --folio-top: calc(var(--wizardcn-header-emblem-height) + .82rem + 33px); }
 	.gallery[data-flight] { min-height: 458svh; }
 	.stage { min-height: 22.75rem; }
 	.stage::before { background-size: 140% auto; }

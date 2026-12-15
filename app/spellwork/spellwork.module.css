@@ -1,4 +1,5 @@
 .shell {
+	--wizardcn-header-emblem-height: 66px;
 	--docs-bg: #171421;
 	--docs-paper: #ffeed0;
 	--docs-muted: #d7c0cc;
@@ -37,11 +38,9 @@
 }
 .header[data-folio-nav-tone],
 .header [data-folio-nav-label="ink"] {
-	--folio-nav-brand: #ffecd7;
 	--folio-nav-link: #e3cce4;
 	--folio-nav-hover: #fff0d6;
 	--folio-nav-focus: #f3bc8a;
-	--folio-nav-shield: #21172cf5;
 }
 .header[data-folio-nav-tone] {
 	background: #1d142be0 var(--wizard-grain);
@@ -50,11 +49,9 @@
 }
 .header[data-folio-nav-tone="paper"]:not([data-folio-nav-flow]),
 .header [data-folio-nav-label="paper"] {
-	--folio-nav-brand: #321e36;
 	--folio-nav-link: #503b52;
 	--folio-nav-hover: #2a1436;
 	--folio-nav-focus: #794e63;
-	--folio-nav-shield: #f3e7d8f5;
 	--catalog-trigger-ink: #412941;
 	--catalog-trigger-bg: #f8eddf80;
 	--catalog-trigger-line: #b7a08a;
@@ -76,26 +73,6 @@
 .header[data-folio-nav-flow] button[data-folio-nav-label="paper"] {
 	--catalog-trigger-bg: #f3e7d8;
 }
-.header[data-folio-nav-flow] a[data-folio-nav-shield] {
-	position: relative;
-	isolation: isolate;
-}
-.header[data-folio-nav-flow] a[data-folio-nav-shield]::before {
-	content: "";
-	position: absolute;
-	z-index: -1;
-	inset: .35rem -.18rem;
-	border-radius: .26rem;
-	background: var(--folio-nav-shield);
-	box-shadow: 0 0 .4rem var(--folio-nav-shield);
-	pointer-events: none;
-}
-.header[data-folio-nav-flow] nav a[data-folio-nav-shield]::before {
-	inset-block: .56rem;
-}
-.header[data-folio-nav-tone="paper"]:not([data-folio-nav-flow]) .brand img,
-.header .brand[data-folio-nav-label="paper"] img { filter: brightness(.55) saturate(1.13); }
-.header[data-folio-nav-tone] .brand { color: var(--folio-nav-brand); }
 .header[data-folio-nav-tone] nav a { color: var(--folio-nav-link); }
 .header[data-folio-nav-tone] nav a:hover { color: var(--folio-nav-hover); }
 .header[data-folio-nav-tone] :is(.brand, nav a, button):focus-visible { outline-color: var(--folio-nav-focus); }
@@ -117,8 +94,7 @@
 }
 .bar nav a {
 	font: 550 0.84rem var(--wizard-font);
-	display: inline-flex;
-	align-items: center;
+	display: inline-grid;
 	min-height: 40px;
 	color: var(--docs-muted);
 	text-decoration: none;
@@ -126,25 +102,54 @@
 .bar nav a:hover {
 	color: #ffdcab;
 }
+.bar nav a span {
+	display: grid;
+	align-items: center;
+	grid-area: 1 / 1;
+}
+.brandPaper,
+.navPaper { visibility: hidden; }
 @media (min-width: 980px) {
 	.bar {
 		max-width: none;
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		padding-inline: clamp(1.15rem, 3.8vw, 4.65rem);
 	}
-	.brand { justify-self: start; }
 	.bar > button { justify-self: end; }
 }
 .brand {
-	display: inline-flex;
+	display: inline-grid;
 	align-items: center;
-	gap: 0.36rem;
-	font: 670 1.24rem / 1 var(--wizard-font);
-	letter-spacing: -.025em;
-	text-decoration: none;
-	color: #f8dfb5;
-	white-space: nowrap;
+	justify-self: start;
 	min-height: 44px;
+}
+.brand img {
+	display: block;
+	grid-area: 1 / 1;
+	width: auto;
+	height: var(--wizardcn-header-emblem-height);
+}
+.header[data-folio-nav-tone="paper"]:not([data-folio-nav-flow]) .brand,
+.header:not([data-folio-nav-mask]) .brand[data-folio-nav-label="paper"] {
+	& img:not(.brandPaper) { visibility: hidden; }
+	& .brandPaper { visibility: visible; }
+}
+.header[data-folio-nav-mask] .brand img,
+.header[data-folio-nav-mask] nav a span {
+	visibility: visible;
+}
+.header[data-folio-nav-mask] nav a {
+	color: #fff9ee;
+}
+.header[data-folio-nav-mask] nav a:hover {
+	color: #ffe2af;
+}
+.header[data-folio-nav-mask] .navPaper { color: #1b101f; }
+.header[data-folio-nav-mask] :is(.brandPaper, .navPaper) {
+	mask-image: var(--folio-nav-mask-image);
+	mask-size: var(--folio-nav-mask-size);
+	mask-position: var(--folio-nav-mask-offset);
+	mask-repeat: no-repeat;
 }
 .mark {
 	display: grid;
@@ -304,11 +309,9 @@
 			transform 420ms cubic-bezier(0.15, 0.65, 0.25, 1),
 			opacity 260ms ease;
 	}
-	.brand:hover img,
 	.artifact:hover .artifactMark img {
 		transform: rotate(-10deg) scale(1.13);
 	}
-	.brand:hover .mark::before,
 	.artifact:hover .mark::before {
 		opacity: 1;
 	}
@@ -317,6 +320,7 @@
 	}
 }
 @media (max-width: 720px) {
+	.shell { --wizardcn-header-emblem-height: 56px; }
 	.bar {
 		grid-template-columns: 1fr auto;
 		gap: 0.12rem 0.45rem;

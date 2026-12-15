@@ -50,18 +50,11 @@
 .group a:hover, .bottom a:hover { color: #ffd2a0; text-decoration-color: currentColor; }
 .signature {
 	display: block;
-	width: fit-content;
-	max-width: calc(100% - var(--folio-pad) * 2);
+	width: min(29rem, calc(100% - var(--folio-pad) * 2));
 	margin: auto;
-	color: #f5dcc0;
-	font-size: clamp(3.75rem, 17.2vw, 18.5rem);
-	font-weight: 600;
-	letter-spacing: var(--folio-display-tracking);
-	line-height: 1.04;
-	text-align: center;
-	text-decoration: none;
 }
-.signature:hover { color: #fff0dc; }
+.signature img { display: block; width: 100%; height: auto; }
+.signature:focus-visible { outline-offset: .35rem; }
 .bottom {
 	display: flex;
 	flex-wrap: wrap;
