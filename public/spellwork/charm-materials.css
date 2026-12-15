@@ -1,0 +1,17 @@
+:where(.spellwork-ui, .spellwork-controls-study) {
+  --_sw-control-text: var(--sw-control-text, #ffedcf);
+  --_sw-control-muted: var(--sw-control-muted, #baaab9);
+  --_sw-control-border: var(--sw-control-border, #b78a85);
+  --_sw-control-surface: var(--sw-control-surface, linear-gradient(180deg, #141626, #1a1e32));
+  --_sw-control-recess: var(--sw-control-recess, #171b2b);
+  --_sw-control-inset: var(--sw-control-inset, #354369);
+  --_sw-control-focus: var(--sw-control-focus, #ffdcab);
+  --_sw-control-accent: var(--sw-control-accent, #f6bf94);
+  --_sw-field-focus: var(--sw-field-focus, #ffe1ad);
+  --_sw-field-invalid: var(--sw-field-invalid, #ffa5a1);
+  --_sw-menu-surface: var(--sw-menu-surface, linear-gradient(155deg, #302139, #1d1b32));
+  --_sw-menu-border: var(--sw-menu-border, #c99789);
+  --_sw-menu-active: var(--sw-menu-active, #4b3149);
+  --_sw-menu-active-text: var(--sw-menu-active-text, #ffe7c0);
+  --_sw-menu-active-border: var(--sw-menu-active-border, #ac7d8f);
+}

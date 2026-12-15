@@ -17,6 +17,8 @@ To add a catalog entry, declare the component and its files in `registry.json`, 
 
 ## Spellwork
 
+Read [DESIGN.md](DESIGN.md) before composing new UI. It links to the current component inventory, token roles and decisions for choosing between controls.
+
 The Spellwork edition lives at `/spellwork/docs`. Use **Cmd+K** or **Ctrl+K** to jump to components, foundations and patterns.
 
 - `/spellwork/docs/coverage` tracks the 66 shadcn equivalents separately from Spellwork originals.

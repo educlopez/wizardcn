@@ -6,11 +6,20 @@ import s from "./system.module.css";
 export const metadata = { title: "Foundations · Spellwork" };
 
 const references = [
+	["Surfaces and color", "surfaces"],
 	["Fluid hover", "hover"],
 	["Scrollbars", "scrollbars"],
 	["Sizes", "sizes"],
 	["Typography", "type"],
 ];
+
+const materials = [
+	["Ink", "ink", "Recessed wells, code and quiet backgrounds."],
+	["Surface", "surface", "Raised panels and component bodies."],
+	["Paper", "paper", "Headlines and primary text on dark surfaces."],
+	["Brass", "brass", "Marks, active states and accents. Not body copy."],
+	["Focus", "focus", "The keyboard outline. Keep it separate from hover."],
+] as const;
 
 export default function SystemPage() {
 	const endpoint = siteOrigin + "/r/spellwork-foundations.json";
@@ -45,6 +54,20 @@ export default function SystemPage() {
 						'import "@/components/wizardcn/spellwork-foundations/spellwork-foundations.css";'
 					}
 				/>
+			</section>
+			<section className={s.section} id="surfaces" aria-labelledby="surfaces-title">
+				<h2 id="surfaces-title">Surfaces and color</h2>
+				<p>Use depth for hierarchy. Reserve brass for actions and state, and keep paper for text you need to read.</p>
+				<dl className={s.materials}>
+					{materials.map(([label, role, usage]) => (
+						<div className={s.plate} key={role} data-material={role}>
+							<span className={s.swatch} aria-hidden="true" />
+							<dt>{label} <code>--sw-{role}</code></dt>
+							<dd>{usage}</dd>
+						</div>
+					))}
+				</dl>
+				<p><code>--sw-border</code> separates adjacent surfaces. <code>--sw-muted</code> is for supporting text, not disabled controls. Pair state colors with a label or icon so color is never the only signal.</p>
 			</section>
 			<section className={s.section} id="hover" aria-labelledby="hover-title">
 				<h2 id="hover-title">Fluid hover</h2>
