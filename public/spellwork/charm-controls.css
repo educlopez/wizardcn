@@ -6,8 +6,8 @@
 .charm-panel,
 .disclosure {
   --material: #222a42;
-  --line: #b78a85;
-  --paper: #ffedcf;
+  --line: var(--_sw-control-border);
+  --paper: var(--_sw-control-text);
   --glint: #c5e1ff;
   --warm: #f6bf94;
 }
@@ -42,7 +42,7 @@ fieldset legend {
   width: 100%;
   min-height: 46px;
   color: var(--paper);
-  background: linear-gradient(180deg, #141626 0, #1a1e32 100%);
+  background: var(--_sw-control-surface);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 0.55rem 2.45rem 0.55rem 0.7rem;
@@ -57,7 +57,7 @@ fieldset legend {
   cursor: pointer;
 }
 .ink-control select option {
-  background: #171b2b;
+  background: var(--_sw-control-recess);
   color: var(--paper);
 }
 .ink-control select.sw-native-select {
@@ -85,13 +85,13 @@ fieldset legend {
 }
 .ink-control input::placeholder,
 .ink-control textarea::placeholder {
-  color: #baaab9;
+  color: var(--_sw-control-muted);
 }
 .ink-control.native-edge input {
   padding-inline-end: 0.65rem;
 }
 .ink-control input::file-selector-button {
-  background: #354369;
+  background: var(--_sw-control-inset);
   color: var(--paper);
   border: 1px solid var(--line);
   border-radius: 2px;
@@ -105,7 +105,7 @@ fieldset legend {
   outline-offset: 3px;
 }
 .ink-control :is(input, textarea, select):user-invalid {
-  border-color: #ffa5a1;
+  border-color: var(--_sw-field-invalid);
 }
 .ink-control :is(input, textarea, select):disabled {
   opacity: 0.58;
@@ -620,14 +620,14 @@ fieldset legend {
 /* Ink is inside the field; the keyboard indicator uses two opposite corners. */
 .ink-control :is(input, textarea, select):focus-visible {
   outline: 2px solid transparent;
-  border-color: #ffe1ad;
+  border-color: var(--_sw-field-focus);
   box-shadow: inset 0 0 0 1px #ffda9d75;
 }
 .ink-control:has(:focus-visible) {
   outline: none;
 }
 .ink-control:has(:focus-visible) .nib {
-  stroke: #ffe1ad;
+  stroke: var(--_sw-field-focus);
 }
 .ink-control:has(:focus-visible)::after {
   opacity: 1;
@@ -653,7 +653,7 @@ fieldset legend {
   top: 0;
   width: 10px;
   height: 10px;
-  border: solid #ffe1ad;
+  border: solid var(--_sw-field-focus);
   border-width: 2px 0 0 2px;
   border-radius: 3px 0 0;
   background: none;
@@ -825,15 +825,15 @@ fieldset legend {
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 0.42rem 0.6rem;
-  background: linear-gradient(180deg, #141626, #1a1e32);
+  background: var(--_sw-control-surface);
   font-size: 0.85rem;
 }
 .file-face > span:first-child {
   flex: none;
-  border: 1px solid #b78a85;
+  border: 1px solid var(--_sw-control-border);
   border-radius: 2px;
   padding: 0.2rem 0.48rem;
-  background: #354369;
+  background: var(--_sw-control-inset);
 }
 .file-name {
   color: #dec7d4;

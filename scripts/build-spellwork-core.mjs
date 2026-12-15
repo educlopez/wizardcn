@@ -24,7 +24,8 @@ const sources = await Promise.all(
     "charm-library.css",
   ].map((file) => readFile(new URL(file, publicDir), "utf8")),
 );
+const materials = await readFile(new URL("charm-materials.css", publicDir), "utf8");
 await writeFile(
   new URL("spellwork.css", target),
-  `/* Generated from the approved Spellwork studies. */\n.spellwork-ui { color-scheme:dark; }\n@scope (.spellwork-ui) {\n${sources.join("\n")}\n}\n`,
+  `/* Generated from the approved Spellwork studies. */\n.spellwork-ui { color-scheme:dark; }\n${materials}\n@scope (.spellwork-ui) {\n${sources.join("\n")}\n}\n`,
 );
