@@ -134,12 +134,15 @@ export default function BookReader({ initial }: { initial: number }) {
 		t.goal = goal;
 		if (!t.ready) return;
 		cancelAnimationFrame(t.frame);
-		const start = performance.now(),
-			from = t.p,
+		let start: number | undefined;
+		const from = t.p,
 			lift = t.rise;
 		const duration = goal ? Math.max(260, 890 * (1 - from)) : 300;
 		function tick(now: number) {
 			if (!t || t !== turn.current) return;
+			// Start at the exact dragged pose (or the flat page), even if
+			// preparing the two textures delayed the first paint.
+			start ??= now;
 			const time = Math.min(1, Math.max(0, (now - start) / duration));
 			const ease = time * time * (3 - 2 * time);
 			t.p = from + (goal - from) * ease;

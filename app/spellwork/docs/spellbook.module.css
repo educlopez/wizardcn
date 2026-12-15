@@ -119,6 +119,13 @@
 	scrollbar-width: thin;
 	scrollbar-color: #79441e70 transparent;
 }
+.study {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+}
+.study > small {
+	justify-self: center;
+}
 .caption {
 	white-space: nowrap;
 	display: flex;
@@ -166,9 +173,9 @@
 	color: #653817;
 }
 .plate {
-	margin: auto 0;
-	min-height: min(8rem, 42%);
-	max-height: calc(100% - 1.8rem);
+	align-self: center;
+	min-height: min(8rem, 100%);
+	max-height: 100%;
 	overflow: auto;
 	scrollbar-width: thin;
 	scrollbar-color: #b48154a8 transparent;
@@ -251,7 +258,8 @@
 	}
 	.study {
 		padding-top: 0.6rem;
-		flex: 1;
+		flex: 1 0 auto;
+		grid-template-rows: minmax(min-content, 1fr) auto;
 	}
 	.entry small,
 	.study .caption {
