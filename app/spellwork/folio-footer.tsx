@@ -15,7 +15,7 @@ const groups = [
 
 export function FolioFooter() {
 	const node = useRef<HTMLElement>(null);
-	const { enabled, setEnabled } = useFolioMotion();
+	const { enabled } = useFolioMotion();
 
 	useEffect(() => {
 		const footer = node.current;
@@ -86,7 +86,6 @@ export function FolioFooter() {
 			</Link>
 			<div className={s.bottom}>
 				<p>React components, blocks, and effects for shadcn.</p>
-				<label className={s.motion}><input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.currentTarget.checked)} /> Motion</label>
 				<a href="#spellwork-content">Back to top <span aria-hidden="true">↑</span></a>
 			</div>
 		</footer>

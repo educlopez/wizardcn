@@ -58,7 +58,7 @@ function trace(g, direction, t, w, h, pad, origin, color, glow) {
 }
 
 export function mountCharm(root, { onImpact } = {}) {
-  const button = root.querySelector("button");
+  const button = root.querySelector("button, a.charm-button");
   const face = button?.querySelector(".charm-face");
   if (!button || !face) return () => {};
   const fx = document.createElement("canvas");

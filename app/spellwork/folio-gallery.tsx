@@ -305,7 +305,7 @@ export function FolioGallery() {
 					</div>
 					<div className={s.openingFoot}>
 						<p>A shadcn registry for React.<br />Install real UI. Keep the magic optional.</p>
-						<Link href="/spellwork/docs" className={s.cta}>Explore components <span aria-hidden="true">→</span></Link>
+						<SpellworkButton as={Link} href="/spellwork/docs" className={s.cta}>Explore components</SpellworkButton>
 					</div>
 				</div>
 				<div className={s.wallCopy} aria-hidden="true">

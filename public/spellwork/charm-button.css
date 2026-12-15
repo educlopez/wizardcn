@@ -19,6 +19,7 @@
   font:
     700 0.94rem/1.2 var(--sw-font-body, system-ui, sans-serif);
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
   position: relative;
   z-index: 1;

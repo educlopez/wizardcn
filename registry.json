@@ -379,58 +379,6 @@
       ]
     },
     {
-      "name": "dispatch-dashboard",
-      "title": "Dispatch Dashboard",
-      "description": "Dispatch dashboard for WizardCN.",
-      "type": "registry:block",
-      "registryDependencies": [
-        "@wizardcn/sidebar",
-        "@wizardcn/navbar",
-        "@wizardcn/form-controls",
-        "@wizardcn/data-table",
-        "@wizardcn/charts",
-        "@wizardcn/filters",
-        "@wizardcn/button",
-        "@wizardcn/input",
-        "@wizardcn/alert"
-      ],
-      "files": [
-        {
-          "path": "registry/default/dispatch-dashboard/dashboard.module.css",
-          "type": "registry:file",
-          "target": "@components/wizardcn/dispatch-dashboard/dashboard.module.css"
-        },
-        {
-          "path": "registry/default/dispatch-dashboard/dispatch-dashboard.tsx",
-          "type": "registry:component",
-          "target": "@components/wizardcn/dispatch-dashboard/dispatch-dashboard.tsx"
-        }
-      ]
-    },
-    {
-      "name": "dispatch-landing",
-      "title": "Dispatch Landing",
-      "description": "Dispatch landing for WizardCN.",
-      "type": "registry:block",
-      "registryDependencies": [
-        "@wizardcn/navbar",
-        "@wizardcn/button",
-        "@wizardcn/sealed-letter"
-      ],
-      "files": [
-        {
-          "path": "registry/default/dispatch-landing/landing.module.css",
-          "type": "registry:file",
-          "target": "@components/wizardcn/dispatch-landing/landing.module.css"
-        },
-        {
-          "path": "registry/default/dispatch-landing/dispatch-landing.tsx",
-          "type": "registry:component",
-          "target": "@components/wizardcn/dispatch-landing/dispatch-landing.tsx"
-        }
-      ]
-    },
-    {
       "name": "drawer",
       "title": "Drawer",
       "description": "An accessible side or bottom sheet with a brass rail.",

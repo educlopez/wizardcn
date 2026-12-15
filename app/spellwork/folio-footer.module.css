@@ -73,5 +73,3 @@
 	.index { grid-template-columns: minmax(0,1fr); }
 	.index nav { grid-template-columns: repeat(auto-fit,minmax(6.7rem,1fr)); }
 }
-.motion { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; cursor: pointer; }
-.motion input { accent-color: #eabf77; }
