@@ -193,19 +193,6 @@
 	line-height: var(--folio-display-leading);
 }
 .closing > p:not(.kicker) { max-width: 46ch; margin: 1.4rem auto 1rem; line-height: 1.6; text-wrap: pretty; }
-.closingCta {
-	display: inline-flex;
-	gap: 1rem;
-	align-items: center;
-	padding: .55rem .95rem;
-	min-height: 45px;
-	background: var(--folio-purple);
-	color: #fff0dc;
-	border: 1px solid #71465d;
-	text-decoration: none;
-	font: 600 .85rem/1.15 Allo, system-ui, sans-serif;
-}
-.closingCta:hover { background: #422551; }
 .exitArt {
 	position: absolute;
 	z-index: -1;

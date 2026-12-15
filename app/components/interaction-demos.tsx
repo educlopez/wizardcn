@@ -93,7 +93,7 @@ export function AlertDemo() {
               {arrived ? (
                 <>
                   The latest observations are ready.{" "}
-                  <a href="/expediciones">Read the field records</a>.
+                  <a href="/#archive-preview">Read the field records</a>.
                 </>
               ) : (
                 "Request the field report and the tower will send it by owl post."

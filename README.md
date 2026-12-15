@@ -131,15 +131,6 @@ Set `SITE_URL` to your public HTTPS origin in the build environment or in `.env.
 
 The standalone prototype in `prototype/` remains as the artwork reference for reproducing the social cards. The website itself imports the installable registry component directly.
 
-## Scriptorium templates
+## Application blocks
 
-Browse the two demos at `/templates`. Install the dashboard or the companion landing in a configured shadcn project:
-
-```sh
-npx shadcn@latest add http://localhost:3425/r/dispatch-dashboard.json
-npx shadcn@latest add http://localhost:3425/r/dispatch-landing.json
-```
-
-Mount `DispatchDashboard` and `DispatchLanding` from the installed WizardCN component folders. Pass your own `home`, `landing`, `archive` or `dashboard` URLs as appropriate. These are demo templates, not an authenticated or multi-user reporting backend. The inbox stores report text and read status in this browser's localStorage. Replace this with a per-account service for production. An arrival never marks a report read: opening its seal or explicitly reading it in plain mode does.
-
-The catalog also documents Sidebar, Navbar, Form Controls, Filters, Table, Data Table, Charts and Marketing Sections as separate installable items.
+Browse the blocks catalog at `/spellwork/blocks` or open `/spellwork/blocks/dashboard-01` for the current dashboard preview, source and installation command.

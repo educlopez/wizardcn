@@ -124,21 +124,7 @@
 	text-align: center;
 }
 .openingFoot p { margin: 0; font-size: .96rem; line-height: 1.55; }
-.cta {
-	display: inline-flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	min-height: 45px;
-	padding: .47rem .94rem;
-	background: var(--folio-purple);
-	color: #fff0dc;
-	border: 1px solid #71465d;
-	text-decoration: none;
-	font: 600 .85rem/1.15 Allo, system-ui, sans-serif;
-	pointer-events: auto;
-}
-.cta:hover { background: #422551; }
+.cta { pointer-events: auto; }
 .gallery[data-act]:not([data-act="0"]) .opening:not(:has(:focus-visible)) { opacity: 0; }
 .gallery[data-act]:not([data-act="0"]) .opening:not(:has(:focus-visible)) a { pointer-events: none; }
 .wallCopy, .ringCopy { display: none; }

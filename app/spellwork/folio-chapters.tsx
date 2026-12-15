@@ -324,7 +324,7 @@ export function FolioClosing() {
 				<FolioLine text="Build something" /><FolioLine text="with character." />
 			</h2>
 			<p>Free to use. No account needed.</p>
-			<Link className={s.closingCta} href="/spellwork/docs">Explore components <span aria-hidden="true">→</span></Link>
+			<SpellworkButton as={Link} href="/spellwork/docs">Explore components</SpellworkButton>
 		</section>
 	);
 }

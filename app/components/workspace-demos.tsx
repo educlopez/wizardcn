@@ -20,8 +20,8 @@ import {
   FeatureGrid,
 } from "@/registry/default/marketing-sections/marketing-sections";
 const links = [
-    { label: "Gabinete", href: "/templates/dashboard" },
-    { label: "Presentación", href: "/templates/landing" },
+    { label: "Gabinete", href: "/spellwork/blocks/dashboard-01" },
+    { label: "Presentación", href: "/" },
   ],
   data = [
     { label: "Atlas", value: 7 },

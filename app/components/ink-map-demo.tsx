@@ -11,7 +11,7 @@ const destinations: InkMapDestination[] = [
     id: "archive",
     title: "Expedition archive",
     description: "Browse field records from the west wing.",
-    href: "/expediciones",
+    href: "/#archive-preview",
     x: 140,
     y: 124,
     route: routes.west + "H140",
