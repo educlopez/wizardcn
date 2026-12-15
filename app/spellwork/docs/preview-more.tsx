@@ -171,7 +171,18 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 				</div>
 			);
 		case "avatar":
-			if (compact) return <HouseRail compact />;
+			if (compact)
+				return (
+					<div className={s.bookAvatarGallery}>
+						<div className={s.bookPortraits}>
+							{portraits.map(({ name, src }) => (
+								<SpellworkAvatar key={name} name={name} src={src} size={36} />
+							))}
+							<SpellworkAvatar name="Fallback initials" size={36} />
+						</div>
+						<HouseRail compact />
+					</div>
+				);
 			return (
 				<div className={s.avatarGallery}>
 					<div className={s.specimenOwners}>

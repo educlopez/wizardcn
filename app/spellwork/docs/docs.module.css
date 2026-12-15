@@ -355,6 +355,18 @@
 	width: 100%;
 	min-width: 0;
 }
+.bookAvatarGallery {
+	display: grid;
+	width: 100%;
+	min-width: 0;
+	gap: 0.6rem;
+}
+.bookPortraits {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25rem;
+}
 
 .indexScroll {
 	--docs-paper: #ffeed0;
