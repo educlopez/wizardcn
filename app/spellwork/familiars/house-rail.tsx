@@ -30,7 +30,8 @@ function HouseLink({ kind, house, compact }: (typeof houseFamiliars)[number] & {
 				kind={kind}
 				size={compact ? 32 : 66}
 				label=""
-				live={hover || focus}
+				material="fluffy"
+				followPointer={hover || focus}
 				mood={hover || focus ? "happy" : "neutral"}
 			/>
 			<div>

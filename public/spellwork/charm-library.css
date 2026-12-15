@@ -6,8 +6,7 @@
 	border-radius: 4px;
 	box-shadow: inset 0 0 0 3px #20182d;
 	font:
-		0.9rem / 1.5 system-ui,
-		sans-serif;
+		0.9rem / 1.5 var(--sw-font-body, system-ui, sans-serif);
 }
 .sw-surface :is(h2, h3, p) {
 	margin: 0;
@@ -20,8 +19,7 @@
 }
 .sw-title {
 	font:
-		600 1.2rem / 1.2 Georgia,
-		serif;
+		600 1.2rem / 1.2 var(--sw-font-display, Georgia, serif);
 	color: #ffedcf;
 }
 .sw-muted {
@@ -53,8 +51,7 @@
 	border: 1px solid #aa7788;
 	border-radius: 3px;
 	font:
-		650 0.75rem / 1.45 system-ui,
-		sans-serif;
+		650 0.75rem / 1.45 var(--sw-font-body, system-ui, sans-serif);
 }
 .sw-badge[data-tone="success"] {
 	background: #243734;
@@ -83,8 +80,7 @@
 	background: radial-gradient(circle at 30% 20%, #744867, #2d223c 70%);
 	color: #fff1d2;
 	font:
-		650 0.9rem / 1 system-ui,
-		sans-serif;
+		650 0.9rem / 1 var(--sw-font-body, system-ui, sans-serif);
 }
 .sw-avatar > img {
 	position: absolute;
@@ -133,8 +129,7 @@
 	align-items: center;
 	gap: 0.75rem;
 	font:
-		0.8rem system-ui,
-		sans-serif;
+		0.8rem var(--sw-font-body, system-ui, sans-serif);
 }
 .sw-progress progress {
 	appearance: none;
@@ -175,8 +170,7 @@
 	align-items: center;
 	color: #ffebca;
 	font:
-		0.85rem system-ui,
-		sans-serif;
+		0.85rem var(--sw-font-body, system-ui, sans-serif);
 }
 .sw-spinner-mark {
 	inline-size: 1.05rem;
@@ -215,8 +209,7 @@
 	color: #ffe9cf;
 	background: transparent;
 	font:
-		650 0.82rem system-ui,
-		sans-serif;
+		650 0.82rem var(--sw-font-body, system-ui, sans-serif);
 	text-decoration: none;
 	cursor: pointer;
 }
@@ -261,8 +254,7 @@
 .sw-crumbs {
 	gap: 0.4rem;
 	font:
-		0.84rem system-ui,
-		sans-serif;
+		0.84rem var(--sw-font-body, system-ui, sans-serif);
 	color: #f7d8cb;
 }
 .sw-crumbs a {
@@ -290,8 +282,7 @@
 	inline-size: 100%;
 	text-align: start;
 	font:
-		0.86rem / 1.45 system-ui,
-		sans-serif;
+		0.86rem / 1.45 var(--sw-font-body, system-ui, sans-serif);
 	color: #fde5c9;
 }
 .sw-table :is(th, td) {
@@ -1183,6 +1174,11 @@
 	color: inherit;
 	font: inherit;
 }
+@media (pointer: coarse) {
+	.sw-command [cmdk-input] {
+		font-size: max(1em, 16px);
+	}
+}
 .sw-command [cmdk-list] {
 	max-height: 15rem;
 	overflow: auto;
@@ -1263,7 +1259,7 @@
 	border: 1px solid #886378;
 	border-radius: 0.25rem;
 	background: #2c2033;
-	font-family: Georgia, serif;
+	font-family: var(--sw-font-display, Georgia, serif);
 }
 .sw-otp-slot[data-active="true"] {
 	border-color: #ffd08c;
@@ -1947,8 +1943,7 @@
 .sw-dashboard-totals dd {
 	margin: 0;
 	font:
-		1.75rem Georgia,
-		serif;
+		1.75rem var(--sw-font-display, Georgia, serif);
 	color: #ffddae;
 }
 .sw-dashboard-body [id] {
@@ -2017,7 +2012,7 @@
 	background: #35263b;
 }
 .sw-site-frame h4 {
-	font-family: Georgia, serif;
+	font-family: var(--sw-font-display, Georgia, serif);
 	color: #f5cca0;
 }
 .sw-site-frame a {
@@ -2220,7 +2215,7 @@
 .charm-panel-heading :is(h2,.sw-title) {
 	margin: 0 0 0.45rem;
 	display: block;
-	font: 600 clamp(1.25rem,3vw,1.85rem)/1.14 "WizardCN Cinzel", Georgia, serif;
+	font: 600 clamp(1.25rem,3vw,1.85rem)/1.14 "WizardCN Cinzel", var(--sw-font-display, Georgia, serif);
 	color: #ffebcc;
 }
 .charm-panel-heading p { margin: 0; max-width: 39ch; }

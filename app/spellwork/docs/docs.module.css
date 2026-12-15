@@ -20,7 +20,7 @@
 	grid-template-columns: 13.75rem minmax(0, 1fr);
 	margin: auto;
 	max-width: 90rem;
-	min-height: calc(100vh - 60px);
+	min-height: calc(100dvh - 60px);
 }
 .sidebar {
 	border-inline-end: 1px solid var(--docs-line);
@@ -81,10 +81,11 @@
 }
 .main h1,
 .main h2 {
-	font-family: Georgia, serif;
-	font-weight: 400;
-	letter-spacing: -0.045em;
-	line-height: 1.08;
+	font-family: var(--wizard-font);
+	font-weight: 570;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	text-wrap: balance;
 }
 .main h1 {
 	font-size: clamp(2.6rem, 6.6vw, 5.7rem);

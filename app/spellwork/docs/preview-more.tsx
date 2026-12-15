@@ -33,32 +33,11 @@ import {
 import type { Slug } from "./catalog";
 import { PreviewFinal } from "./preview-final";
 import { HouseRail } from "../familiars/house-rail";
+import { avatarPhotos, portraitCredits } from "../portraits";
 import s from "./docs.module.css";
 
-const alma = {
-	name: "Alma Vesper",
-	src: "/spellwork/art/gryffindor.webp",
-	house: "Gryffindor",
-};
-const elias = {
-	name: "Elias Thorn",
-	src: "/spellwork/art/slytherin.webp",
-	house: "Slytherin",
-};
-const portraits = [
-	alma,
-	elias,
-	{
-		name: "Mara Reed",
-		src: "/spellwork/art/hufflepuff.webp",
-		house: "Hufflepuff",
-	},
-	{
-		name: "Rowan Flint",
-		src: "/spellwork/art/ravenclaw.webp",
-		house: "Ravenclaw",
-	},
-];
+const { alma, elias } = avatarPhotos;
+const portraits = Object.values(avatarPhotos);
 const records = [
 	{ id: "1", name: "Night inventory", shelf: "North", pages: 14, owner: alma },
 	{ id: "2", name: "Ink recipes", shelf: "West", pages: 8, owner: elias },
@@ -202,6 +181,7 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 						</div>
 					</div>
 					<HouseRail />
+					<a href={portraitCredits}>Photo credits</a>
 				</div>
 			);
 		case "kbd":

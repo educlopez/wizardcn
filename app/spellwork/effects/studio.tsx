@@ -266,6 +266,7 @@ function VoiceStudio({ kind }: { kind: FamiliarKind }) {
 							kind={kind}
 							state={agentState}
 							size={84}
+							material="fluffy"
 							live={mode !== "off"}
 						/>
 						<div>
@@ -355,7 +356,7 @@ function FamiliarStudio({
 	onChoose: (kind: FamiliarKind) => void;
 }) {
 	const [state, setState] = useState<AvatarState>("idle"),
-		[material, setMaterial] = useState<FamiliarMaterial>("flat");
+		[material, setMaterial] = useState<FamiliarMaterial>("fluffy");
 	const house = (value: FamiliarKind) =>
 		houseFamiliars.find((entry) => entry.kind === value)?.house;
 	return (
@@ -423,7 +424,7 @@ function FamiliarStudio({
 								aria-pressed={kind === id}
 								key={id}
 							>
-								<SpellworkFamiliar kind={id} label="" size={56} live={false} />
+							<SpellworkFamiliar kind={id} label="" size={56} material="fluffy" live={id === kind} followPointer={false} />
 								<span>
 									<strong>{titleCase(id)}</strong>
 									<small>{house(id) ?? "Companion"}</small>

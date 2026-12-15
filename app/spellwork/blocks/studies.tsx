@@ -9,13 +9,14 @@ import {
 import { SpellworkAlert } from "@/registry/default/spellwork-alert/spellwork-alert";
 import { ReportLedgerDemo, DigestSettingsDemo } from "../docs/blocks/previews";
 import { blocks } from "./catalog";
+import { avatarPhotos } from "../portraits";
 
 const reports = [
 	{
 		id: "1",
 		title: "Night inventory",
 		assignee: "Alma Vesper",
-		avatar: "/spellwork/art/gryffindor.webp",
+		avatar: avatarPhotos.alma.src,
 		state: "Filed",
 		pages: 14,
 	},
@@ -23,7 +24,7 @@ const reports = [
 		id: "2",
 		title: "West stair survey",
 		assignee: "Elias Thorn",
-		avatar: "/spellwork/art/slytherin.webp",
+		avatar: avatarPhotos.elias.src,
 		state: "In review",
 		pages: 8,
 	},
@@ -31,7 +32,7 @@ const reports = [
 		id: "3",
 		title: "The glass atlas",
 		assignee: "Mara Reed",
-		avatar: "/spellwork/art/hufflepuff.webp",
+		avatar: avatarPhotos.mara.src,
 		state: "Draft",
 		pages: 27,
 	},
@@ -39,7 +40,6 @@ const reports = [
 		id: "4",
 		title: "Owl loft register",
 		assignee: "Rowan Flint",
-		avatar: "/spellwork/art/ravenclaw.webp",
 		state: "Filed",
 		pages: 18,
 	},
@@ -47,7 +47,7 @@ const reports = [
 		id: "5",
 		title: "The lamp index",
 		assignee: "Mara Reed",
-		avatar: "/spellwork/art/hufflepuff.webp",
+		avatar: avatarPhotos.mara.src,
 		state: "Draft",
 		pages: 21,
 	},
@@ -55,7 +55,7 @@ const reports = [
 		id: "6",
 		title: "The winter inventory",
 		assignee: "Alma Vesper",
-		avatar: "/spellwork/art/gryffindor.webp",
+		avatar: avatarPhotos.alma.src,
 		state: "Filed",
 		pages: 32,
 	},

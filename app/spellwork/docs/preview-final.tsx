@@ -34,6 +34,7 @@ import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-b
 import { SpellworkAvatar } from "@/registry/default/spellwork-avatar/spellwork-avatar";
 import type { Slug } from "./catalog";
 import s from "./docs.module.css";
+import { avatarPhotos } from "../portraits";
 
 const art = "/spellwork/art/";
 const directory = [
@@ -261,7 +262,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 							description="ملاحظات المرصد"
 							media={
 								<SpellworkAvatar
-									src={art + "gryffindor.webp"}
+									src={avatarPhotos.alma.src}
 									name="Alma Vesper"
 								/>
 							}
@@ -315,7 +316,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 					/>
 					<SpellworkInputGroup
 						name="quota"
-						label="Storage quota"
+						label="Storage quota (GB)"
 						type="number"
 						suffix="GB"
 						defaultValue={12}
@@ -343,7 +344,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 						media={
 							<SpellworkAvatar
 								name="Alma Vesper"
-								src={art + "gryffindor.webp"}
+								src={avatarPhotos.alma.src}
 							/>
 						}
 						action={<a href={reports}>Reports</a>}
@@ -408,7 +409,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 							author={author}
 							timestamp={time}
 							avatar={
-								art + (file === "alma" ? "gryffindor.webp" : "slytherin.webp")
+								avatarPhotos[file].src
 							}
 							align={i === 1 ? "end" : "start"}
 						>
@@ -428,7 +429,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 								author={author}
 								timestamp={time}
 								avatar={
-									art + (file === "alma" ? "gryffindor.webp" : "slytherin.webp")
+									avatarPhotos[file].src
 								}
 							>
 								{body}

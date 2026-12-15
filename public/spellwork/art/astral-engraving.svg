@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" fill="none" stroke="#57324f" stroke-width="1">
+ <g opacity=".55" transform="translate(450 275)">
+  <circle r="209" stroke-dasharray="1 9"/><circle r="191" opacity=".56"/>
+  <circle r="183" stroke-dasharray="17 2 1 4"/>
+  <circle r="150" opacity=".65"/><circle r="139" stroke-dasharray="2 7"/>
+  <ellipse rx="292" ry="81" transform="rotate(-17)" stroke-dasharray="1 4"/>
+  <ellipse rx="283" ry="91" transform="rotate(18)" opacity=".5"/>
+  <ellipse rx="221" ry="107" transform="rotate(-48)" opacity=".66"/>
+  <path d="M-278 0H278M0-228v456M-156-156l312 312m0-312-312 312" opacity=".48" stroke-dasharray="5 6"/>
+  <path d="M0-150 130-75 130 75 0 150-130 75-130-75Z M-130-75 130 75H-130L130-75Z" opacity=".49"/>
+  <path d="M0-58C8-18 17-8 58 0 17 8 8 18 0 58-8 18-17 8-58 0-17-8-8-18 0-58Z" stroke-width="1.5"/>
+  <circle r="12"/><circle r="5"/>
+  <g stroke-width="1.5">
+   <path d="M0-221v20m-10-10h20M0 201v20m-10-10h20M-221 0h20m-10-10v20M201 0h20m-10-10v20"/>
+   <path d="M-157-157h12m-6-6v12M145 151h12m-6-6v12M145-151h12m-6-6v12M-157 151h12m-6-6v12"/>
+  </g>
+ </g>
+ <g opacity=".62" stroke-linecap="round">
+  <path d="M81 196 132 163 161 187 228 121M687 399l48-41 48 10 41-47M75 354l55 58 73-25m493-238 35-30 47 21"/>
+  <path d="M77 196h8m-4-4v8m47-37h8m-4-4v8m92-46h8m-4-4v8m502 237h10m-5-5v10m84-42h10m-5-5v10"/>
+  <circle cx="130" cy="412" r="4"/><circle cx="731" cy="119" r="4"/><circle cx="161" cy="187" r="3"/>
+ </g>
+</svg>
