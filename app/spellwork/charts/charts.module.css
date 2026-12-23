@@ -7,21 +7,21 @@
 	flex-wrap: wrap;
 	gap: 0.22rem 0.55rem;
 	margin: 1.65rem 0;
-	border-bottom: 1px solid #76546a;
+	border-bottom: 1px solid #51636d;
 }
 .families a {
 	display: inline-flex;
 	align-items: center;
 	padding: 0 0.62rem;
 	min-height: 44px;
-	color: #e5c7d7;
+	color: #c5d4dc;
 	text-decoration: none;
 	border-bottom: 2px solid transparent;
 }
 .families a[aria-current="page"] {
 	color: #ffdcad;
 	border-color: #eeb784;
-	background: #2e2137;
+	background: #1a2933;
 }
 .families a:focus-visible {
 	outline: 2px solid #ffd08f;
@@ -34,8 +34,8 @@
 }
 .card {
 	min-width: 0;
-	border: 1px solid #76566c;
-	background: #251c30;
+	border: 1px solid #53656e;
+	background: #16232b;
 	padding: clamp(0.65rem, 2vw, 1.15rem);
 	border-radius: 0.4rem;
 	scroll-margin-top: 7rem;
@@ -44,7 +44,7 @@
 	margin: 0.25rem 0;
 }
 .card > p {
-	color: #d8b8cb;
+	color: #b5c6cf;
 	font-size: 0.87rem;
 	margin: 0.5rem 0 1rem;
 }

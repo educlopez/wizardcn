@@ -25,7 +25,7 @@ fieldset legend {
   font-size: 0.86rem;
 }
 .field small {
-  color: #ceb6bf;
+  color: #b4bfc6;
   font-size: 0.76rem;
 }
 .ink-control {
@@ -121,7 +121,7 @@ fieldset legend {
   background: linear-gradient(
     90deg,
     transparent 4%,
-    #e0c3ff 28%,
+    #b6d7ea 28%,
     #d1eeff 57%,
     transparent 98%
   );
@@ -159,9 +159,9 @@ fieldset legend {
   height: 3px;
   border-radius: 50%;
   opacity: 0;
-  background: #d6bdff;
+  background: #afd1e4;
   box-shadow:
-    -8px 1px #eecbff,
+    -8px 1px #c1dff0,
     6px -4px #b1dbff,
     -3px -6px #f4cb9b;
 }
@@ -199,8 +199,8 @@ fieldset legend {
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: radial-gradient(circle, #514159, #1e1b31 72%);
-  box-shadow: inset 0 0 0 2px #1f192c;
+  background: radial-gradient(circle, #3a4b55, #122029 72%);
+  box-shadow: inset 0 0 0 2px #121f26;
 }
 .seal-control input[type="radio"] + .wax {
   border-radius: 50%;
@@ -233,7 +233,7 @@ fieldset legend {
   background: #fff1d2;
 }
 .seal-control input:checked + .wax {
-  background: radial-gradient(circle at 34% 26%, #98606b, #643651 62%, #332036);
+  background: radial-gradient(circle at 34% 26%, #5d7785, #2e4c5e 62%, #1a2a35);
 }
 .seal-control input:checked + .wax::after {
   opacity: 1;
@@ -263,8 +263,8 @@ fieldset legend {
   height: 26px;
   border: 1px solid var(--line);
   border-radius: 15px;
-  background: linear-gradient(#171725, #33263e);
-  box-shadow: inset 0 0 0 2px #171725;
+  background: linear-gradient(#111a20, #1f2f39);
+  box-shadow: inset 0 0 0 2px #111a20;
 }
 .feather-seat::before {
   content: "";
@@ -273,8 +273,8 @@ fieldset legend {
   bottom: 5px;
   height: 2px;
   border-radius: 50%;
-  background: linear-gradient(90deg, #c2a093, #8b74a6 56%, #aa8cac);
-  box-shadow: 0 1px 2px #15101f;
+  background: linear-gradient(90deg, #c2a093, #698594 56%, #879ba7);
+  box-shadow: 0 1px 2px #0b151b;
 }
 .feather-seat::after {
   content: "";
@@ -283,7 +283,7 @@ fieldset legend {
   top: 4px;
   width: 23px;
   height: 14px;
-  border: 1px solid #d5afff;
+  border: 1px solid #8acdf0;
   border-radius: 50%;
   opacity: 0;
 }
@@ -293,17 +293,17 @@ fieldset legend {
   position: absolute;
   left: 5px;
   top: 1px;
-  fill: #724d72;
+  fill: #47606e;
   stroke: #f5c59d;
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
 .feather-control input:checked + .feather-seat {
-  background: linear-gradient(#382b52, #342347);
+  background: linear-gradient(#1d3747, #17303f);
 }
 .feather-control input:checked + .feather-seat::before {
-  background: linear-gradient(90deg, #d6bef4, #a68ae0 65%, #d9b7ff);
-  box-shadow: 0 0 4px #d4aeff70;
+  background: linear-gradient(90deg, #b2cfe0, #5da6cb 65%, #96d2f1);
+  box-shadow: 0 0 4px #88ccf070;
 }
 @media (forced-colors: active) {
   .feather-seat::before { background: CanvasText; forced-color-adjust: none; }
@@ -311,9 +311,9 @@ fieldset legend {
 }
 .feather-control input:checked + .feather-seat svg {
   transform: translate(24px, -3px) rotate(-18deg);
-  fill: #7e72ad;
-  stroke: #e9ddff;
-  filter: drop-shadow(0 0 4px #b599ff);
+  fill: #628193;
+  stroke: #d5e7f1;
+  filter: drop-shadow(0 0 4px #62b9e4);
 }
 .prism-control {
   --level: 42%;
@@ -356,10 +356,10 @@ fieldset legend {
   border: 1px solid var(--line);
   background: linear-gradient(
     90deg,
-    #9e72b4,
+    #538fad,
     #fed3a1 var(--level),
-    #272139 var(--level),
-    #272139
+    #182831 var(--level),
+    #182831
   );
 }
 .crystal {
@@ -369,10 +369,10 @@ fieldset legend {
   width: 12px;
   height: 16px;
   border: 1px solid #fff3c9;
-  background: linear-gradient(135deg, #fff1bc, #e8a68f 45%, #ad72b0);
+  background: linear-gradient(135deg, #fff1bc, #e8a68f 45%, #5594b3);
   transform: translate(-50%, -50%) rotate(40deg);
   border-radius: 2px;
-  box-shadow: 0 0 13px #dca2ba88;
+  box-shadow: 0 0 13px #9ebaca88;
   pointer-events: none;
 }
 .prism-control input:focus-visible + .rail {
@@ -380,20 +380,20 @@ fieldset legend {
   outline-offset: 6px;
 }
 .charm-panel {
-  background: linear-gradient(145deg, #2c304a, #20192d 65%);
+  background: linear-gradient(145deg, #24353f, #121f27 65%);
   border: 1px solid var(--line);
   color: var(--paper);
   padding: clamp(1rem, 5vw, 2rem);
   max-inline-size: min(37rem, calc(100% - 2rem));
   max-block-size: calc(100dvh - 2rem);
   box-shadow:
-    inset 0 0 0 3px #20182d,
+    inset 0 0 0 3px #111f27,
     inset 0 0 0 4px #b38c805c,
-    0 24px 80px #04050bc2;
+    0 24px 80px #030608c2;
   overflow: auto;
 }
 .charm-panel::backdrop {
-  background: #0b0a16b8;
+  background: #060d12b8;
 }
 .charm-panel h2 {
   margin: 0.4rem 0 0.75rem;
@@ -427,8 +427,8 @@ fieldset legend {
   margin-bottom: 1rem;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: #513546;
-  box-shadow: inset 0 0 0 3px #251d33;
+  background: #30424d;
+  box-shadow: inset 0 0 0 3px #16242d;
   color: var(--warm);
 }
 .panel-latch svg,
@@ -544,14 +544,14 @@ fieldset legend {
   @keyframes light-seat {
     0% {
       box-shadow:
-        0 0 20px 4px #fac9f3,
-        -17px 2px 0 -4px #daa8ff,
+        0 0 20px 4px #c3e0f1,
+        -17px 2px 0 -4px #7fcbf3,
         15px -7px 0 -4px #ffe6aa;
     }
     100% {
       box-shadow:
-        0 0 13px #dca2ba88,
-        -27px 4px 0 -7px #daa8ff00,
+        0 0 13px #9ebaca88,
+        -27px 4px 0 -7px #7fcbf300,
         25px -10px 0 -7px #ffe6aa00;
     }
   }
@@ -638,12 +638,12 @@ fieldset legend {
   background: linear-gradient(
     90deg,
     transparent 1%,
-    #de8af1 19%,
-    #f1aeef 57%,
+    #54bdef 19%,
+    #91d3f5 57%,
     #ffe4b6 74%,
     transparent 99%
   );
-  filter: drop-shadow(0 0 5px #f29adb);
+  filter: drop-shadow(0 0 5px #7ac7ef);
 }
 .ink-control:focus-within :is(input, textarea, select):not(:focus-visible) {
   outline: none;
@@ -705,7 +705,7 @@ fieldset legend {
   right: 0.4rem;
   bottom: 2px;
   height: 2px;
-  background: linear-gradient(90deg, #f6bf94, #d4a0ed, transparent);
+  background: linear-gradient(90deg, #f6bf94, #7dc2e6, transparent);
   transform-origin: left;
   opacity: 0;
 }
@@ -836,7 +836,7 @@ fieldset legend {
   background: var(--_sw-control-inset);
 }
 .file-name {
-  color: #dec7d4;
+  color: #c5d1d7;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -887,7 +887,7 @@ fieldset legend {
 }
 .light-filament,
 .light-ring {
-  filter: drop-shadow(0 0 3px #ffd5f5);
+  filter: drop-shadow(0 0 3px #d0e8f5);
 }
 .light-spark {
   filter: drop-shadow(0 0 3px #ffbc9b);

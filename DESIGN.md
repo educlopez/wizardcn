@@ -1,10 +1,10 @@
 # Wizardcn design system
 
-Wizardcn is a shadcn registry for working interfaces, not a set of decorated mockups. Paper is for reading, ink records state, and brass marks an action. Magic is an optional presentation layer: it never owns data, focus or the result of an action.
+Wizardcn is a shadcn registry for working interfaces, not a set of decorated mockups. Paper is for reading, ink records state, and brass marks an action. The palette is night stone, aged brass and parchment, with cold blue light kept for focus and effects. Headings are engraved in Cinzel. Magic is an optional presentation layer: it never owns data, focus or the result of an action.
 
 ## Start here
 
-1. Choose the closest existing component from the [registry inventory](docs/design/catalog.md). Use its real options, not variants borrowed from shadcn or a legacy Wizardcn component.
+1. Choose the closest existing component from the [registry inventory](docs/design/catalog.md). Use its real options, not variants borrowed from shadcn.
 2. Read the relevant recipe: [actions and forms](docs/design/forms.md), [overlays and feedback](docs/design/overlays.md), or [navigation and data](docs/design/data.md).
 3. Use the [semantic tokens](docs/design/tokens.md). New component styling uses roles, not hardcoded structural colors, private `--_sw-*` aliases or arbitrary hex and spacing utilities.
 4. Verify keyboard interaction, reduced motion and a 320 px viewport. Start at the 40 px desktop default; reserve 32 px for explicitly dense toolbars. Use the utility's 44 px minimum for coarse pointers. Dense composite grids such as a calendar's day grid need to fit without horizontal page scroll; do not make every cell 44 px at the expense of that layout.

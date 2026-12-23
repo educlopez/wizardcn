@@ -39,16 +39,18 @@ export function FolioAtmosphere() {
 		};
 		const measure = () => {
 			bands.length = 0;
+			const box = canvas.getBoundingClientRect();
 			let previous = "paper";
 			for (const section of sections) {
 				const surface = section.dataset.folioSurface;
 				if (!surface || surface === previous || bands.length === maxBands) continue;
-				bands.push({ top: section.getBoundingClientRect().top + scrollY, ink: surface === "ink" ? 1 : 0 });
+				// An ink opening runs under the header, so its edge stays off screen.
+				const top = section === sections[0] ? -box.height * 4 : section.getBoundingClientRect().top + scrollY;
+				bands.push({ top, ink: surface === "ink" ? 1 : 0 });
 				previous = surface;
 			}
 			navProbe = (header?.offsetHeight ?? 0) * .68;
 			syncNav();
-			const box = canvas.getBoundingClientRect();
 			viewHeight = box.height;
 			if (!box.width || !viewHeight) return;
 			navInk?.measure(box);

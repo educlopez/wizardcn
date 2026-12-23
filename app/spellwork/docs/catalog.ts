@@ -4,6 +4,30 @@ import { finalEntries } from "./catalog-final";
 
 const specs = [
 	[
+		"sealed-letter",
+		"Signature",
+		"SealedLetter",
+		'<SealedLetter openLabel="Open the invitation">\n  <h2>You are invited</h2>\n  <a href="/join">Join the workspace</a>\n</SealedLetter>',
+	],
+	[
+		"owl-post",
+		"Signature",
+		"OwlPost",
+		'<OwlPost postmark="North tower">\n  <p>Your report is ready.</p>\n</OwlPost>',
+	],
+	[
+		"ink-map",
+		"Signature",
+		"InkMap",
+		'<InkMap\n  label="The archive"\n  destinations={[\n    { id: "reports", title: "Reports", href: "/reports", x: 200, y: 160 },\n    { id: "team", title: "Team", href: "/team", x: 600, y: 320 },\n  ]}\n/>',
+	],
+	[
+		"potion-meter",
+		"Signature",
+		"PotionMeter",
+		'<PotionMeter label="Storage used" value={64} tone="moonwater" />',
+	],
+	[
 		"button",
 		"Actions",
 		"SpellworkButton",
@@ -110,6 +134,7 @@ const specs = [
 ] as const;
 
 export const groups = [
+	"Signature",
 	"Actions",
 	"Forms",
 	"Navigation",
@@ -122,9 +147,11 @@ export const groups = [
 export type Slug = (typeof specs)[number][0];
 
 export const catalog = specs.map(([slug, group, exported, example]) => {
-	const name = "spellwork-" + slug;
+	const name = group === "Signature" ? slug : "spellwork-" + slug;
 	const entry = registry.items.find((i) => i.name === name);
 	if (!entry) throw new Error("Missing registry component: " + name);
+	// Sealed Letter installs one level up; every other item shares a folder.
+	const folder = slug === "sealed-letter" ? "" : "wizardcn/";
 	return {
 		slug,
 		group,
@@ -133,6 +160,6 @@ export const catalog = specs.map(([slug, group, exported, example]) => {
 		description: entry.description,
 		source: entry.files[0].path,
 		href: "/spellwork/docs/" + slug,
-		example: `import { ${exported} } from "@/components/wizardcn/${name}/${name}";\n\n${example}`,
+		example: `import { ${exported} } from "@/components/${folder}${name}/${name}";\n\n${example}`,
 	};
 });

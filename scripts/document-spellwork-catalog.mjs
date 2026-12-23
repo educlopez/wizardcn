@@ -15,7 +15,7 @@ for (const file of exampleSources) {
 	const visit = (node) => {
 		if (ts.isArrayLiteralExpression(node) && node.elements.length === 4 && node.elements.every(ts.isStringLiteral)) {
 			const [slug, group, exports] = node.elements.map((part) => part.text);
-			const name = "spellwork-" + slug;
+			const name = group === "Signature" ? slug : "spellwork-" + slug;
 			const item = registry.get(name);
 			if (!item || seen.has(name)) throw new Error("Missing or repeated catalog item: " + name);
 			seen.add(name);

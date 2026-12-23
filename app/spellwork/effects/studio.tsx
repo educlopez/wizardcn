@@ -10,7 +10,6 @@ import {
 import {
 	SpellworkFamiliar,
 	familiarKinds,
-	houseFamiliars,
 	type FamiliarKind,
 	type FamiliarMaterial,
 } from "@/registry/default/spellwork-familiar/spellwork-familiar";
@@ -357,8 +356,6 @@ function FamiliarStudio({
 }) {
 	const [state, setState] = useState<AvatarState>("idle"),
 		[material, setMaterial] = useState<FamiliarMaterial>("fluffy");
-	const house = (value: FamiliarKind) =>
-		houseFamiliars.find((entry) => entry.kind === value)?.house;
 	return (
 		<div className={s.mascotGrid}>
 			<div className={s.mascotBench}>
@@ -375,7 +372,7 @@ function FamiliarStudio({
 						size={192}
 					/>
 					<div>
-						<p className={s.eyebrow}>{house(kind) ?? "Companion"}</p>
+						<p className={s.eyebrow}>Companion</p>
 						<h3>{titleCase(kind)}</h3>
 						<p>Move the pointer near the familiar to see its eyes follow.</p>
 						<a
@@ -427,7 +424,6 @@ function FamiliarStudio({
 							<SpellworkFamiliar kind={id} label="" size={56} material="fluffy" live={id === kind} followPointer={false} />
 								<span>
 									<strong>{titleCase(id)}</strong>
-									<small>{house(id) ?? "Companion"}</small>
 								</span>
 							</button>
 						))}

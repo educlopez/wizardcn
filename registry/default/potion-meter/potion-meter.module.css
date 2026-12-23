@@ -1,0 +1,152 @@
+.root {
+  --potion: #3f93c4;
+  --potion-light: #a5dcf7;
+  display: inline-grid;
+  justify-items: center;
+  gap: var(--wz-space-2);
+  inline-size: var(--potion-meter-size, 9rem);
+  color: var(--potion-meter-text, var(--wz-text));
+  font-family: var(--wz-font-body);
+}
+.root[data-tone="ember"] {
+  --potion: #c2592b;
+  --potion-light: #ffc27a;
+}
+.root[data-tone="verdant"] {
+  --potion: #3c8f5e;
+  --potion-light: #b3ecb4;
+}
+.root[data-tone="amethyst"] {
+  --potion: #7a55b8;
+  --potion-light: #d8bcff;
+}
+
+.flask {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+}
+.shadow {
+  fill: #0006;
+}
+.glass {
+  fill: #a9cbdc1c;
+}
+.outline {
+  fill: none;
+  stroke: #cfe0e6;
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.collar,
+.lip {
+  fill: #c19a5b;
+  stroke: #5e4424;
+  stroke-width: 0.8;
+}
+.cork {
+  fill: #a87b4e;
+  stroke: #5b3e23;
+  stroke-width: 0.8;
+}
+
+.level {
+  transform: translateY(var(--surface));
+}
+.front {
+  fill: var(--potion);
+  opacity: 0.94;
+}
+.back {
+  fill: var(--potion-light);
+  transform: translateX(-17px) translateY(-1.5px);
+}
+.bubbles {
+  fill: var(--potion-light);
+  opacity: 0;
+}
+.root[data-empty] .bubbles {
+  display: none;
+}
+
+.text {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  text-align: center;
+}
+.label {
+  font-size: var(--wz-type-sm);
+}
+.value {
+  font: 600 1.25rem/1.2 var(--wz-font-engraved);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Overshoots a little, like liquid finding its level. */
+  .level {
+    transition: transform 900ms cubic-bezier(0.3, 1.42, 0.5, 1);
+  }
+  .root[data-stirred] .front {
+    animation: potion-slosh 1.5s cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  .root[data-stirred] .back {
+    animation: potion-slosh-back 1.5s cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  .root[data-stirred] .bubbles circle {
+    animation: potion-rise 1.1s ease-out both;
+  }
+  .root[data-stirred] .bubbles circle:nth-child(even) {
+    animation-delay: 210ms;
+  }
+  .root[data-stirred] .bubbles {
+    opacity: 0.8;
+  }
+}
+@keyframes potion-slosh {
+  0% {
+    transform: translateX(0) scaleY(1);
+  }
+  18% {
+    transform: translateX(-22px) scaleY(1.05) rotate(3deg);
+  }
+  45% {
+    transform: translateX(17px) rotate(-2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes potion-slosh-back {
+  0%,
+  100% {
+    transform: translateX(-17px) translateY(-1.5px);
+  }
+  22% {
+    transform: translateX(14px) translateY(-4px) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(-36px) translateY(-2px) rotate(2deg);
+  }
+}
+@keyframes potion-rise {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-38px);
+    opacity: 0;
+  }
+}

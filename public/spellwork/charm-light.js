@@ -4,11 +4,11 @@ const forced = matchMedia("(forced-colors: active)");
 const active = new Map();
 const easing = "cubic-bezier(.16,.68,.26,1)";
 const tones = {
-	ink: ["#ffe9fa", "#f28ccc", "#ffcb91"],
+	ink: ["#e6f3fa", "#68bfeb", "#ffcb91"],
 	wax: ["#fff2c0", "#ff986f", "#ffc583"],
-	feather: ["#f3edff", "#ae91ff", "#f4ccff"],
+	feather: ["#e9f2f7", "#52b3e2", "#c3e2f3"],
 	prism: ["#fff1c0", "#ff9eb9", "#f9cf88"],
-	seal: ["#e6f4ff", "#9d95ff", "#ffca9b"],
+	seal: ["#e6f4ff", "#54b1dd", "#ffca9b"],
 	rails: ["#d9fbff", "#77bfff", "#f9c089"],
 };
 function node(tag, attrs = {}) {
