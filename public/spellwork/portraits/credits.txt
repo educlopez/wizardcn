@@ -1,14 +1,10 @@
-Wizardcn demo portraits
-The names shown in the demos are fictional. These are sample photos, not photos of real users, official HBO stills or endorsements.
+Demo portraits
 
-Forest portrait — Marina Nazina
-https://unsplash.com/photos/jl9ZXrQFrUw
+The names in the demos are fictional and the people are models in stock photos,
+cropped for the avatar slot.
 
-Hooded forest portrait — Dhruv vishwakarma
-https://unsplash.com/photos/uKP2TW9hJn0
+Forest portrait: Marina Nazina, https://unsplash.com/photos/jl9ZXrQFrUw
+Hooded forest portrait: Dhruv vishwakarma, https://unsplash.com/photos/uKP2TW9hJn0
+Costume portrait: Niccolo' Candelise, https://unsplash.com/photos/P5pgO3C7yns
 
-Costume portrait — Niccolo' Candelise
-https://unsplash.com/photos/P5pgO3C7yns
-
-Images from Unsplash, cropped for the avatar slot.
-https://unsplash.com/license
+License: https://unsplash.com/license

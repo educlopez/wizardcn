@@ -30,12 +30,11 @@ Focus is candlelight, on every control. Red is wax, or an error with a message. 
 - **Do not copy the landing's art direction into an app.** Use registry controls for controls. Keep the landing’s choreography and effects outside library-wide style changes.
 - **Do not use a raw button to imitate the registry.** Use `SpellworkButton` for actions and `SpellworkButton href` for button-styled navigation. Keep ordinary text navigation as a link. A native control inside `SpellworkField` is intentional when no component matches.
 - **Use one full-intensity primary action per view or panel.** Use `quiet` on secondary buttons so their effects do not compete. No invented `variant` or `size` on `SpellworkButton`.
-- **Do not use a glow as the only state signal.** Keep visible labels, focus, selected and invalid states when effects are off. Do not copy colors from one animation to another merely to unify the palette. See the [component motion review](docs/spellwork-catalog-review.md).
+- **Do not use a glow as the only state signal.** Keep visible labels, focus, selected and invalid states when effects are off. Do not copy colors from one animation to another merely to unify the palette.
 - **Safe fallbacks are part of the design.** Keep visible controls in the DOM, not only in canvas. Keep portalled overlays keyboard-accessible and dismissible as their component specifies.
 
 ## Sources
 
 - [Foundations implementation](registry/default/spellwork-foundations/spellwork-foundations.css)
-- [Shared control materials](public/spellwork/charm-materials.css) and [their finish](public/spellwork/charm-finish.css)
+- [Shared control materials](registry/source/charm-materials.css) and [their finish](registry/source/charm-finish.css)
 - [Catalog and live previews](app/spellwork/docs/catalog.ts)
-- [Design pass and measured gaps](docs/spellwork-design-polish.md)

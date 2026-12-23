@@ -339,14 +339,6 @@
 	z-index: -1;
 	pointer-events: none;
 }
-.guideActions {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.55rem;
-	flex-wrap: wrap;
-	margin-top: 0.7rem;
-}
 .portraitRole {
 	display: block;
 	color: var(--docs-muted);

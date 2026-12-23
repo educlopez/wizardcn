@@ -77,7 +77,7 @@ export default function SystemPage() {
 					a snap. Empty space is never clickable.
 				</p>
 				<SpellworkFluidHover className={s.hoverLinks}>
-					<a data-sw-hover-item href="/spellwork/docs/blocks">
+					<a data-sw-hover-item href="/spellwork/blocks">
 						Blocks
 					</a>
 					<a data-sw-hover-item href="/spellwork/docs/tabs">
@@ -90,7 +90,7 @@ export default function SystemPage() {
 				<a
 					className={`${s.plate} ${s.hoverSpecimen} sw-fluid-hover sw-size`}
 					data-size="lg"
-					href="/spellwork/docs/blocks"
+					href="/spellwork/blocks"
 				>
 					<strong>Browse the blocks</strong>
 					<span>
