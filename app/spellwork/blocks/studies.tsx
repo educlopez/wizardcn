@@ -7,7 +7,7 @@ import {
 	type SidebarRecipe,
 } from "@/registry/default/spellwork-sidebar-block/spellwork-sidebar-recipes";
 import { SpellworkAlert } from "@/registry/default/spellwork-alert/spellwork-alert";
-import { ReportLedgerDemo, DigestSettingsDemo } from "../docs/blocks/previews";
+import { ReportLedgerDemo, DigestSettingsDemo } from "./previews";
 import { blocks } from "./catalog";
 import { avatarPhotos } from "../portraits";
 

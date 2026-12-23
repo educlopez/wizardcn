@@ -249,10 +249,3 @@
 		min-height: 18rem;
 	}
 }
-.jsonLink {
-	color: #ffcca0;
-	text-underline-offset: 0.2em;
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-}

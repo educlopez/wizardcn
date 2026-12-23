@@ -1,5 +1,5 @@
 "use client";
-import { avatarPhotos } from "../../portraits";
+import { avatarPhotos } from "../portraits";
 import { useEffect, useState } from "react";
 import {
 	SpellworkReportLedger,

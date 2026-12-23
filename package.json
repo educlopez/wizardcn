@@ -1,8 +1,11 @@
 {
   "name": "wizardcn",
   "version": "0.1.0",
+  "description": "A shadcn registry of React components made of wax, ink, brass and glass.",
   "private": true,
   "license": "MIT",
+  "homepage": "https://wizardcn.educalvolopez.com",
+  "repository": "github:educlopez/wizardcn",
   "packageManager": "pnpm@11.1.2",
   "engines": {
     "node": ">=22"

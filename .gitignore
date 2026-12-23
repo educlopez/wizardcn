@@ -13,3 +13,6 @@
 /registry/default/spellwork-button/generated/*.js
 /registry/default/spellwork-button/generated/*.css
 .vercel
+
+# Working notes
+/landing/
