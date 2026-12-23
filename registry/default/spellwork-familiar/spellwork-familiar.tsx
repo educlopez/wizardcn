@@ -24,12 +24,6 @@ export const familiarKinds = [
 ] as const;
 export type FamiliarKind = (typeof familiarKinds)[number];
 export type FamiliarMaterial = "flat" | "fluffy" | "glass";
-export const houseFamiliars = [
-	{ kind: "lion", house: "Gryffindor" },
-	{ kind: "serpent", house: "Slytherin" },
-	{ kind: "eagle", house: "Ravenclaw" },
-	{ kind: "badger", house: "Hufflepuff" },
-] as const;
 export const familiarColors: Record<FamiliarKind, string> = {
 	owl: "#d8c697",
 	frog: "#89a95d",

@@ -36,8 +36,8 @@
 .picker-trigger[aria-expanded="true"] {
   border-color: var(--_sw-control-accent);
   box-shadow:
-    inset 0 -2px #c491bc,
-    0 0 16px #b279aa27;
+    inset 0 -2px #8baabb,
+    0 0 16px #6297b327;
 }
 .picker-trigger:disabled {
   opacity: 0.58;
@@ -91,8 +91,8 @@
   padding: 0.28rem;
   background: var(--_sw-menu-surface);
   box-shadow:
-    inset 0 0 0 2px #6a455b6e,
-    0 12px 30px #110c1bd8;
+    inset 0 0 0 2px #3f56656e,
+    0 12px 30px #071117d8;
   transform-origin: top center;
 }
 .picker-list[data-above="true"] {
@@ -113,7 +113,7 @@
   position: absolute;
   width: 6px;
   height: 6px;
-  border: 1px solid #bc849a;
+  border: 1px solid #819baa;
   top: calc(50% - 3px);
   left: 0.8rem;
   transform: rotate(45deg);
@@ -124,7 +124,7 @@
   color: var(--_sw-menu-active-text);
 }
 .picker-option[data-active]::before {
-  box-shadow: 0 0 7px #f4a8d1;
+  box-shadow: 0 0 7px #92cceb;
 }
 .picker-option[aria-selected="true"]::before {
   background: #ffd5a1;
@@ -135,13 +135,13 @@
   cursor: not-allowed;
 }
 .calendar-panel {
-  background: radial-gradient(ellipse at 50% 4%, #392647, #201a32 70%);
+  background: radial-gradient(ellipse at 50% 4%, #1c3341, #11212a 70%);
   border: 1px solid #d5a28f;
   color: var(--_sw-control-text);
   box-shadow:
-    inset 0 0 0 3px #241b33,
-    inset 0 0 0 4px #a2708269,
-    0 24px 70px #100a18ad;
+    inset 0 0 0 3px #13232c,
+    inset 0 0 0 4px #6d859269,
+    0 24px 70px #060f14ad;
   padding: clamp(0.65rem, 3vw, 1.3rem);
   width: min(27rem, calc(100vw - 1.1rem));
   max-width: none;
@@ -149,14 +149,14 @@
   overflow: auto;
 }
 .calendar-panel::backdrop {
-  background: #0b0a16b8;
+  background: #060d12b8;
 }
 .calendar-panel h2 {
   font:
     normal clamp(1.3rem, 4vw, 1.75rem)/1.1 var(--sw-font-display, Georgia, serif);
   color: #fbd9bb;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid #9a6f83;
+  border-bottom: 1px solid #6c818d;
 }
 .calendar-nav {
   display: grid;
@@ -233,17 +233,17 @@
 }
 .calendar-grid [aria-selected="true"] .calendar-day {
   background: #f7ce9e;
-  color: #30203a;
+  color: #182a35;
   border-color: #ffe8b5;
   font-weight: 750;
 }
 .calendar-grid [aria-selected="true"] .calendar-day:focus-visible {
-  outline-color: #30203a;
+  outline-color: #182a35;
 }
 .calendar-grid
   [aria-selected="true"]
   .calendar-day[aria-current="date"]::after {
-  background: #30203a;
+  background: #182a35;
 }
 .calendar-arrow {
   min-height: 44px;
@@ -271,7 +271,7 @@
   gap: 0.15rem 0.4rem;
   margin-top: 0.65rem;
   padding-top: 0.35rem;
-  border-top: 1px solid #9a6f83;
+  border-top: 1px solid #6c818d;
 }
 .calendar-utility {
   padding: 0.3rem 0.6rem;

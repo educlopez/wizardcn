@@ -20,6 +20,7 @@ import { SpellworkDrawer } from "@/registry/default/spellwork-drawer/spellwork-d
 import { SpellworkDisclosure } from "@/registry/default/spellwork-disclosure/spellwork-disclosure";
 import type { Slug } from "./catalog";
 import { PreviewMore } from "./preview-more";
+import { SignaturePreview } from "../signature/previews";
 import s from "./docs.module.css";
 
 function FormSample({ children, name }: { children: ReactNode; name: string }) {
@@ -45,6 +46,11 @@ export function Preview({ slug, compact }: { slug: Slug; compact?: boolean }) {
 	const [open, setOpen] = useState(false);
 	const [light, setLight] = useState(42);
 	switch (slug) {
+		case "sealed-letter":
+		case "owl-post":
+		case "ink-map":
+		case "potion-meter":
+			return <SignaturePreview slug={slug} compact={compact} />;
 		case "button":
 			return (
 				<div className={s.specimen}>

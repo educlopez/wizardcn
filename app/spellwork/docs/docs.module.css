@@ -67,7 +67,7 @@
 }
 .navGroup [aria-current="page"] {
 	color: var(--docs-paper);
-	background: #463045;
+	background: #2a3b46;
 	border-color: var(--docs-accent);
 }
 .mobileNav {
@@ -81,14 +81,14 @@
 }
 .main h1,
 .main h2 {
-	font-family: var(--wizard-font);
-	font-weight: 570;
+	font-family: var(--wz-font-engraved);
+	font-weight: 500;
 	letter-spacing: -0.02em;
 	line-height: 1.1;
 	text-wrap: balance;
 }
 .main h1 {
-	font-size: clamp(2.6rem, 6.6vw, 5.7rem);
+	font-size: clamp(2.3rem, 5vw, 4.1rem);
 	margin: 0.1em 0;
 }
 .main h2 {
@@ -103,14 +103,15 @@
 	scroll-margin-top: 78px;
 	margin-bottom: 2rem;
 }
+.description { margin-bottom: 1.75rem; }
 .preview {
 	display: grid;
 	place-items: center;
 	min-height: 15rem;
 	padding: clamp(1.15rem, 4vw, 2.5rem);
 	border: 1px solid var(--docs-line);
-	box-shadow: inset 0 0 0 4px #211829;
-	background: radial-gradient(at 50% 12%, #3e2a43, #221a2e 75%);
+	box-shadow: inset 0 0 0 4px #131e25;
+	background: radial-gradient(at 50% 12%, #233541, #132029 75%);
 }
 .specimen {
 	width: min(100%, 25rem);
@@ -240,7 +241,7 @@
 	width: 100%;
 	height: auto;
 	display: block;
-	border: 1px solid var(--sw-border, #8d6178);
+	border: 1px solid var(--sw-border, #5e7481);
 	border-radius: 0.23rem;
 }
 .revealedPlate,
@@ -308,15 +309,15 @@
 	isolation: isolate;
 	min-height: clamp(16rem, 30vw, 25rem);
 	background:
-		radial-gradient(ellipse at 50% 37%, #6947704d 1%, transparent 57%),
-		radial-gradient(ellipse at 72% 5%, #ab715d3a, transparent 64%), #21192e;
+		radial-gradient(ellipse at 50% 37%, #405a684d 1%, transparent 57%),
+		radial-gradient(ellipse at 72% 5%, #ab715d3a, transparent 64%), #122028;
 }
 .preview::before {
 	content: "";
 	position: absolute;
 	inset: 5px;
 	border: 1px solid #dca5782c;
-	background: radial-gradient(ellipse at 50% 48%, #bd8ab529, transparent 50%);
+	background: radial-gradient(ellipse at 50% 48%, #84a3b429, transparent 50%);
 	z-index: -1;
 	pointer-events: none;
 }
@@ -326,7 +327,7 @@
 	inset: 1rem;
 	background-image:
 		radial-gradient(circle, #ecc0988c 0 1px, transparent 1.5px),
-		radial-gradient(circle, #d2b5fe66 0 1px, transparent 1.5px);
+		radial-gradient(circle, #93ceee66 0 1px, transparent 1.5px);
 	background-size:
 		61px 53px,
 		43px 74px;
@@ -345,7 +346,7 @@
 	flex-wrap: wrap;
 	margin-top: 0.7rem;
 }
-.portraitHouse {
+.portraitRole {
 	display: block;
 	color: var(--docs-muted);
 	font-size: 0.77rem;
@@ -371,7 +372,7 @@
 
 .indexScroll {
 	--docs-paper: #ffeed0;
-	--docs-muted: #e0cbd5;
+	--docs-muted: #c9d3d9;
 	--docs-accent: #f5bf98;
 	width: min(16rem, 70vw);
 	max-height: min(50dvh, 26rem);

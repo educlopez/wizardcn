@@ -1,6 +1,6 @@
 # WizardCN
 
-Installable React components for real products, with the texture of wax, ink, and paper. The catalog includes Button, Input, Card, Alert, Dialog, Tabs, Sealed Letter, and Ink Map, with shared WizardCN tokens.
+A shadcn registry of React components made of wax, ink, brass and paper. Four signature pieces carry the idea (Sealed Letter, Owl Post, Ink Map and Potion Meter), and the everyday controls share the same materials.
 
 ## Development
 
@@ -11,9 +11,9 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:3000`. The catalog is at `/components`; each component has its own `/components/<name>` page with a live demo, variants, copyable code, and its own install command. Both `pnpm dev` and `pnpm build` generate the static shadcn registry under `public/r/`. Run `pnpm registry:build` after editing a registry component if the dev server is already running.
+Open `http://localhost:3000`. The catalog is at `/spellwork/docs`; each component has its own page with a live preview, usage, source and install command. Both `pnpm dev` and `pnpm build` generate the static shadcn registry under `public/r/`. Run `pnpm registry:build` after editing a registry component if the dev server is already running.
 
-To add a catalog entry, declare the component and its files in `registry.json`, add the usage and category to `app/library-data.ts`, and supply its demos in `app/components/component-demos.tsx`. The homepage cards, sidebar and generated routes use that shared index.
+To add a component, declare it in `registry.json`, add its usage to `app/spellwork/docs/catalog.ts` and its preview to `app/spellwork/docs/preview.tsx`. Then run `node scripts/document-spellwork-catalog.mjs`. The home page index, sidebar, search and spellbook read that catalog. The old `/components` addresses redirect to it.
 
 ## Spellwork
 
@@ -28,54 +28,25 @@ The Spellwork edition lives at `/spellwork/docs`. Use **Cmd+K** or **Ctrl+K** to
 - The Effects category in `/spellwork/docs` has installable Veil Transition, Border Beam, Voice Relay, and Agent Familiar components, each with its own preview and source.
 - See the [component-by-component motion review](docs/spellwork-catalog-review.md) before adding another effect to a routine interaction.
 
-## Install the foundations
+## Install a component
 
 Run this from a React + TypeScript shadcn project with CSS Modules. Replace the origin with the one running WizardCN:
 
 ```sh
-npx shadcn@latest add http://localhost:3000/r/button.json http://localhost:3000/r/input.json http://localhost:3000/r/card.json
+npx shadcn@latest add http://localhost:3000/r/potion-meter.json
 ```
-
-Each item can also be installed independently. The CLI installs the same shared `tokens.css` automatically, scoped to WizardCN’s `--wz-*` variables. No dependencies or changes to your global shadcn theme are required. If you want only the variables, install `/r/tokens.json` and import the generated `tokens.css` explicitly. It includes an offline Latin subset of [Cinzel Variable](https://fontsource.org/fonts/cinzel/about) for display type, with its SIL Open Font License in the same installed folder. Body and form text keep system fonts.
-
-| Item | Variants | API and states |
-| --- | --- | --- |
-| Button | `primary`, `secondary`, `outline`, `ghost`, `destructive`; `sm`, `md`, `lg` | Native `button`, defaults to `type="button"`; `loading` sets native disabled and `aria-busy`. Use `ButtonLink` for navigation. |
-| Input | `outline`, `filled`; `compact`, `comfortable` | Native input props and ref. Pair a visible label with `id`, hints or errors with `aria-describedby`, and validation with `aria-invalid`. `disabled` and `readOnly` have distinct styles. |
-| Card | `default`, `outline`, `featured`; `compact`, `comfortable` | Compose `CardHeader`, `CardTitle`, `CardDescription`, `CardContent` and `CardFooter`. The container is not interactive; use a link or button inside. |
-
-New primitives install under `components/wizardcn/` (or the equivalent alias in your consumer's shadcn config). For example:
 
 ```tsx
-import { Button } from "@/components/wizardcn/button/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/wizardcn/card/card";
-import { Input } from "@/components/wizardcn/input/input";
+import { PotionMeter } from "@/components/wizardcn/potion-meter/potion-meter";
 
-export function WorkspaceForm() {
-  return (
-    <Card data-wizardcn-theme="midnight">
-      <CardHeader><CardTitle as="h2">Request access</CardTitle></CardHeader>
-      <CardContent>
-        <form action="/request-access" method="post">
-          <label htmlFor="email">Work email</label>
-          <Input id="email" name="email" type="email" autoComplete="email" required />
-          <Button type="submit">Request access</Button>
-        </form>
-      </CardContent>
-    </Card>
-  );
-}
+<PotionMeter label="Storage used" value={64} tone="moonwater" />;
 ```
 
-Midnight is the default: blue stone, aged brass and cold-blue focus. Set `data-wizardcn-theme="parchment"` for a warm light subtree, or `"midnight"` to nest a dark surface. The earlier `"candlelight"` selector is accepted as an alias for Midnight. The token file separates palette primitives from semantic roles for canvas, surface, ink, actions, focus, validation and disabled controls; spacing, radii, typography and density are shared across themes. Override semantic `--wz-*` variables on a wrapper for your own palette.
+`PotionMeter` takes `value`, `max`, `format` and one of four tones: `moonwater`, `ember`, `verdant` or `amethyst`. It exposes a native meter role, and the potion moves only when the value does.
 
-## Feedback and navigation
+`OwlPost` wraps Sealed Letter in a delivery. Mount it once per letter and change its `key` to send the owl again. Set `animateDelivery={false}` to show the letter already on the page.
 
-```sh
-npx shadcn@latest add http://localhost:3000/r/alert.json http://localhost:3000/r/dialog.json http://localhost:3000/r/tabs.json
-```
-
-Each can be installed separately. Alert has no additional runtime dependency; choose a tone and opt into a live announcement only when intended. Dialog and Tabs use Radix for focus and keyboard behavior, and only their registry items pull the corresponding package. The component pages include usage, variants and source.
+The signature pieces also install `tokens.css`, scoped to `--wz-*` variables, with an offline Latin subset of [Cinzel Variable](https://fontsource.org/fonts/cinzel/about) and its SIL Open Font License. They do not change your shadcn theme. Set `data-wizardcn-theme="parchment"` for a light subtree.
 
 ## Install Sealed Letter
 
@@ -136,3 +107,7 @@ The standalone prototype in `prototype/` remains as the artwork reference for re
 ## Application blocks
 
 Browse the blocks catalog at `/spellwork/blocks` or open `/spellwork/blocks/dashboard-01` for the current dashboard preview, source and installation command.
+
+## License
+
+[MIT](LICENSE). The bundled fonts keep their SIL Open Font License. Portrait photos keep the terms listed in their [credits](public/spellwork/portraits/credits.txt).

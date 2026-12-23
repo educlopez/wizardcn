@@ -27,7 +27,7 @@ import "../spellwork-core/generated/spellwork.css";
 
 const colors = [
 	"#eab98a",
-	"#b69afa",
+	"#67b9e1",
 	"#80d7c4",
 	"#f187a9",
 	"#93c5fc",
@@ -92,10 +92,10 @@ export function SpellworkChartSuite({
 	const horizontal = variant === "horizontal";
 	const tooltip = showTooltip ? (
 		<Tooltip
-			cursor={{ stroke: "#dfb78a", strokeOpacity: 0.45, fill: "#c3a0d61a" }}
+			cursor={{ stroke: "#dfb78a", strokeOpacity: 0.45, fill: "#95b5c61a" }}
 			contentStyle={{
-				background: "#2c2138",
-				border: "1px solid #9a6f88",
+				background: "#1a2933",
+				border: "1px solid #6c828e",
 				borderRadius: 6,
 				color: "#fff0dc",
 				fontSize: 12,
@@ -105,15 +105,15 @@ export function SpellworkChartSuite({
 		/>
 	) : null;
 	const axis = {
-		stroke: "#a187a1",
-		tick: { fill: "#e5cddc", fontSize: 11 },
+		stroke: "#83949d",
+		tick: { fill: "#cbd7de", fontSize: 11 },
 		tickLine: false,
 		axisLine: false,
 	};
 	const grid = (
 		<CartesianGrid
 			vertical={false}
-			stroke="#765670"
+			stroke="#526570"
 			strokeDasharray="3 5"
 			opacity={0.65}
 		/>
@@ -179,7 +179,7 @@ export function SpellworkChartSuite({
 						<CartesianGrid
 							horizontal={!horizontal}
 							vertical={horizontal}
-							stroke="#765670"
+							stroke="#526570"
 							strokeDasharray="3 5"
 							opacity={0.65}
 						/>
@@ -245,7 +245,7 @@ export function SpellworkChartSuite({
 							dataKey={keys[0].key}
 							outerRadius="84%"
 							innerRadius={variant === "donut" ? "53%" : 0}
-							stroke="#2a2034"
+							stroke="#1a272f"
 							strokeWidth={2}
 							isAnimationActive={false}
 						>
@@ -260,10 +260,10 @@ export function SpellworkChartSuite({
 			case "radar":
 				content = (
 					<RadarChart data={points} outerRadius="72%" accessibilityLayer>
-						<PolarGrid stroke="#8f6e8d" />
+						<PolarGrid stroke="#697e8a" />
 						<PolarAngleAxis
 							dataKey={categoryKey}
-							tick={{ fill: "#ebcddd", fontSize: 11 }}
+							tick={{ fill: "#cbd9e2", fontSize: 11 }}
 						/>
 						<PolarRadiusAxis tick={false} axisLine={false} />
 						{tooltip}
@@ -308,7 +308,7 @@ export function SpellworkChartSuite({
 							name={keys[0].label}
 							dataKey={keys[0].key}
 							cornerRadius={4}
-							background={{ fill: "#49374f" }}
+							background={{ fill: "#30414c" }}
 							isAnimationActive={false}
 						/>
 					</RadialBarChart>

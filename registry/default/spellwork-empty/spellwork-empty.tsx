@@ -50,18 +50,18 @@ export function SpellworkEmpty({
 						cy="87"
 						rx="60"
 						ry="8"
-						stroke="#a783a0"
+						stroke="#7f94a0"
 						stroke-dasharray="2 5"
 					/>
 					<g className="sw-empty-fold">
-						<path d="M44 59 58 45h56l13 14-7 25H51Z" fill="#382943" />
-						<path d="M44 59h83l-12 17H56Z" fill="#22192e" />
-						<path d="M68 64h34m-39 6h44" stroke="#c59198" />
+						<path d="M44 59 58 45h56l13 14-7 25H51Z" fill="#21333e" />
+						<path d="M44 59h83l-12 17H56Z" fill="#122029" />
+						<path d="M68 64h34m-39 6h44" stroke="#8ea5b2" />
 					</g>
 					<g className="sw-empty-quill">
 						<path
 							d="M80 60q5-23 27-35 10-5 18-14-2 17-11 24l5 1-10 10q-11 11-27 10Z"
-							fill="#b984a8"
+							fill="#7f9cac"
 						/>
 						<path d="M77 67q12-25 43-49M89 47l3-9m4 5 11-5" />
 					</g>

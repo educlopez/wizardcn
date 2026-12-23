@@ -32,7 +32,7 @@ import {
 } from "@/registry/default/spellwork-toast/spellwork-toast";
 import type { Slug } from "./catalog";
 import { PreviewFinal } from "./preview-final";
-import { HouseRail } from "../familiars/house-rail";
+import { FamiliarRail } from "../familiars/familiar-rail";
 import { avatarPhotos, portraitCredits } from "../portraits";
 import s from "./docs.module.css";
 
@@ -159,7 +159,7 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 							))}
 							<SpellworkAvatar name="Fallback initials" size={36} />
 						</div>
-						<HouseRail compact />
+						<FamiliarRail compact />
 					</div>
 				);
 			return (
@@ -172,7 +172,7 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 								</span>
 								<span>
 									{person.name}
-									<small className={s.portraitHouse}>{person.house}</small>
+									<small className={s.portraitRole}>{person.role}</small>
 								</span>
 							</div>
 						))}
@@ -180,7 +180,7 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 							<SpellworkAvatar name="Fallback initials" size={50} />
 						</div>
 					</div>
-					<HouseRail />
+					<FamiliarRail />
 					<a href={portraitCredits}>Photo credits</a>
 				</div>
 			);

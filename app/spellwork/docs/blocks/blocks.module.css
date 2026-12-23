@@ -26,7 +26,7 @@
 }
 .index a:hover,
 .parts a:hover {
-	background: #463045;
+	background: #2a3b46;
 }
 .entry {
 	margin-block: 2.2rem;
@@ -41,7 +41,7 @@
 }
 .frame {
 	padding: clamp(0.65rem, 2vw, 1.3rem);
-	background: radial-gradient(ellipse at 30% 0, #452d45, var(--sw-ink));
+	background: radial-gradient(ellipse at 30% 0, #273946, var(--sw-ink));
 	border: 1px solid var(--sw-border);
 	min-width: 0;
 }

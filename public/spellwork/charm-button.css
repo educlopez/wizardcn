@@ -3,7 +3,7 @@
   --charm-rim: #d19a87;
   --charm-glass: #26334d;
   --charm-light: #dbedff;
-  --charm-fire: #a39eff;
+  --charm-fire: #65b7e0;
   --charm-gold: #ffcc9e;
   position: relative;
   isolation: isolate;
@@ -36,12 +36,12 @@
   border: 1px solid var(--charm-rim);
   border-radius: 4px;
   background:
-    linear-gradient(180deg, #ffffff1e, transparent 58%, #080b1688),
+    linear-gradient(180deg, #ffffff1e, transparent 58%, #060d1188),
     var(--charm-glass);
   box-shadow:
-    inset 0 0 0 3px #181725,
+    inset 0 0 0 3px #121a20,
     inset 0 0 0 4px #d496785e,
-    0 3px 0 #0f101a;
+    0 3px 0 #0c1216;
 }
 .charm-face::before,
 .charm-face::after {
@@ -73,8 +73,11 @@
   stroke: var(--charm-gold);
   stroke-width: 1.2;
 }
+a.charm-button:hover {
+  text-decoration: none;
+}
 .charm-button:hover:not(:disabled) .charm-face {
-  background-color: color-mix(in srgb, var(--charm-glass), #dae2ff 16%);
+  background-color: color-mix(in srgb, var(--charm-glass), #d7e6ef 16%);
 }
 .charm-button:focus-visible {
   outline: 2px solid var(--charm-focus, #ffe3a9);
@@ -86,11 +89,11 @@
   cursor: not-allowed;
 }
 .charm-paper {
-  --charm-glass: #4e2e4a;
+  --charm-glass: #263e4d;
   --charm-rim: #785054;
-  --charm-focus: #603858;
-  --charm-light: #533067;
-  --charm-fire: #996db6;
+  --charm-focus: #2f4c5e;
+  --charm-light: #264659;
+  --charm-fire: #498bac;
   --charm-gold: #814850;
 }
 .charm-paper .charm-sigil { stroke: #f5b88d; }

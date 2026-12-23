@@ -51,8 +51,10 @@ vec3 wetEdge(float x, float depth, vec4 band, float t) {
 	float local = mix(curl,depth,smoothstep(.85,1.62,abs(depth)));
 	return vec3(local, (dragged-fibre)*eddy);
 }
-const vec3 violet = vec3(.32,.08,.54);
-const vec3 rose = vec3(.82,.36,.67);
+const vec3 deep = vec3(.07,.22,.38);
+const vec3 cold = vec3(.36,.60,.74);
+const vec3 umber = vec3(.50,.33,.17);
+const vec3 sepia = vec3(.76,.57,.33);
 const vec3 gold = vec3(1.,.70,.47);
 
 vec4 grain(vec2 p, float t, float tooth, float safeTop) {
@@ -62,7 +64,7 @@ vec4 grain(vec2 p, float t, float tooth, float safeTop) {
 	float sheet = exp(-12.0*abs(folds)) * exp(-.95*abs(q.x));
 	float ribs = .5 + .5*cos(folds*53. + wind*13.0 + q.x*5.);
 	float glow = exp(-24.0*abs(folds+.063))*.52;
-	vec3 ink = mix(mix(violet, rose, ribs*.64), gold, glow);
+	vec3 ink = mix(mix(umber, sepia, ribs*.64), gold, glow);
 	float opacity = (sheet*(.44 + ribs*.55) + glow*.36)*(.52 + tooth*.48)*safeTop;
 	return vec4(ink,opacity);
 }
@@ -72,7 +74,7 @@ vec4 swirl(vec2 p, float t, vec2 uv, float tooth, float safeTop) {
 	float blend = mist(vortex(q,t)*4.2 + vec2(t*.28,-t*.43));
 	float edge = smoothstep(.40,.54,blend);
 	float stream = exp(-abs(blend-.51)*14.0);
-	vec3 ink = mix(mix(violet,rose,edge),gold,stream*.46);
+	vec3 ink = mix(mix(deep,cold,edge),gold,stream*.46);
 	float opacity = (.29 + stream*.54) * exp(-2.5*r*r) * (.68+tooth*.32)
 		* (.35+.65*smoothstep(.17,.58,uv.x));
 	if (size.x < size.y) opacity *= .35 + .65*safeTop;
@@ -108,9 +110,9 @@ void main() {
 	float absorption = smoothstep(.38,.57,inkiness + (capillary-.5)*.24 + (tooth-.5)*.07);
 	if (inkiness < .001) absorption = 0.0;
 	if (inkiness > .999) absorption = 1.0;
-	vec3 base = mix(vec3(.953,.906,.847),vec3(.104,.070,.151),absorption);
+	vec3 base = mix(vec3(.925,.863,.725),vec3(.045,.076,.104),absorption);
 	base += (tooth-.5)*mix(.036,.024,absorption);
-	base = mix(base,vec3(.31,.17,.34),wake*(1.0-absorption)*.30);
+	base = mix(base,vec3(.27,.19,.11),wake*(1.0-absorption)*.30);
 	vec4 pigment;
 	if (inkiness < .001) {
 		pigment = grain(p,t,tooth,safeTop);

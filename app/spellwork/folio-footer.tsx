@@ -3,13 +3,12 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useFolioMotion } from "./folio-motion";
-import { FolioSpecimen } from "./folio-specimens";
 import { portraitCredits } from "./portraits";
 import s from "./folio-footer.module.css";
 
 const groups = [
 	{ name: "Library", links: [["Components", "/spellwork/docs"], ["Blocks", "/spellwork/blocks"], ["Charts", "/spellwork/charts"]] },
-	{ name: "Try it", links: [["Workbench", "#specimens"], ["Archive", "#archive-preview"], ["Spellglass", "#spellglass"], ["Installation", "#install"]] },
+	{ name: "Try it", links: [["The map", "#map"], ["The spellbook", "#spellbook"], ["The cabinet", "#cabinet"], ["Everyday pieces", "#everyday"]] },
 	{ name: "Reference", links: [["Design system", "/spellwork/docs/system"], ["Skills", "/spellwork/skills"], ["Coverage", "/spellwork/docs/coverage"], ["Photo credits", portraitCredits]] },
 ] as const;
 
@@ -34,14 +33,6 @@ export function FolioFooter() {
 			if (generation !== run) return;
 			gsap.registerPlugin(ScrollTrigger);
 			const context = gsap.context(() => {
-				const sheets = gsap.utils.toArray<HTMLElement>("[data-footer-folio]", footer);
-				gsap.fromTo(sheets, { yPercent: (i) => 112 - i * 18, xPercent: (i) => i % 2 ? 31 : -32, rotate: (i) => i % 2 ? 33 : -27 }, {
-					yPercent: (i) => -(i % 3) * 11,
-					xPercent: 0,
-					rotate: (i) => -18 + i * 9,
-					ease: "none",
-					scrollTrigger: { trigger: footer, start: "top bottom", end: "bottom bottom", scrub: .65 },
-				});
 				const emblem = footer.querySelector("[data-footer-signature] img");
 				if (emblem) ScrollTrigger.create({
 					trigger: emblem,
@@ -62,15 +53,9 @@ export function FolioFooter() {
 
 	return (
 		<footer className={s.footer} ref={node} role="contentinfo" data-folio-surface="ink">
-			<div className={s.trail} aria-hidden="true" inert>
-				{(["keys", "toggle", "alert", "dialog"] as const).map((item) => (
-					<div data-footer-folio="" key={item}><FolioSpecimen kind={item} /></div>
-				))}
-			</div>
 			<div className={s.index}>
 				<div className={s.note}>
-					<span>END OF THE FIELD GUIDE</span>
-					<p>A little spellcraft.<br />A real interface.</p>
+					<p>A little magic, neatly typed.</p>
 				</div>
 				<nav aria-label="Footer">
 					{groups.map((group) => (
@@ -85,7 +70,7 @@ export function FolioFooter() {
 				<img src="/spellwork/art/wizardcn-emblem.svg" width="2402" height="1402" alt="" loading="lazy" decoding="async" />
 			</Link>
 			<div className={s.bottom}>
-				<p>React components, blocks, and effects for shadcn.</p>
+				<p>An independent project. Original artwork, no affiliation with any film, book or series.</p>
 				<a href="#spellwork-content">Back to top <span aria-hidden="true">↑</span></a>
 			</div>
 		</footer>

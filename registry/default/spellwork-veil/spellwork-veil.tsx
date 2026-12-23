@@ -9,7 +9,7 @@ import {
 } from "glimm/react";
 import { useSpellworkMotion } from "../spellwork-fx-core/motion";
 
-const spellPalette = ["#47224d", "#915b97", "#f3ab76", "#ffe9b5"];
+const spellPalette = ["#17374a", "#3d7a99", "#f3ab76", "#ffe9b5"];
 export type SpellworkVeilMode = "canvas" | "sweep" | "off";
 export type SpellworkVeilHandle = GlimmScopeHandle;
 export { supportsHtmlInCanvas as supportsSpellworkCanvas } from "glimm/react";

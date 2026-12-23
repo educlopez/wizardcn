@@ -63,7 +63,7 @@ function Patrol({ walker }: { walker: InkMapWalker }) {
     phase = walker.phase ?? 0;
   const style = {
     "--period": time + "s",
-    "--phase": -time * phase + "s",
+    "--phase": round(-time * phase) + "s",
     offsetPath: `path("M${points.map((p) => p.join(" ")).join(" L")} Z")`,
   } as CSSProperties;
   let segment = 0,
@@ -86,11 +86,11 @@ function Patrol({ walker }: { walker: InkMapWalker }) {
         return (
           <g
             key={i}
-            transform={`translate(${x} ${y}) rotate(${(Math.atan2(s.dy, s.dx) * 180) / Math.PI}) scale(1.18 ${side * 1.25})`}
+            transform={`translate(${round(x)} ${round(y)}) rotate(${round((Math.atan2(s.dy, s.dx) * 180) / Math.PI)}) scale(1.18 ${side * 1.25})`}
             style={
               {
                 "--period": time + "s",
-                "--strike": time * (i / count - phase - 1) + "s",
+                "--strike": round(time * (i / count - phase - 1)) + "s",
               } as CSSProperties
             }
           >
@@ -156,6 +156,9 @@ function Patrol({ walker }: { walker: InkMapWalker }) {
 function percent(value: number, max: number) {
   return `${(Math.min(max, Math.max(0, Number.isFinite(value) ? value : 0)) / max) * 100}%`;
 }
+
+/** Servers and browsers disagree on the last digits of trigonometry. */
+const round = (n: number) => Math.round(n * 100) / 100;
 
 export function InkMap({
   destinations,

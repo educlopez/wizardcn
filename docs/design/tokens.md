@@ -6,14 +6,14 @@ Import `spellwork-foundations.css` and add `sw-foundation` to the styled section
 
 | Role | Default | Use |
 | --- | --- | --- |
-| `--sw-ink` | `#1d1728` | Recess and base of the shared surface. |
-| `--sw-surface` | `#2b2034` | Raised card, panel or component body. |
+| `--sw-ink` | `#111c23` | Recess and base of the shared surface. |
+| `--sw-surface` | `#1a2730` | Raised card, panel or component body. |
 | `--sw-paper` | `#ffe8ce` | Primary text on dark material. |
-| `--sw-muted` | `#d3b8c2` | Supporting text, not the disabled-state mechanism. |
-| `--sw-border` | `#8d6178` | Separating two structural surfaces. |
+| `--sw-muted` | `#b6c3ca` | Supporting text, not the disabled-state mechanism. |
+| `--sw-border` | `#5e7481` | Separating two structural surfaces. |
 | `--sw-brass` | `#f0bf88` | Action marks, not paragraphs. |
 | `--sw-focus` | `#ffd393` | General keyboard outline, not the hover treatment. |
-| `--sw-scroll-thumb` | `#a27890` | Shared thin scrollbar treatment on opted-in surfaces. |
+| `--sw-scroll-thumb` | `#758a96` | Shared thin scrollbar treatment on opted-in surfaces. |
 
 ```text
 Background?
@@ -35,20 +35,20 @@ These are public override names, read by [the core material aliases](../../publi
 | Role | Default in core | Use |
 | --- | --- | --- |
 | `--sw-control-text` | `#ffedcf` | Field and picker text. |
-| `--sw-control-muted` | `#baaab9` | Placeholder text, never the input's only label. |
+| `--sw-control-muted` | `#a8b2b7` | Placeholder text, never the input's only label. |
 | `--sw-control-border` | `#b78a85` | Resting field and select border. |
-| `--sw-control-surface` | `linear-gradient(180deg, #141626, #1a1e32)` | Common field well. |
-| `--sw-control-recess` | `#171b2b` | Native options. |
+| `--sw-control-surface` | `linear-gradient(180deg, #0f1920, #14212a)` | Common field well. |
+| `--sw-control-recess` | `#131e24` | Native options. |
 | `--sw-control-inset` | `#354369` | File input inset action. |
 | `--sw-control-focus` | `#ffdcab` | Picker keyboard outline. |
 | `--sw-control-accent` | `#f6bf94` | Static picker glyphs and menu state mark. |
 | `--sw-field-focus` | `#ffe1ad` | Field keyboard edge. |
 | `--sw-field-invalid` | `#ffa5a1` | Invalid field edge and error text. |
-| `--sw-menu-surface` | `linear-gradient(155deg, #302139, #1d1b32)` | Open menu and options list. |
+| `--sw-menu-surface` | `linear-gradient(155deg, #1a2a35, #12202a)` | Open menu and options list. |
 | `--sw-menu-border` | `#c99789` | Raised menu outline. |
-| `--sw-menu-active` | `#4b3149` | Highlighted option background. |
+| `--sw-menu-active` | `#2b3e4b` | Highlighted option background. |
 | `--sw-menu-active-text` | `#ffe7c0` | Highlighted option text. |
-| `--sw-menu-active-border` | `#ac7d8f` | Highlighted or open menu edge. |
+| `--sw-menu-active-border` | `#7a909d` | Highlighted or open menu edge. |
 
 Use the [Foundations plate](../../app/spellwork/docs/system/system.module.css) as the example: it reads `var(--sw-surface)`, `var(--sw-border)` and `var(--sw-paper)`. Do not paste the values above into a new selector. New gradients for particles, the ink trace and the date picker’s wash belong beside the effect, not in this role list.
 

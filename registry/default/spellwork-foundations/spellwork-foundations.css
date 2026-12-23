@@ -21,13 +21,13 @@
 	--sw-space-6: 1.5rem;
 	--sw-space-8: 2rem;
 	--sw-paper: #ffe8ce;
-	--sw-muted: #d3b8c2;
+	--sw-muted: #b6c3ca;
 	--sw-brass: #f0bf88;
-	--sw-ink: #1d1728;
-	--sw-surface: #2b2034;
-	--sw-border: #8d6178;
+	--sw-ink: #111c23;
+	--sw-surface: #1a2730;
+	--sw-border: #5e7481;
 	--sw-focus: #ffd393;
-	--sw-scroll-thumb: #a27890;
+	--sw-scroll-thumb: #758a96;
 }
 .sw-foundation .sw-fluid-hover {
 	position: relative;
@@ -137,7 +137,7 @@
 	z-index: -1;
 	pointer-events: none;
 	opacity: 0;
-	background: linear-gradient(115deg, #c9946f2e, #69415e48);
+	background: linear-gradient(115deg, #c9946f2e, #39546548);
 	border-radius: 0.28rem;
 	box-shadow: inset 0 0 0 1px #e4b58766;
 }
@@ -159,7 +159,7 @@
 .sw-scrollbar,
 html:has(.sw-doc-surface) {
 	scrollbar-width: thin;
-	scrollbar-color: var(--sw-scroll-thumb, #a27890) transparent;
+	scrollbar-color: var(--sw-scroll-thumb, #758a96) transparent;
 }
 .sw-scrollbar {
 	scrollbar-gutter: auto;

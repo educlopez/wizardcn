@@ -2,13 +2,22 @@
 
 Generated from `registry.json` and the live catalog source. Do not edit rows: run `node scripts/document-spellwork-catalog.mjs` to refresh, or add `--check` to verify it. Props (including variants, sizes and defaults) are defined by the linked implementation.
 
-This inventory includes 72 catalog entries. [Foundations](../../app/spellwork/docs/system/page.tsx), [blocks](../../app/spellwork/blocks/page.tsx) and [chart families](../../app/spellwork/charts/page.tsx) have separate indexes.
+This inventory includes 76 catalog entries. [Foundations](../../app/spellwork/docs/system/page.tsx), [blocks](../../app/spellwork/blocks/page.tsx) and [chart families](../../app/spellwork/charts/page.tsx) have separate indexes.
+
+## Signature
+
+| Component source | Purpose | Live route and existing example |
+| --- | --- | --- |
+| [SealedLetter](../../registry/default/sealed-letter/sealed-letter.tsx) | A letter that stays closed until you break its wax seal. | `/spellwork/docs/sealed-letter` · [Usage](../../app/spellwork/docs/catalog.ts#L6) |
+| [OwlPost](../../registry/default/owl-post/owl-post.tsx) | A barn owl flies in and drops a wax-sealed letter you can open. | `/spellwork/docs/owl-post` · [Usage](../../app/spellwork/docs/catalog.ts#L12) |
+| [InkMap](../../registry/default/ink-map/ink-map.tsx) | A parchment floor plan for navigation, with footsteps that patrol the corridors. | `/spellwork/docs/ink-map` · [Usage](../../app/spellwork/docs/catalog.ts#L18) |
+| [PotionMeter](../../registry/default/potion-meter/potion-meter.tsx) | A flask that fills with your value and sloshes when it changes. | `/spellwork/docs/potion-meter` · [Usage](../../app/spellwork/docs/catalog.ts#L24) |
 
 ## Actions
 
 | Component source | Purpose | Live route and existing example |
 | --- | --- | --- |
-| [SpellworkButton](../../registry/default/spellwork-button/spellwork-button.tsx) | A brass and enamel button with a perimeter charge and release. | `/spellwork/docs/button` · [Usage](../../app/spellwork/docs/catalog.ts#L6) |
+| [SpellworkButton](../../registry/default/spellwork-button/spellwork-button.tsx) | A brass and enamel button with a perimeter charge and release. | `/spellwork/docs/button` · [Usage](../../app/spellwork/docs/catalog.ts#L30) |
 | [SpellworkToggle](../../registry/default/spellwork-toggle/spellwork-toggle.tsx) | A pressed-state button with an etched edge response. | `/spellwork/docs/toggle` · [Usage](../../app/spellwork/docs/catalog-more.ts#L100) |
 | [SpellworkToggleGroup](../../registry/default/spellwork-toggle-group/spellwork-toggle-group.tsx) | A related set of single- or multiple-choice toggle buttons. | `/spellwork/docs/toggle-group` · [Usage](../../app/spellwork/docs/catalog-more.ts#L106) |
 | [SpellworkButtonGroup](../../registry/default/spellwork-button-group/spellwork-button-group.tsx) | Connect related actions in a labeled horizontal or vertical group. | `/spellwork/docs/button-group` · [Usage](../../app/spellwork/docs/catalog-final.ts#L14) |
@@ -18,15 +27,15 @@ This inventory includes 72 catalog entries. [Foundations](../../app/spellwork/do
 
 | Component source | Purpose | Live route and existing example |
 | --- | --- | --- |
-| [SpellworkInput](../../registry/default/spellwork-input/spellwork-input.tsx) | A native text field with an engraved nib and an ink trace. | `/spellwork/docs/input` · [Usage](../../app/spellwork/docs/catalog.ts#L12) |
-| [SpellworkTextarea](../../registry/default/spellwork-textarea/spellwork-textarea.tsx) | A multiline ink field that preserves native editing and resizing. | `/spellwork/docs/textarea` · [Usage](../../app/spellwork/docs/catalog.ts#L18) |
-| [SpellworkFileInput](../../registry/default/spellwork-file-input/spellwork-file-input.tsx) | A native file chooser with an English attachment face and ink response. | `/spellwork/docs/file-input` · [Usage](../../app/spellwork/docs/catalog.ts#L24) |
-| [SpellworkCheckbox](../../registry/default/spellwork-checkbox/spellwork-checkbox.tsx) | A native checkbox that stamps its mark into wax. | `/spellwork/docs/checkbox` · [Usage](../../app/spellwork/docs/catalog.ts#L30) |
-| [SpellworkRadioGroup](../../registry/default/spellwork-radio-group/spellwork-radio-group.tsx) | Single choice with diamond wax marks and native keyboard navigation. | `/spellwork/docs/radio-group` · [Usage](../../app/spellwork/docs/catalog.ts#L36) |
-| [SpellworkSwitch](../../registry/default/spellwork-switch/spellwork-switch.tsx) | A levitating quill inside a native switch. | `/spellwork/docs/switch` · [Usage](../../app/spellwork/docs/catalog.ts#L42) |
-| [SpellworkSlider](../../registry/default/spellwork-slider/spellwork-slider.tsx) | A crystal that follows the value and radiates light as it moves. | `/spellwork/docs/slider` · [Usage](../../app/spellwork/docs/catalog.ts#L48) |
-| [SpellworkSelect](../../registry/default/spellwork-select/spellwork-select.tsx) | An illuminated listbox with a native select fallback. | `/spellwork/docs/select` · [Usage](../../app/spellwork/docs/catalog.ts#L54) |
-| [SpellworkDatePicker](../../registry/default/spellwork-date-picker/spellwork-date-picker.tsx) | A keyboard-operable almanac with a native date input fallback. | `/spellwork/docs/date-picker` · [Usage](../../app/spellwork/docs/catalog.ts#L60) |
+| [SpellworkInput](../../registry/default/spellwork-input/spellwork-input.tsx) | A native text field with an engraved nib and an ink trace. | `/spellwork/docs/input` · [Usage](../../app/spellwork/docs/catalog.ts#L36) |
+| [SpellworkTextarea](../../registry/default/spellwork-textarea/spellwork-textarea.tsx) | A multiline ink field that preserves native editing and resizing. | `/spellwork/docs/textarea` · [Usage](../../app/spellwork/docs/catalog.ts#L42) |
+| [SpellworkFileInput](../../registry/default/spellwork-file-input/spellwork-file-input.tsx) | A native file chooser with an English attachment face and ink response. | `/spellwork/docs/file-input` · [Usage](../../app/spellwork/docs/catalog.ts#L48) |
+| [SpellworkCheckbox](../../registry/default/spellwork-checkbox/spellwork-checkbox.tsx) | A native checkbox that stamps its mark into wax. | `/spellwork/docs/checkbox` · [Usage](../../app/spellwork/docs/catalog.ts#L54) |
+| [SpellworkRadioGroup](../../registry/default/spellwork-radio-group/spellwork-radio-group.tsx) | Single choice with diamond wax marks and native keyboard navigation. | `/spellwork/docs/radio-group` · [Usage](../../app/spellwork/docs/catalog.ts#L60) |
+| [SpellworkSwitch](../../registry/default/spellwork-switch/spellwork-switch.tsx) | A levitating quill inside a native switch. | `/spellwork/docs/switch` · [Usage](../../app/spellwork/docs/catalog.ts#L66) |
+| [SpellworkSlider](../../registry/default/spellwork-slider/spellwork-slider.tsx) | A crystal that follows the value and radiates light as it moves. | `/spellwork/docs/slider` · [Usage](../../app/spellwork/docs/catalog.ts#L72) |
+| [SpellworkSelect](../../registry/default/spellwork-select/spellwork-select.tsx) | An illuminated listbox with a native select fallback. | `/spellwork/docs/select` · [Usage](../../app/spellwork/docs/catalog.ts#L78) |
+| [SpellworkDatePicker](../../registry/default/spellwork-date-picker/spellwork-date-picker.tsx) | A keyboard-operable almanac with a native date input fallback. | `/spellwork/docs/date-picker` · [Usage](../../app/spellwork/docs/catalog.ts#L84) |
 | [SpellworkCalendar](../../registry/default/spellwork-calendar/spellwork-calendar.tsx) | An inline DayPicker calendar with selection modes and keyboard navigation. | `/spellwork/docs/calendar` · [Usage](../../app/spellwork/docs/catalog-final.ts#L20) |
 | [SpellworkCombobox](../../registry/default/spellwork-combobox/spellwork-combobox.tsx) | Search available options and commit a selection from a popover. | `/spellwork/docs/combobox` · [Usage](../../app/spellwork/docs/catalog-final.ts#L44) |
 | [SpellworkField](../../registry/default/spellwork-field/spellwork-field.tsx) | Pair a control with a programmatic label, description or error. | `/spellwork/docs/field` · [Usage](../../app/spellwork/docs/catalog-final.ts#L68) |
@@ -40,9 +49,9 @@ This inventory includes 72 catalog entries. [Foundations](../../app/spellwork/do
 
 | Component source | Purpose | Live route and existing example |
 | --- | --- | --- |
-| [SpellworkDialog](../../registry/default/spellwork-dialog/spellwork-dialog.tsx) | A native modal with a seal that blooms at the latch. | `/spellwork/docs/dialog` · [Usage](../../app/spellwork/docs/catalog.ts#L66) |
-| [SpellworkDrawer](../../registry/default/spellwork-drawer/spellwork-drawer.tsx) | A side panel with a light charge along its brass rails. | `/spellwork/docs/drawer` · [Usage](../../app/spellwork/docs/catalog.ts#L72) |
-| [SpellworkDisclosure](../../registry/default/spellwork-disclosure/spellwork-disclosure.tsx) | Native details with a turning clasp and illuminated edge. | `/spellwork/docs/disclosure` · [Usage](../../app/spellwork/docs/catalog.ts#L78) |
+| [SpellworkDialog](../../registry/default/spellwork-dialog/spellwork-dialog.tsx) | A native modal with a seal that blooms at the latch. | `/spellwork/docs/dialog` · [Usage](../../app/spellwork/docs/catalog.ts#L90) |
+| [SpellworkDrawer](../../registry/default/spellwork-drawer/spellwork-drawer.tsx) | A side panel with a light charge along its brass rails. | `/spellwork/docs/drawer` · [Usage](../../app/spellwork/docs/catalog.ts#L96) |
+| [SpellworkDisclosure](../../registry/default/spellwork-disclosure/spellwork-disclosure.tsx) | Native details with a turning clasp and illuminated edge. | `/spellwork/docs/disclosure` · [Usage](../../app/spellwork/docs/catalog.ts#L102) |
 | [SpellworkCollapsible](../../registry/default/spellwork-collapsible/spellwork-collapsible.tsx) | Native details with a brief luminous opening trace. | `/spellwork/docs/collapsible` · [Usage](../../app/spellwork/docs/catalog-more.ts#L88) |
 | [SpellworkAccordion](../../registry/default/spellwork-accordion/spellwork-accordion.tsx) | Grouped disclosures with native single- or multiple-open behavior. | `/spellwork/docs/accordion` · [Usage](../../app/spellwork/docs/catalog-more.ts#L94) |
 | [SpellworkDropdownMenu](../../registry/default/spellwork-dropdown-menu/spellwork-dropdown-menu.tsx) | A keyboard-driven action menu edged with a pulse of light. | `/spellwork/docs/dropdown-menu` · [Usage](../../app/spellwork/docs/catalog-more.ts#L112) |
@@ -57,10 +66,10 @@ This inventory includes 72 catalog entries. [Foundations](../../app/spellwork/do
 
 | Component source | Purpose | Live route and existing example |
 | --- | --- | --- |
-| [SpellworkVeil, type SpellworkVeilHandle](../../registry/default/spellwork-veil/spellwork-veil.tsx) | Scoped Glimm sweeps with optional HTML-in-Canvas motion. | `/spellwork/docs/veil` · [Usage](../../app/spellwork/docs/catalog.ts#L86) |
-| [SpellworkBeam](../../registry/default/spellwork-beam/spellwork-beam.tsx) | An intent-driven or continuous animated border, powered by Border Beam. | `/spellwork/docs/beam` · [Usage](../../app/spellwork/docs/catalog.ts#L92) |
-| [SpellworkVoice](../../registry/default/spellwork-voice/spellwork-voice.tsx) | A local audio-reactive glow with explicit microphone opt-in. | `/spellwork/docs/voice` · [Usage](../../app/spellwork/docs/catalog.ts#L98) |
-| [SpellworkFamiliar](../../registry/default/spellwork-familiar/spellwork-familiar.tsx) | Seven bundled Open Bot Avatar silhouettes with live states and a static fallback. | `/spellwork/docs/familiar` · [Usage](../../app/spellwork/docs/catalog.ts#L104) |
+| [SpellworkVeil, type SpellworkVeilHandle](../../registry/default/spellwork-veil/spellwork-veil.tsx) | Scoped Glimm sweeps with optional HTML-in-Canvas motion. | `/spellwork/docs/veil` · [Usage](../../app/spellwork/docs/catalog.ts#L110) |
+| [SpellworkBeam](../../registry/default/spellwork-beam/spellwork-beam.tsx) | An intent-driven or continuous animated border, powered by Border Beam. | `/spellwork/docs/beam` · [Usage](../../app/spellwork/docs/catalog.ts#L116) |
+| [SpellworkVoice](../../registry/default/spellwork-voice/spellwork-voice.tsx) | A local audio-reactive glow with explicit microphone opt-in. | `/spellwork/docs/voice` · [Usage](../../app/spellwork/docs/catalog.ts#L122) |
+| [SpellworkFamiliar](../../registry/default/spellwork-familiar/spellwork-familiar.tsx) | Seven bundled Open Bot Avatar silhouettes with live states and a static fallback. | `/spellwork/docs/familiar` · [Usage](../../app/spellwork/docs/catalog.ts#L128) |
 
 ## Surfaces
 
