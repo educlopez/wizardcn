@@ -42,6 +42,8 @@
 
 /* Opening */
 .hero {
+	position: relative;
+	isolation: isolate;
 	display: grid;
 	justify-items: center;
 	align-content: start;
@@ -50,11 +52,46 @@
 }
 .title { display: grid; justify-items: center; gap: 0.9rem; text-align: center; }
 .title h1 {
-	font: 500 clamp(2.35rem, 5.7vw, 5.6rem) / 1.02 var(--wz-font-engraved);
-	letter-spacing: -0.025em;
+	font: 500 clamp(1.05rem, 0.75rem + 1.75vw, 2.3rem) / 1.15 var(--wz-font-engraved);
+	text-wrap: balance;
+	letter-spacing: 0.01em;
 	color: #fbeed2;
+	text-shadow: 0 0 1.4rem #05080c;
 }
-.title h1 span { display: block; }
+/* Where the emblem rests. The image itself belongs to the header. */
+.rest { width: min(82vw, clamp(13.7rem, 46svh, 26.5rem)); aspect-ratio: 1201 / 701; }
+.rest img { width: 100%; height: auto; visibility: hidden; }
+:global([data-emblem="resting"]) .rest img { visibility: visible; }
+.awaited { min-height: 34rem; }
+
+/* The storm fills the first window, behind the header too, and thins out into the ink. */
+.storm {
+	position: absolute;
+	z-index: -1;
+	inset: 0 0 auto;
+	width: 100%;
+	height: 100lvh;
+	background: #04070a;
+	mask-image: linear-gradient(#000 62%, #0000);
+}
+.skip {
+	position: fixed;
+	z-index: 40;
+	inset: auto 1.6rem 1.4rem auto;
+	display: none;
+	min-height: 44px;
+	padding-inline: 1rem;
+	color: #c3ced2;
+	font-size: 0.875rem;
+	border: 1px solid #c3ced244;
+	border-radius: 2rem;
+	cursor: pointer;
+}
+.skip:hover, .skip:focus-visible { color: #fff; border-color: #fff8; }
+.title h1, .start { transition: opacity 900ms ease 250ms; }
+:global([data-opening]) .storm { mask-image: none; z-index: 1; }
+:global([data-opening]) .skip { display: block; }
+:global([data-opening]) :is(.title h1, .start) { opacity: 0; }
 .start p {
 	max-width: 35rem;
 	color: var(--on-ink-muted);
