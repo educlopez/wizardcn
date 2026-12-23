@@ -1,0 +1,168 @@
+.shop { overflow-x: clip; padding-bottom: 0 !important; }
+
+/* Counter: the chosen piece and its wand */
+.counter {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+	align-content: center;
+	gap: 1.4rem 2rem;
+	min-height: 21rem;
+}
+.ticket, .actions { position: relative; z-index: 1; grid-column: 1; }
+.ticket { align-self: end; display: grid; gap: 0.55rem; }
+.ticket > :first-child { color: var(--wz-brass-200); font-size: 0.875rem; }
+.ticket > :last-child { color: var(--on-ink-muted); line-height: 1.55; min-height: 3.1em; text-wrap: pretty; }
+.ticket h3 {
+	font: 500 clamp(2.1rem, 3.6vw, 3.2rem) / 1.08 var(--wz-font-engraved);
+	letter-spacing: -0.015em;
+	color: #fbeed2;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; align-self: start; }
+.actions a, .all a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wz-brass-200);
+	text-decoration-color: #c08c4c80;
+	text-underline-offset: 0.3em;
+}
+.actions a:hover, .all a:hover { color: #fff1d4; }
+.wand {
+	position: absolute;
+	inset: 50% calc(-1 * var(--wand-out, 4rem)) auto auto;
+	width: calc(100% - 17rem);
+	height: 32rem;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+/* Shelves: edge to edge */
+.wall {
+	--x: 50%;
+	--y: 25%;
+	position: relative;
+	margin-top: -1rem;
+	margin-inline: calc(50% - 50vw);
+	padding: 5rem 0 3.4rem;
+	background:
+		linear-gradient(#0e171f00, #150d08e6 12rem),
+		var(--wz-brass-grain, none);
+	mask-image: linear-gradient(#0000, #0003 3rem, #000 9rem, #000 calc(100% - 4rem), #0000);
+}
+/* The dark of the shop. The light at the pointer opens it. */
+.wall::after {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(circle calc(21rem + var(--power, 1) * 4rem) at var(--x) var(--y), #bfe2ff1f, #0b0f1200 45%, #070a0dd1 100%);
+}
+.shelves { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.pile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-width: 0;
+	min-height: 14.2rem;
+	padding: 1.2rem 0.35rem 1.15rem;
+}
+.pile::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(#0000, #0a0604a0 30%, #1d120a80 55%, #2a1a0e99);
+}
+/* The plank runs under every pile, so the row reads as one board. */
+.pile::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: 1.15rem;
+	background:
+		linear-gradient(#ffd79a5c, #0000 2px),
+		repeating-linear-gradient(91deg, #0000 0 23px, #1a0c0533 24px 26px),
+		linear-gradient(#80512c, #4d2d17 38%, #24130a);
+	box-shadow: 0 0.9rem 1.1rem -0.4rem #000c;
+}
+.box {
+	position: relative;
+	display: grid;
+	place-items: center;
+	container-type: inline-size;
+	width: var(--wide);
+	max-width: 13rem;
+	height: 2.3rem;
+	margin-inline: auto;
+	transform: translateX(var(--shift)) rotate(var(--turn));
+	transform-origin: 50% 100%;
+	border-radius: 2px;
+	cursor: pointer;
+	background:
+		linear-gradient(90deg, #0006, #0000 7% 93%, #0007),
+		/* The lid: a lip a third of the way down. */
+		linear-gradient(#ffe9c338 0 1px, #ffffff12 1px 30%, #0000008c 30% 33%, #ffffff14 33% 35%, #0000 35%, #0005),
+		var(--wz-brass-grain, none),
+		var(--hide);
+	box-shadow: 0 1px 0 #0009, 0 3px 5px #0009, inset 0 0 0.7rem #0006;
+	transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1), filter 320ms ease;
+}
+.box::before {
+	/* A cord and its dab of wax. */
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 5%;
+	width: 3px;
+	background: radial-gradient(circle at 50% 50%, #d2454c 0 4px, #0000 5px) 50% / 9px 9px no-repeat, linear-gradient(90deg, #c79a5e, #7b552b);
+}
+.box span {
+	overflow: hidden;
+	max-width: 82%;
+	margin-inline-end: 6%;
+	padding: 0.12rem 0.42rem 0.16rem;
+	white-space: nowrap;
+	color: #2f1d10;
+	font: 600 clamp(0.62rem, 7.6cqi, 0.76rem) / 1.35 var(--wz-font-engraved);
+	background: linear-gradient(100deg, #e7cd9b, #f6e4bd 45%, #d9b981);
+	outline: 1px solid #6d4a2766;
+	outline-offset: -3px;
+	box-shadow: 0 1px 2px #0009;
+}
+.box:hover, .box:focus-visible {
+	z-index: 1;
+	transform: translateX(var(--shift)) scale(1.09);
+	filter: brightness(1.18);
+}
+.box:focus-visible { outline: 2px solid #ffe0a8; outline-offset: 2px; }
+.box:active { transform: translateX(var(--shift)) scale(1.03); }
+/* The chosen box sits forward, its lid ajar and lit from inside. */
+.box[aria-pressed="true"] {
+	z-index: 3;
+	transform: translateX(var(--shift)) scale(1.12);
+	box-shadow: 0 -1px 14px #a9dcffb0, 0 8px 14px #000c, inset 0 0.5rem 0.7rem -0.3rem #d8f1ffcc;
+}
+.all { padding-block: 1.6rem 1rem; text-align: center; }
+
+@media (max-width: 1180px) { .shelves { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+	.shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.counter { grid-template-columns: minmax(0, 1fr); padding-top: 13rem; min-height: 0; }
+	.wand { inset: 0 -1rem auto; width: calc(100% + 2rem); height: 14rem; transform: none; }
+	.pile { min-height: 13rem; }
+	.pile:nth-child(n + 9) { display: none; }
+	.box { height: 2.75rem; }
+}
+@media (forced-colors: active) {
+	.box { border: 1px solid ButtonText; }
+	.box[aria-pressed="true"] { border: 3px solid Highlight; }
+	.wall::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.box { transition: none; }
+	.wall::after { background: linear-gradient(#0000, #070a0d80); }
+}

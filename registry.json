@@ -5,8 +5,8 @@
   "items": [
     {
       "name": "tokens",
-      "title": "WizardCN Tokens",
-      "description": "Isolated WizardCN design tokens for Midnight and Parchment.",
+      "title": "Wizardcn Tokens",
+      "description": "Isolated Wizardcn design tokens for Midnight and Parchment.",
       "type": "registry:item",
       "files": [
         {

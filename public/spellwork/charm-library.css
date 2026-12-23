@@ -999,7 +999,7 @@
 }
 .sw-bubble[data-tone="danger"] {
 	background: #1e303c;
-	border-color: #ae667b;
+	border-color: #b5524b;
 }
 .sw-button-group {
 	display: inline-flex;
@@ -1106,12 +1106,13 @@
 }
 .sw-chart li {
 	display: grid;
-	grid-template-columns: minmax(0, clamp(4ch, 35%, 6.5rem)) minmax(0, 1fr) max-content;
+	grid-template-columns: minmax(0, clamp(4ch, 35%, 6.5rem)) minmax(0, 1fr) minmax(2.6ch, max-content);
 	gap: 0.55rem;
 	align-items: center;
 	margin: 0.55rem 0;
 	font-variant-numeric: tabular-nums;
 }
+.sw-chart li > :last-child { text-align: end; }
 .sw-chart li > :first-child { overflow-wrap: anywhere; }
 .sw-chart-track {
 	height: 0.65rem;
@@ -1127,7 +1128,7 @@
 	transform-origin: left center;
 }
 .sw-chart-track [data-negative] {
-	background: linear-gradient(90deg, #a44a69, #f495b1);
+	background: linear-gradient(90deg, #7f2422, #d9655c);
 }
 .sw-code {
 	min-width: 0;
@@ -1315,7 +1316,7 @@
 	border-color: #fac783;
 }
 .sw-trace li[data-status="failed"] {
-	border-color: #f294b0;
+	border-color: #d9655c;
 }
 .sw-trace li > div {
 	display: flex;

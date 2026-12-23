@@ -6,7 +6,7 @@ import { FolioFooter } from "./spellwork/folio-footer";
 import { FolioMotionProvider } from "./spellwork/folio-motion";
 import SpellworkShell from "./spellwork/shell";
 import { Cabinet } from "./spellwork/home/cabinet";
-import { Everyday } from "./spellwork/home/everyday";
+import { WandShop } from "./spellwork/home/wand-shop";
 import { Hero } from "./spellwork/home/hero";
 import { InlineSpellbook } from "./spellwork/home/inline-spellbook";
 import { Heading } from "./spellwork/home/heading";
@@ -40,7 +40,7 @@ export default function WizardcnHome() {
 						<InlineSpellbook />
 					</section>
 					<Cabinet />
-					<Everyday origin={siteOrigin} />
+					<WandShop />
 					<FolioFooter />
 				</FolioMotionProvider>
 			</main>

@@ -46,7 +46,9 @@ type Turn = {
 	goal?: number;
 	frame: number;
 };
-export default function BookReader({ initial, held = false }: { initial: number; held?: boolean }) {
+/** Receives a setter from 0 (shut) to 1 (open) and returns its cleanup. */
+type Opening = (set: (progress: number) => void) => () => void;
+export default function BookReader({ initial, opening }: { initial: number; opening?: Opening }) {
 	const [index, setIndex] = useState(initial);
 	const [target, setTarget] = useState<number | null>(null);
 	const [fallback, setFallback] = useState(false);
@@ -61,6 +63,8 @@ export default function BookReader({ initial, held = false }: { initial: number;
 	);
 	const quiet = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const opened = useRef(false);
+	const cover = useRef(opening ? 0 : 1);
+	const [shut, setShut] = useState(Boolean(opening));
 	const stopInk = useRef<(() => void) | undefined>(undefined);
 	function reset() {
 		if (turn.current) cancelAnimationFrame(turn.current.frame);
@@ -85,6 +89,7 @@ export default function BookReader({ initial, held = false }: { initial: number;
 					index / (catalog.length - 1),
 				);
 				setFallback(false);
+				if (cover.current < 1) engine.current.open(cover.current);
 			} catch {
 				setFallback(true);
 			}
@@ -110,17 +115,52 @@ export default function BookReader({ initial, held = false }: { initial: number;
 	}, [index, initial]);
 	// The first page writes itself once the book is open to be read.
 	useEffect(() => {
-		if (held || opened.current || quiet()) return;
+		if (shut || opened.current || quiet()) return;
 		let alive = true;
+		const page = live.current;
+		if (page) page.style.visibility = "hidden";
 		document.fonts.ready.then(() => {
+			if (page) page.style.visibility = "";
 			if (!alive || !live.current || turn.current) return;
 			opened.current = true;
 			stopInk.current = writeDiary(live.current, 0);
 		});
 		return () => { alive = false; };
-	}, [held]);
+	}, [shut]);
+	// Once open it stays open: nothing swaps under the reader's hands.
+	useEffect(() => {
+		if (!opening) return;
+		const node = root.current!;
+		let release: (() => void) | undefined;
+		const finish = () => {
+			release?.();
+			release = undefined;
+			cover.current = 1;
+			engine.current?.idle();
+			setShut(false);
+		};
+		if (quiet() || !engine.current || matchMedia("(max-width: 800px)").matches) {
+			finish();
+			return;
+		}
+		node.addEventListener("focusin", finish, { once: true });
+		let done = false;
+		release = opening((progress) => {
+			if (done) return;
+			cover.current = progress;
+			if (progress < 1) engine.current?.open(progress);
+			else {
+				done = true;
+				queueMicrotask(finish);
+			}
+		});
+		return () => {
+			release?.();
+			node.removeEventListener("focusin", finish);
+		};
+	}, [opening]);
 	function begin(dir: number) {
-		if (turn.current || !catalog[index + dir]) return;
+		if (shut || turn.current || !catalog[index + dir]) return;
 		stopInk.current?.();
 		turn.current = { dir, p: 0, rise: 0, ready: false, frame: 0 };
 		setTarget(index + dir);
@@ -225,6 +265,7 @@ export default function BookReader({ initial, held = false }: { initial: number;
 			className={s.book}
 			ref={root}
 			data-fallback={fallback || undefined}
+			data-shut={shut || undefined}
 			tabIndex={0}
 			aria-label="Book pages"
 			onPointerDown={(e) => {
@@ -242,10 +283,11 @@ export default function BookReader({ initial, held = false }: { initial: number;
 				e.currentTarget.setPointerCapture(e.pointerId);
 			}}
 			onPointerLeave={() => {
-				if (!turn.current) engine.current?.hover(0);
+				if (!turn.current && !shut) engine.current?.hover(0);
 			}}
 			onPointerMove={(e) => {
 				if (
+					!shut &&
 					!grip.current &&
 					!turn.current &&
 					e.pointerType === "mouse" &&

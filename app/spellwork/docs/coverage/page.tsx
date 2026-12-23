@@ -76,7 +76,7 @@ const match = (name: string) =>
 	);
 const ready = upstream.filter(match).length;
 
-export const metadata = { title: "Catalog coverage · Spellwork" };
+export const metadata = { title: "Catalog coverage · Wizardcn" };
 
 export default function CoveragePage() {
 	return (

@@ -1,4 +1,5 @@
 "use client";
+import { addCommand } from "../../install";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SpellworkTabs } from "@/registry/default/spellwork-tabs/spellwork-tabs";
@@ -251,7 +252,6 @@ export function BlockViewer({
 	files: BlockFile[];
 	origin: string;
 }) {
-	const base = origin + "/r/" + block.item + ".json";
 	const [view, setView] = useState("preview");
 	const { controls, preview } = useBlockPreview(block, view === "preview");
 	return (
@@ -285,7 +285,7 @@ export function BlockViewer({
 									layout="command"
 									language="bash"
 									label={`install ${block.id}`}
-									code={`npx shadcn@latest add "${base}"`}
+									code={addCommand(block.item, origin)}
 								/>
 							</div>
 						</div>

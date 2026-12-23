@@ -1,14 +1,14 @@
 export const skills = [
 	{
 		id: "spellwork-design-system",
-		title: "Use the design system",
+		title: "Build with Wizardcn",
 		detail:
-			"Choose the right component, install it, place it in a real screen and verify the interaction.",
+			"Find the right component, install it, pick its material and check the result.",
 	},
 	{
 		id: "spellwork-illustrations",
-		title: "Create Spellwork illustrations",
+		title: "Draw for Wizardcn",
 		detail:
-			"Art direction and verification for wizard portraits, interactive empty states and vectors.",
+			"Portraits, empty states, marks and lit objects that share the same room.",
 	},
 ] as const;

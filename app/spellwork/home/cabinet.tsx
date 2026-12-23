@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-button";
 import { SpellworkFamiliar, familiarKinds, type FamiliarKind } from "@/registry/default/spellwork-familiar/spellwork-familiar";
 import { PotionBench } from "../signature/previews";
+import { InkEdges } from "../ink-edge";
 import { Heading } from "./heading";
 import s from "./home.module.css";
 
@@ -19,7 +20,8 @@ export function Cabinet() {
 		rest.current = setTimeout(() => setCalled(null), 2600);
 	};
 	return (
-		<section className={s.cabinet} id="cabinet" aria-labelledby="cabinet-heading" data-folio-surface="ink">
+		<section className={s.cabinet} id="cabinet" aria-labelledby="cabinet-heading" data-folio-surface="paper">
+			<InkEdges seed={17} />
 			<Heading id="cabinet-heading" title="Touch everything." note="Call a familiar, pour the potion, press the brass." />
 			<div className={s.bench}>
 				<div className={s.familiars}>

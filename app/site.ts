@@ -1,6 +1,6 @@
 export const site = {
-  name: "WizardCN",
-  title: "WizardCN — UI components, under a spell",
+  name: "Wizardcn",
+  title: "Wizardcn — UI components, under a spell",
   description:
     "Installable React components for real products, with a little magic. Try Sealed Letter, an invitation sealed in wax.",
 };

@@ -3,7 +3,7 @@ import { BlockGallery } from "./gallery";
 import { readBlockSources } from "./sources";
 import s from "../spellwork.module.css";
 
-export const metadata = { title: "Blocks · Spellwork" };
+export const metadata = { title: "Blocks · Wizardcn" };
 export default async function BlocksPage() {
 	const sources = await readBlockSources();
 	return (
