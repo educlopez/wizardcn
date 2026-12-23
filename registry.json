@@ -116,6 +116,16 @@
           "target": "@components/wizardcn/ink-map/ink-map.tsx"
         },
         {
+          "path": "registry/default/ink-map/parchment.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/ink-map/parchment.tsx"
+        },
+        {
+          "path": "registry/default/ink-map/parchment-engine.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/ink-map/parchment-engine.ts"
+        },
+        {
           "path": "registry/default/ink-map/ink-map.module.css",
           "type": "registry:file",
           "target": "@components/wizardcn/ink-map/ink-map.module.css"
@@ -175,29 +185,9 @@
           "target": "@components/wizardcn/spellwork-core/runtime.ts"
         },
         {
-          "path": "registry/default/spellwork-core/field.tsx",
-          "type": "registry:component",
-          "target": "@components/wizardcn/spellwork-core/field.tsx"
-        },
-        {
-          "path": "registry/default/spellwork-core/panel.tsx",
-          "type": "registry:component",
-          "target": "@components/wizardcn/spellwork-core/panel.tsx"
-        },
-        {
           "path": "registry/default/spellwork-core/generated/spellwork.css",
           "type": "registry:file",
           "target": "@components/wizardcn/spellwork-core/generated/spellwork.css"
-        },
-        {
-          "path": "registry/default/spellwork-core/generated/charm-button.js",
-          "type": "registry:file",
-          "target": "@components/wizardcn/spellwork-core/generated/charm-button.js"
-        },
-        {
-          "path": "registry/default/spellwork-core/generated/charm-button.d.ts",
-          "type": "registry:file",
-          "target": "@components/wizardcn/spellwork-core/generated/charm-button.d.ts"
         },
         {
           "path": "registry/default/spellwork-core/generated/charm-light.js",
@@ -208,16 +198,38 @@
           "path": "registry/default/spellwork-core/generated/charm-light.d.ts",
           "type": "registry:file",
           "target": "@components/wizardcn/spellwork-core/generated/charm-light.d.ts"
-        },
+        }
+      ]
+    },
+    {
+      "name": "spellwork-field-core",
+      "title": "Spellwork Field Core",
+      "description": "Shared label, hint and error wiring for text fields.",
+      "type": "registry:item",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
         {
-          "path": "registry/default/spellwork-core/generated/charm-pickers.js",
-          "type": "registry:file",
-          "target": "@components/wizardcn/spellwork-core/generated/charm-pickers.js"
-        },
+          "path": "registry/default/spellwork-core/field.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-core/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-panel-core",
+      "title": "Spellwork Panel Core",
+      "description": "Shared dialog surface and its entrance.",
+      "type": "registry:item",
+      "registryDependencies": [
+        "@wizardcn/spellwork-core"
+      ],
+      "files": [
         {
-          "path": "registry/default/spellwork-core/generated/charm-pickers.d.ts",
-          "type": "registry:file",
-          "target": "@components/wizardcn/spellwork-core/generated/charm-pickers.d.ts"
+          "path": "registry/default/spellwork-core/panel.tsx",
+          "type": "registry:component",
+          "target": "@components/wizardcn/spellwork-core/panel.tsx"
         },
         {
           "path": "registry/default/spellwork-core/generated/charm-entrances.js",
@@ -232,18 +244,56 @@
       ]
     },
     {
-      "name": "spellwork-button",
-      "title": "Spellwork Button",
-      "description": "A brass and enamel button with a perimeter charge and release.",
-      "type": "registry:component",
+      "name": "spellwork-picker-core",
+      "title": "Spellwork Picker Core",
+      "description": "Shared list and calendar behavior for pickers.",
+      "type": "registry:item",
       "registryDependencies": [
         "@wizardcn/spellwork-core"
       ],
       "files": [
         {
+          "path": "registry/default/spellwork-core/use-picker.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/use-picker.ts"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-pickers.js",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-pickers.js"
+        },
+        {
+          "path": "registry/default/spellwork-core/generated/charm-pickers.d.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-core/generated/charm-pickers.d.ts"
+        }
+      ]
+    },
+    {
+      "name": "spellwork-button",
+      "title": "Spellwork Button",
+      "description": "A brass and enamel button with a perimeter charge and release.",
+      "type": "registry:component",
+      "files": [
+        {
           "path": "registry/default/spellwork-button/spellwork-button.tsx",
           "type": "registry:component",
           "target": "@components/wizardcn/spellwork-button/spellwork-button.tsx"
+        },
+        {
+          "path": "registry/default/spellwork-button/generated/charm-button.css",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-button/generated/charm-button.css"
+        },
+        {
+          "path": "registry/default/spellwork-button/generated/charm-button.js",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-button/generated/charm-button.js"
+        },
+        {
+          "path": "registry/default/spellwork-button/generated/charm-button.d.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-button/generated/charm-button.d.ts"
         }
       ]
     },
@@ -253,7 +303,7 @@
       "description": "A native text field with an engraved nib and an ink trace.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core"
+        "@wizardcn/spellwork-field-core"
       ],
       "files": [
         {
@@ -269,7 +319,7 @@
       "description": "A multiline ink field that preserves native editing and resizing.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core"
+        "@wizardcn/spellwork-field-core"
       ],
       "files": [
         {
@@ -285,7 +335,7 @@
       "description": "A native file chooser with an English attachment face and ink response.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core"
+        "@wizardcn/spellwork-field-core"
       ],
       "files": [
         {
@@ -365,7 +415,7 @@
       "description": "An illuminated listbox with a native select fallback.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core"
+        "@wizardcn/spellwork-picker-core"
       ],
       "files": [
         {
@@ -381,7 +431,7 @@
       "description": "A keyboard-operable almanac with a native date input fallback.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core"
+        "@wizardcn/spellwork-picker-core"
       ],
       "files": [
         {
@@ -397,7 +447,7 @@
       "description": "A native modal with a seal that blooms at the latch.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-panel-core",
         "@wizardcn/spellwork-button"
       ],
       "files": [
@@ -414,7 +464,7 @@
       "description": "A side panel with a light charge along its brass rails.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-panel-core",
         "@wizardcn/spellwork-button"
       ],
       "files": [
@@ -572,7 +622,7 @@
     {
       "name": "spellwork-spinner",
       "title": "Spellwork Spinner",
-      "description": "A rotating crystal with a readable loading state.",
+      "description": "An hourglass that runs out and turns over, with a readable loading state.",
       "type": "registry:component",
       "registryDependencies": [
         "@wizardcn/spellwork-core"
@@ -835,7 +885,7 @@
       "description": "An explicit confirmation panel with a luminous seal.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-panel-core",
         "@wizardcn/spellwork-button"
       ],
       "dependencies": [
@@ -1107,7 +1157,7 @@
       "description": "Add a visible prefix or suffix to a labeled input.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core"
+        "@wizardcn/spellwork-field-core"
       ],
       "files": [
         {
@@ -1244,7 +1294,7 @@
       "description": "Use the platform option picker with a Spellwork field.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core"
+        "@wizardcn/spellwork-field-core"
       ],
       "files": [
         {
@@ -1331,7 +1381,7 @@
       "description": "A modal sheet anchored to the start, end or bottom edge.",
       "type": "registry:component",
       "registryDependencies": [
-        "@wizardcn/spellwork-core",
+        "@wizardcn/spellwork-panel-core",
         "@wizardcn/spellwork-button"
       ],
       "files": [

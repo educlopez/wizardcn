@@ -100,7 +100,7 @@ This inventory includes 76 catalog entries. [Foundations](../../app/spellwork/do
 | [SpellworkBadge](../../registry/default/spellwork-badge/spellwork-badge.tsx) | Compact labels with distinct neutral, success, warning and danger tones. | `/spellwork/docs/badge` · [Usage](../../app/spellwork/docs/catalog-more.ts#L14) |
 | [SpellworkProgress](../../registry/default/spellwork-progress/spellwork-progress.tsx) | An accessible native progress track for a known or unknown value. | `/spellwork/docs/progress` · [Usage](../../app/spellwork/docs/catalog-more.ts#L28) |
 | [SpellworkSkeleton](../../registry/default/spellwork-skeleton/spellwork-skeleton.tsx) | A low-motion loading placeholder that stays out of the accessibility tree. | `/spellwork/docs/skeleton` · [Usage](../../app/spellwork/docs/catalog-more.ts#L34) |
-| [SpellworkSpinner](../../registry/default/spellwork-spinner/spellwork-spinner.tsx) | A rotating crystal with a readable loading state. | `/spellwork/docs/spinner` · [Usage](../../app/spellwork/docs/catalog-more.ts#L40) |
+| [SpellworkSpinner](../../registry/default/spellwork-spinner/spellwork-spinner.tsx) | An hourglass that runs out and turns over, with a readable loading state. | `/spellwork/docs/spinner` · [Usage](../../app/spellwork/docs/catalog-more.ts#L40) |
 | [SpellworkEmpty](../../registry/default/spellwork-empty/spellwork-empty.tsx) | An empty tray with text and room for a next action. | `/spellwork/docs/empty` · [Usage](../../app/spellwork/docs/catalog-more.ts#L46) |
 | [SpellworkToastProvider, SpellworkToast](../../registry/default/spellwork-toast/spellwork-toast.tsx) | Dismissible notifications in a shared viewport. | `/spellwork/docs/toast` · [Usage](../../app/spellwork/docs/catalog-more.ts#L136) |
 

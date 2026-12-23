@@ -1,6 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import "../tokens/tokens.css";
 import "./scribe.css";
+import { Parchment } from "./parchment";
 import styles from "./ink-map.module.css";
 
 export type InkMapDestination = {
@@ -217,6 +218,7 @@ export function InkMap({
         <p className={styles.hint}>{text.hint}</p>
         <div className={styles.viewport}>
           <div className={styles.scene}>
+            <Parchment />
             <svg
               className={styles.artwork}
               viewBox="0 0 800 500"
@@ -267,7 +269,7 @@ export function InkMap({
                     style={{ left: percent(x, 800), top: percent(y, 500) }}
                   >
                     <span className={styles.mark} aria-hidden="true" />
-                    <span>{title}</span>
+                    <span className={styles.name}>{title}</span>
                   </a>
                   {route && (
                     <svg

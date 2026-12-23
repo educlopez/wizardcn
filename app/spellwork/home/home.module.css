@@ -107,7 +107,7 @@
 .map > nav { max-width: 66rem; box-shadow: 0 28px 60px -22px #3a220d99; }
 
 /* Book */
-.book { padding-bottom: 9rem; }
+.book { padding-bottom: 9rem; overflow-x: clip; }
 .volume {
 	width: min(100%, 70rem, 112svh);
 	height: clamp(24rem, min(50vw, 68svh), 43rem);
@@ -168,7 +168,7 @@
 @media (max-width: 760px) {
 	.heading { grid-template-columns: minmax(0, 1fr); }
 	.hero { min-height: 0; }
-	.post { margin-top: -17.2rem; --sealed-letter-min-height: 19.25rem; --sealed-letter-open-shift: 0px; }
+	.post { /* Edge to edge, so the wings are never cut. */ width: calc(100% + 2 * var(--folio-pad)); margin-inline: calc(-1 * var(--folio-pad)); margin-top: -17.2rem; --sealed-letter-min-height: 19.25rem; --sealed-letter-open-shift: 0px; }
 	.volume { width: 100%; height: 38rem; }
 	.bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
 	.potions { grid-row: auto; border-inline-end: 0; border-bottom: 1px solid #7e94a04d; }

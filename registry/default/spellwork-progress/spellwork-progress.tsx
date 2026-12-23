@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef } from "react";
+import { type CSSProperties, useEffect, useId, useRef } from "react";
 import { useSpark } from "../spellwork-core/runtime";
 export function SpellworkProgress({
 	label,
@@ -34,6 +34,36 @@ export function SpellworkProgress({
 						<span>{Math.round((amount / limit) * 100)}%</span>
 					)}
 				</div>
+				<span
+					className="sw-tube"
+					aria-hidden="true"
+					data-pending={amount === undefined ? "" : undefined}
+					data-empty={amount === 0 ? "" : undefined}
+					data-full={complete ? "" : undefined}
+				>
+					<span className="sw-tube-bore">
+						<span
+							className="sw-tube-potion"
+							style={
+								{
+									"--fill":
+										amount === undefined ? 60 : (amount / limit) * 100,
+								} as CSSProperties
+							}
+						>
+							{[12, 34, 57, 78, 91].map((end, i) => (
+								<span
+									key={end}
+									className="sw-tube-bubble"
+									style={{
+										insetInlineEnd: `${end * 0.55}%`,
+										animationDelay: `${-i * 0.93}s`,
+									}}
+								/>
+							))}
+						</span>
+					</span>
+				</span>
 				<progress id={id} value={amount} max={limit} />
 			</div>
 		</div>
