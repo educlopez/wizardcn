@@ -10,7 +10,7 @@ const hall = "M400 352V218";
 const destinations: InkMapDestination[] = [
   { id: "sealed-letter", title: "Sealed Letter", description: "Post room. Break the wax to read it.", href: "/spellwork/docs/sealed-letter", x: 653, y: 124, route: routes.east + "H653" },
   { id: "owl-post", title: "Owl Post", description: "Owl loft. A letter that flies in.", href: "/spellwork/docs/owl-post", x: 511, y: 117, route: hall + "H505V128" },
-  { id: "potion-meter", title: "Potion Meter", description: "Stillroom. Progress you can pour.", href: "/spellwork/docs/potion-meter", x: 294, y: 334, route: hall + "H287V336" },
+  { id: "potion-meter", title: "Potion Meter", description: "Stillroom. Progress you can pour.", href: "/spellwork/docs/potion-meter", x: 299, y: 334, route: hall + "H287V336" },
   { id: "familiar", title: "Familiars", description: "Winter garden. Small companions for your agents.", href: "/spellwork/docs/familiar", x: 154, y: 338, route: hall + "H125V338" },
   { id: "data-table", title: "Data Table", description: "Archive. Search, sort and page.", href: "/spellwork/docs/data-table", x: 146, y: 124, route: routes.west + "H146" },
   { id: "input", title: "Input", description: "Scriptorium. Fields that take ink.", href: "/spellwork/docs/input", x: 289, y: 113, route: hall + "H287V118" },
@@ -127,12 +127,13 @@ export function FloorPlan() {
         fontSize="11"
       >
         {[
+          [150, 144, "Archive"],
           [287, 135, "Scriptorium"],
           [511, 138, "Owl loft"],
           [653, 104, "Post room"],
           [154, 360, "Winter garden"],
           [294, 356, "Stillroom"],
-          [506, 366, "Cistern"],
+          [506, 356, "Cistern"],
           [649, 360, "Glasshouse"],
           [400, 340, "Index hall"],
           [400, 80, "N"],

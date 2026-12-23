@@ -1,6 +1,11 @@
 "use client";
-import type { ComponentProps, ComponentType } from "react";
-import { useCharm } from "../spellwork-core/runtime";
+import {
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type ComponentType,
+} from "react";
+import "./generated/charm-button.css";
 
 type AnchorProps = ComponentProps<"a"> & { href: string };
 type Action = (ComponentProps<"button"> & { href?: never; as?: never })
@@ -13,7 +18,18 @@ export function SpellworkButton({
   className,
   ...props
 }: Action & { quiet?: boolean; sigil?: boolean }) {
-  const ref = useCharm();
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let mounted = true;
+    let cleanup: (() => void) | undefined;
+    void import("./generated/charm-button.js").then(({ mountCharm }) => {
+      if (mounted && ref.current) cleanup = mountCharm(ref.current);
+    });
+    return () => {
+      mounted = false;
+      cleanup?.();
+    };
+  }, []);
   const classes = ["charm-button", className].filter(Boolean).join(" ");
   const face = (
     <span className="charm-face">

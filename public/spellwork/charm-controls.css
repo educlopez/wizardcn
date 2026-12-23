@@ -212,18 +212,28 @@ fieldset legend {
   pointer-events: none;
   position: absolute;
 }
+/* The drop: lit by the window on the left, warmed by candles on the right. */
 .wax::before {
-  width: 27px;
-  height: 27px;
-  border: 1px solid var(--warm);
-  border-radius: 50%;
+  width: 30px;
+  height: 29px;
+  border-radius: 47% 53% 42% 58% / 55% 44% 56% 45%;
+  background:
+    radial-gradient(ellipse 22% 11% at 29% 15%, #ffe9e4e6, transparent),
+    radial-gradient(ellipse 12% 24% at 90% 56%, #ff9d6a99, transparent),
+    radial-gradient(circle at 50% 51%, #7e161d 0 43%, #4a0a10 48%, #b8323a 53%, transparent 58%),
+    radial-gradient(circle at 36% 28%, #c23b42, #8d1a22 54%, #560d13);
+  box-shadow:
+    inset 0 -2px 3px #3c060b99,
+    inset 0 1px 1px #ff8d8a66,
+    0 2px 3px #0009;
 }
 .wax::after {
-  width: 8px;
+  width: 9px;
   height: 5px;
-  border: solid #fff1d2;
+  border: solid #ffe9c9;
   border-width: 0 0 2px 2px;
   transform: translateY(-1px) rotate(-45deg);
+  filter: drop-shadow(0 1px 0 #3a060ab3);
 }
 .seal-control input[type="radio"] + .wax::after {
   width: 8px;
@@ -232,9 +242,7 @@ fieldset legend {
   transform: rotate(45deg);
   background: #fff1d2;
 }
-.seal-control input:checked + .wax {
-  background: radial-gradient(circle at 34% 26%, #5d7785, #2e4c5e 62%, #1a2a35);
-}
+.seal-control input:is(:checked, :indeterminate) + .wax::before,
 .seal-control input:checked + .wax::after {
   opacity: 1;
 }
@@ -491,10 +499,10 @@ fieldset legend {
     animation: light-seat 200ms ease-out both;
   }
   .seal-control input:checked + .wax::after {
-    animation: wax-press 190ms cubic-bezier(0.2, 0.65, 0.25, 1.3);
+    animation: wax-mark 300ms ease-out;
   }
   .seal-control input:checked + .wax::before {
-    animation: wax-press 240ms ease-out;
+    animation: wax-drop 340ms ease-out;
   }
   .feather-seat svg {
     transition: transform 320ms cubic-bezier(0.2, 0.68, 0.19, 1.35);
@@ -555,13 +563,32 @@ fieldset legend {
         25px -10px 0 -7px #ffe6aa00;
     }
   }
-  @keyframes wax-press {
+  /* A bead lands, the seal flattens it, the edge settles. */
+  @keyframes wax-drop {
     from {
-      scale: 1.6;
-      opacity: 0.72;
+      scale: 0.3;
+      translate: 0 -9px;
+      opacity: 0;
     }
-    72% {
-      scale: 0.88;
+    34% {
+      scale: 0.66 0.74;
+      translate: 0 0;
+      opacity: 1;
+      border-radius: 50%;
+    }
+    62% {
+      scale: 1.16 1.1;
+    }
+  }
+  @keyframes wax-mark {
+    from,
+    48% {
+      opacity: 0;
+      scale: 1.35;
+    }
+    64% {
+      opacity: 1;
+      scale: 0.92;
     }
   }
   @keyframes plume {

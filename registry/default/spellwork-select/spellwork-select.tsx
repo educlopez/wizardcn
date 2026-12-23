@@ -1,6 +1,6 @@
 "use client";
 import { useId } from "react";
-import { usePicker } from "../spellwork-core/runtime";
+import { usePicker } from "../spellwork-core/use-picker";
 
 export type SpellworkOption = {
 	value: string;

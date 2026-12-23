@@ -33,37 +33,55 @@
   gap: 0.68rem;
   padding: 0.62rem 1.15rem;
   min-height: inherit;
-  border: 1px solid var(--charm-rim);
-  border-radius: 4px;
+  /* Enamel set in a brass frame. Both reflect the same room: a window to the
+     left and candles to the right. The pointer moves the reflections. */
+  --lx: var(--charm-x, 0);
+  --ly: var(--charm-y, 0);
+  border: 3px solid transparent;
+  border-radius: 6px;
   background:
-    linear-gradient(180deg, #ffffff1e, transparent 58%, #060d1188),
-    var(--charm-glass);
+    radial-gradient(ellipse 46% 120% at calc(88% + var(--lx) * 14%) calc(112% + var(--ly) * 14%), #ffab5c42, transparent) padding-box,
+    linear-gradient(180deg, #ffffff1c, transparent 46%, #04090c66) padding-box,
+    linear-gradient(var(--charm-enamel, var(--charm-glass)), var(--charm-enamel, var(--charm-glass))) padding-box,
+    linear-gradient(
+      calc(112deg + var(--lx) * 26deg),
+      #6b4722,
+      #c08c4c 13%,
+      #fff0c4 calc(23% + var(--lx) * 9%),
+      #b98344 calc(35% + var(--lx) * 9%),
+      #7b5227 58%,
+      #d59a55 77%,
+      #ffd59a calc(85% + var(--lx) * 7%),
+      #75491f
+    ) border-box;
   box-shadow:
-    inset 0 0 0 3px #121a20,
-    inset 0 0 0 4px #d496785e,
-    0 3px 0 #0c1216;
+    inset 0 0 0 1px #0a1116cc,
+    inset 0 3px 5px -1px #03070aa6,
+    inset 0 -1px 0 1px #ffd9a02e,
+    0 0 0 1px #20150a,
+    0 1px 0 1px #8d6233,
+    0 4px 0 1px #3c2712,
+    0 8px 12px -3px #000a;
 }
-.charm-face::before,
-.charm-face::after {
+/* Daylight from the two panes of the window, lying across the enamel. */
+.charm-face::before {
   content: "";
   position: absolute;
-  border: solid #e5ab8d;
-  width: 8px;
-  height: 8px;
+  inset: 0;
+  border-radius: 2px;
   pointer-events: none;
-  opacity: 0.9;
+  background: linear-gradient(
+      108deg,
+      transparent 8%,
+      #dcefff2e 8.6% 15%,
+      transparent 15.6% 17%,
+      #dcefff21 17.6% 27%,
+      transparent 27.6%
+    )
+    calc(50% - var(--lx) * 26%) 0 / 160% 100% no-repeat;
 }
-.charm-face::before {
-  left: 5px;
-  top: 5px;
-  border-width: 1px 0 0 1px;
-  border-radius: 2px 0 0;
-}
-.charm-face::after {
-  right: 5px;
-  bottom: 5px;
-  border-width: 0 1px 1px 0;
-  border-radius: 0 0 2px;
+.charm-face > * {
+  position: relative;
 }
 .charm-sigil {
   width: 20px;
@@ -77,12 +95,24 @@ a.charm-button:hover {
   text-decoration: none;
 }
 .charm-button:hover:not(:disabled) .charm-face {
-  background-color: color-mix(in srgb, var(--charm-glass), #d7e6ef 16%);
+  --charm-enamel: color-mix(in srgb, var(--charm-glass), #d7e6ef 13%);
 }
 .charm-button:focus-visible {
   outline: 2px solid var(--charm-focus, #ffe3a9);
   outline-offset: 5px;
   border-radius: 4px;
+}
+/* The plate travels down into its seat. */
+.charm-button:not(:disabled):active .charm-face {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 0 0 1px #0a1116cc,
+    inset 0 5px 9px -1px #03070ae6,
+    inset 0 -1px 0 1px #ffd9a01f,
+    0 0 0 1px #20150a,
+    0 1px 0 1px #8d6233,
+    0 1px 0 1px #3c2712,
+    0 2px 3px -1px #000c;
 }
 .charm-button:disabled {
   opacity: 0.55;
@@ -109,12 +139,11 @@ a.charm-button:hover {
 @media (prefers-reduced-motion: no-preference) {
   .charm-face {
     transition:
-      transform 150ms cubic-bezier(0.22, 0.7, 0.25, 1.3),
-      background-color 140ms;
+      transform 170ms cubic-bezier(0.22, 0.7, 0.25, 1.3),
+      box-shadow 170ms ease-out;
   }
   .charm-button:not(:disabled):active .charm-face {
-    transform: scale(0.965, 0.84) translateY(3px);
-    transition-duration: 65ms;
+    transition-duration: 50ms;
   }
 }
 @media (forced-colors: active) {

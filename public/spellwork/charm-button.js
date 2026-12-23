@@ -132,22 +132,17 @@ export function mountCharm(root, { onImpact } = {}) {
     const spring = "cubic-bezier(.2,.72,.24,1)";
     plate = face.animate(
       [
+        { transform: "translateY(3px)", offset: 0, easing: spring },
         {
-          transform: "translateY(2px) scale(.972,.85)",
-          offset: 0,
-          easing: spring,
+          transform: "translateY(-1.5px)",
+          filter: "brightness(1.4)",
+          offset: 0.3,
         },
         {
-          transform: "translateY(-2px) scale(1.032,1.075)",
-          filter: "brightness(1.45)",
-          offset: 0.17,
+          transform: "translateY(.6px)",
+          filter: "brightness(1.05)",
+          offset: 0.62,
         },
-        {
-          transform: "translateY(-1px) scale(.994,.966)",
-          filter: "brightness(1)",
-          offset: 0.42,
-        },
-        { transform: "scale(1.008,1.015)", offset: 0.68 },
         { transform: "none", filter: "none", offset: 1 },
       ],
       { duration: quiet ? 245 : 330 },
@@ -227,6 +222,25 @@ export function mountCharm(root, { onImpact } = {}) {
     onImpact?.(quiet);
   }
 
+  // The room stays still while the pointer walks past, so reflections slide.
+  function reflect(event) {
+    if (event.pointerType === "touch" || motion.matches) return;
+    const rect = button.getBoundingClientRect();
+    const turn = (n) => (clamp(n) * 2 - 1).toFixed(3);
+    root.style.setProperty(
+      "--charm-x",
+      turn((event.clientX - rect.left) / rect.width),
+    );
+    root.style.setProperty(
+      "--charm-y",
+      turn((event.clientY - rect.top) / rect.height),
+    );
+  }
+  function settle() {
+    root.style.removeProperty("--charm-x");
+    root.style.removeProperty("--charm-y");
+  }
+
   const media = () => {
     if (motion.matches || forced.matches) clear();
   };
@@ -234,13 +248,18 @@ export function mountCharm(root, { onImpact } = {}) {
     if (document.hidden) clear();
   };
   button.addEventListener("click", activate);
+  button.addEventListener("pointermove", reflect);
+  button.addEventListener("pointerleave", settle);
   motion.addEventListener("change", media);
   forced.addEventListener("change", media);
   document.addEventListener("visibilitychange", visibility);
   return () => {
     clear();
     fx.remove();
+    settle();
     button.removeEventListener("click", activate);
+    button.removeEventListener("pointermove", reflect);
+    button.removeEventListener("pointerleave", settle);
     motion.removeEventListener("change", media);
     forced.removeEventListener("change", media);
     document.removeEventListener("visibilitychange", visibility);
