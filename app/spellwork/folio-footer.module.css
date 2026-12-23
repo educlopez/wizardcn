@@ -9,7 +9,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
 	gap: clamp(1.7rem, 7vw, 8rem);
-	padding: clamp(2.8rem, 6vw, 6rem) var(--folio-pad);
+	padding: clamp(8rem, 14vw, 13rem) var(--folio-gutter) clamp(2.8rem, 6vw, 6rem);
 }
 .group h2 {
 	color: #f0c894;
@@ -43,7 +43,7 @@
 	justify-content: space-between;
 	align-items: center;
 	gap: .5rem 1.25rem;
-	margin: clamp(1.5rem, 3.5vw, 4rem) var(--folio-pad) 0;
+	margin: clamp(1.5rem, 3.5vw, 4rem) var(--folio-gutter) 0;
 	padding: .85rem 0;
 	border-top: 1px solid #aa855459;
 	font-size: .79rem;

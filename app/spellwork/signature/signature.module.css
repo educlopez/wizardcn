@@ -20,7 +20,11 @@
 	/* The raised flap needs the space above the envelope. */
 	margin-top: 5rem;
 }
-.owl { width: 100%; }
+.owl {
+	/* The owl comes in and leaves past the frame of the preview. */
+	width: calc(100% + 2 * var(--preview-pad, 0px));
+	margin-inline: calc(-1 * var(--preview-pad, 0px));
+}
 .message {
 	display: grid;
 	gap: 0.4rem;

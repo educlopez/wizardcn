@@ -131,7 +131,12 @@ const ease = (t: number) => {
 };
 const DURATION = 1500;
 
-export type ParchmentSheet = { open: () => void; dispose: () => void };
+export type ParchmentSheet = {
+  open: () => void;
+  /** Holds the sheet at a point between folded (0) and flat (1). */
+  hold: (progress: number) => void;
+  dispose: () => void;
+};
 
 /** Draws the sheet once, folded or flat, and again only while it opens. */
 export function mountParchment(
@@ -181,6 +186,13 @@ export function mountParchment(
         frame = progress < 1 ? requestAnimationFrame(tick) : 0;
       };
       frame = requestAnimationFrame(tick);
+    },
+    hold(next) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (next === progress) return;
+      progress = next;
+      paint();
     },
     dispose() {
       cancelAnimationFrame(frame);

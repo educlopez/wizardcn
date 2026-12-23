@@ -9,6 +9,21 @@ Wizardcn is a shadcn registry for working interfaces, not a set of decorated moc
 3. Use the [semantic tokens](docs/design/tokens.md). New component styling uses roles, not hardcoded structural colors, private `--_sw-*` aliases or arbitrary hex and spacing utilities.
 4. Verify keyboard interaction, reduced motion and a 320 px viewport. Start at the 40 px desktop default; reserve 32 px for explicitly dense toolbars. Use the utility's 44 px minimum for coarse pointers. Dense composite grids such as a calendar's day grid need to fit without horizontal page scroll; do not make every cell 44 px at the expense of that layout.
 
+## Materials
+
+Every control is made of six materials, lit by the same room: a leaded window to the left and candles to the right. Pick the material by what the part does.
+
+| Material | Meaning | Used by |
+| --- | --- | --- |
+| Well | You write or choose here. Dark and recessed, with a brass lip. | Input, textarea, file input, select, combobox, date picker, OTP |
+| Plate | You press it. Enamel set in brass; a held plate stays down and lit. | Button, toggle, active tab, current page |
+| Wax | You decided it. | Checkbox, radio, selected option, chosen day |
+| Glass | It is an amount. | Progress, slider, potion meter |
+| Panel | It holds or opens. Night lacquer with a brass hairline. | Card, menu, popover, calendar, dialog |
+| Parchment | You read it as a page. | Letter, map, folio tab, page sections |
+
+Focus is candlelight, on every control. Red is wax, or an error with a message. Do not add a seventh material for one component.
+
 ## Reuse and scope
 
 - **Use the live catalog for public examples.** Its routes come from [catalog.ts](app/spellwork/docs/catalog.ts) and its sibling catalogs; [registry.json](registry.json) is the source for installable names and files. Prop types in the linked implementation win if a note or example differs.
@@ -21,6 +36,6 @@ Wizardcn is a shadcn registry for working interfaces, not a set of decorated moc
 ## Sources
 
 - [Foundations implementation](registry/default/spellwork-foundations/spellwork-foundations.css)
-- [Shared control materials](public/spellwork/charm-materials.css)
+- [Shared control materials](public/spellwork/charm-materials.css) and [their finish](public/spellwork/charm-finish.css)
 - [Catalog and live previews](app/spellwork/docs/catalog.ts)
 - [Design pass and measured gaps](docs/spellwork-design-polish.md)

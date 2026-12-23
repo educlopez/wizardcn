@@ -1,6 +1,5 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { AvatarState } from "open-bot-avatar";
 import type { BorderBeamColorVariant, BorderBeamSize } from "border-beam";
 import { SpellworkBeam } from "@/registry/default/spellwork-beam/spellwork-beam";
 import {
@@ -11,6 +10,7 @@ import {
 	SpellworkFamiliar,
 	familiarKinds,
 	type FamiliarKind,
+	type FamiliarState,
 	type FamiliarMaterial,
 } from "@/registry/default/spellwork-familiar/spellwork-familiar";
 import {
@@ -219,7 +219,7 @@ function VoiceStudio({ kind }: { kind: FamiliarKind }) {
 		return () => clearTimeout(timer);
 	}, [mode]);
 	const micLive = mode === "microphone" && mic.state === "live";
-	const agentState: AvatarState =
+	const agentState: FamiliarState =
 		mode === "thinking"
 			? "thinking"
 			: micLive || mode === "sample"
@@ -354,7 +354,7 @@ function FamiliarStudio({
 	kind: FamiliarKind;
 	onChoose: (kind: FamiliarKind) => void;
 }) {
-	const [state, setState] = useState<AvatarState>("idle"),
+	const [state, setState] = useState<FamiliarState>("idle"),
 		[material, setMaterial] = useState<FamiliarMaterial>("fluffy");
 	return (
 		<div className={s.mascotGrid}>
@@ -375,12 +375,6 @@ function FamiliarStudio({
 						<p className={s.eyebrow}>Companion</p>
 						<h3>{titleCase(kind)}</h3>
 						<p>Move the pointer near the familiar to see its eyes follow.</p>
-						<a
-							className={s.jsonLink}
-							href={"/spellwork/effects/familiars/" + kind}
-						>
-							Download avatar JSON
-						</a>
 					</div>
 				</div>
 
@@ -398,7 +392,7 @@ function FamiliarStudio({
 								value,
 								label: titleCase(value),
 							}))}
-							onValueChange={(value) => setState(value as AvatarState)}
+							onValueChange={(value) => setState(value as FamiliarState)}
 						/>
 						<SpellworkSelect
 							label="Finish"

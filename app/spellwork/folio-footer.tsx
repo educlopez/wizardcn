@@ -67,7 +67,7 @@ export function FolioFooter() {
 				</nav>
 			</div>
 			<Link className={s.signature} data-footer-signature="" aria-label="Wizardcn, back to top" href="#spellwork-content">
-				<img src="/spellwork/art/wizardcn-emblem.svg" width="2402" height="1402" alt="" loading="lazy" decoding="async" />
+				<img src="/spellwork/art/wizardcn-emblem.webp" width="1201" height="701" alt="" loading="lazy" decoding="async" />
 			</Link>
 			<div className={s.bottom}>
 				<p>An independent project. Original artwork, no affiliation with any film, book or series.</p>

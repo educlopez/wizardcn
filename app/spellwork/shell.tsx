@@ -16,15 +16,6 @@ const nav = [
 	["Skills", "/spellwork/skills"],
 ];
 
-function NavLabel({ title }: { title: string }) {
-	return (
-		<>
-			<span>{title}</span>
-			<span className={s.navPaper} aria-hidden="true">{title}</span>
-		</>
-	);
-}
-
 export default function SpellworkShell({ children }: { children: ReactNode }) {
 	return (
 		<SpellworkVeilProvider>
@@ -32,25 +23,24 @@ export default function SpellworkShell({ children }: { children: ReactNode }) {
 				<a className={s.skip} href="#spellwork-content">
 					Skip to content
 				</a>
-				<header className={s.header} data-folio-nav="">
-					<div className={s.bar} data-folio-nav-bar="">
+				<header className={s.header}>
+					<div className={s.bar}>
 						<Link
 							href="/"
 							className={s.brand}
 							aria-label="Wizardcn home"
 						>
-							<img src="/spellwork/art/wizardcn-emblem.svg" width="2402" height="1402" alt="" />
-							<img className={s.brandPaper} src="/spellwork/art/wizardcn-emblem-paper.svg" width="2402" height="1402" alt="" />
+							<img src="/spellwork/art/wizardcn-emblem.webp" width="1201" height="701" alt="" />
 						</Link>
 						<nav aria-label="Primary">
 							{nav.map(([title, href]) =>
 								title === "Home" ? (
 									<SpellworkChapterLink key={href} href={href}>
-										<NavLabel title={title} />
+										<span>{title}</span>
 									</SpellworkChapterLink>
 								) : (
 									<Link key={href} href={href}>
-										<NavLabel title={title} />
+										<span>{title}</span>
 									</Link>
 								),
 							)}

@@ -1,0 +1,310 @@
+/* The six materials. Every control is made of these, lit by the same room.
+   Well: where you write or choose. Dark, recessed, with a brass lip.
+   Plate: what you press. Enamel in brass. A held plate stays down and lit.
+   Wax: what you have decided. Selected options and days.
+   Glass: an amount. Progress and sliders.
+   Panel: what opens. Night lacquer with a brass hairline.
+   Parchment: what you read as a page. */
+
+/* Well */
+.ink-control :is(input, textarea, select),
+.file-face,
+.picker-trigger,
+.sw-combobox-trigger,
+.sw-input-group,
+.sw-command [cmdk-input],
+.sw-otp-slot,
+.sw-field-control :where(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+  border-radius: var(--_sw-radius);
+  box-shadow: var(--_sw-well-depth);
+}
+.ink-control { border-radius: var(--_sw-radius); background: none; }
+.ink-control .sw-input-group > input { box-shadow: none; border-radius: 0; }
+[data-file-picker][data-enhanced] .file-face { border-radius: var(--_sw-radius); }
+.ink-control :is(input, textarea, select):hover:not(:focus-visible, :disabled, :user-invalid),
+.picker-trigger:hover:not(:disabled),
+.sw-combobox-trigger:hover:not(:disabled),
+[data-file-picker]:hover .file-face { border-color: #cfa465; }
+.ink-control :is(input, textarea, select):focus-visible,
+.picker-trigger:is(:focus-visible, [aria-expanded="true"]),
+.sw-combobox-trigger:is(:focus-visible, [data-state="open"]),
+.sw-input-group:has(> input:focus-visible),
+.sw-command [cmdk-input]:focus-visible,
+.sw-otp-slot[data-active="true"],
+.sw-field-control :where(input, textarea, select):focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--_sw-field-focus);
+  box-shadow: var(--_sw-well-depth), 0 0 0 1px var(--_sw-field-focus), 0 0 18px -2px #ffb86a66;
+}
+.ink-control:has(:focus-visible)::before { display: none; }
+.ink-control :is(input, textarea, select):user-invalid { border-color: var(--_sw-field-invalid); }
+.sw-command [cmdk-input] { min-height: 44px; padding-inline: 0.7rem; }
+.sw-combobox-trigger {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.55rem 0.7rem;
+  color: var(--_sw-control-text);
+  background: var(--_sw-control-surface);
+  border: 1px solid var(--_sw-control-border);
+  font: 1rem/1.4 var(--sw-font-body, system-ui, sans-serif);
+  text-align: start;
+  cursor: pointer;
+}
+.sw-combobox-trigger::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 0;
+  border: solid var(--_sw-control-accent);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+.sw-combobox-trigger[data-state="open"]::after { rotate: 225deg; margin-top: 4px; }
+/* Units and prefixes are engraved on a brass tab. */
+.sw-input-addon {
+  color: #21150a;
+  background: linear-gradient(100deg, #9a6d38, #d9b173 38%, #b1803f 70%, #8b6130);
+  font-weight: 700;
+  text-shadow: 0 1px 0 #ffe9bd80;
+}
+.sw-input-group:focus-within > .sw-input-addon {
+  color: #21150a;
+  background: linear-gradient(100deg, #b38146, #f0cc92 38%, #c6944f 70%, #9d7039);
+}
+.sw-input-addon[data-side="start"] { border-inline-end: 1px solid #3b2611; }
+.sw-input-addon[data-side="end"] { border-inline-start: 1px solid #3b2611; }
+.sw-otp-slot { background: var(--_sw-control-surface); border-color: var(--_sw-control-border); font-size: 1.15rem; }
+.sw-otp-slot[data-filled="true"] { background: linear-gradient(180deg, #efdfba, #d9c08e); color: #2c2017; border-color: #d9b173; }
+
+/* Plate */
+.file-face > span:first-child,
+.ink-control input::file-selector-button,
+.sw-tab.sw-latched-toggle,
+.sw-page[aria-current="page"],
+.sw-tab-list .sw-tab[data-state="active"] {
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  background: var(--_sw-enamel) padding-box, var(--_sw-brass) border-box;
+  color: #fff0d3;
+}
+.file-face > span:first-child,
+.ink-control input::file-selector-button {
+  padding: 0.28rem 0.7rem;
+  font-weight: 650;
+  box-shadow: 0 2px 0 -0.5px #3c2712, 0 4px 6px -2px #000a;
+}
+.sw-tab.sw-latched-toggle {
+  min-height: 42px;
+  box-shadow: 0 2px 0 0.5px #3c2712, 0 5px 8px -2px #000a;
+  translate: 0 -1px;
+}
+.sw-tab.sw-latched-toggle:hover:not(:disabled) {
+  background: linear-gradient(#ffffff14, #ffffff14) padding-box, var(--_sw-enamel) padding-box, var(--_sw-brass) border-box;
+}
+/* Held down: the plate sits in its seat and the lamp behind it comes on. */
+.sw-tab.sw-latched-toggle[aria-pressed="true"] {
+  translate: 0 1px;
+  background: var(--_sw-enamel-lit) padding-box, var(--_sw-brass) border-box;
+  box-shadow: inset 0 3px 6px -1px #0009, 0 0 0 0.5px #3c2712, 0 0 16px -3px #ffb86a80;
+}
+.sw-toggle-notch,
+.sw-disclosure-notch {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: 0;
+  border-radius: 1.5px;
+  background: linear-gradient(135deg, #c99a58, #7b5227);
+  box-shadow: inset 0 0 0 1px #0006;
+}
+.sw-latched-toggle[aria-pressed="true"] .sw-toggle-notch,
+.sw-collapsible[open] .sw-disclosure-notch {
+  background: radial-gradient(circle at 40% 35%, #fff6db, #ffc27d 55%, #d98a3f);
+  box-shadow: 0 0 9px #ffb86ab3;
+}
+.sw-page[aria-current="page"] { box-shadow: 0 2px 0 -0.5px #3c2712, 0 4px 6px -2px #000a; }
+.sw-button-group {
+  gap: 7px;
+  padding: 7px 7px 10px;
+  border: 1px solid var(--_sw-control-border);
+  border-radius: 10px;
+  background: var(--_sw-control-surface);
+  box-shadow: var(--_sw-well-depth);
+}
+
+/* Tabs: plates standing on a brass rail. */
+.sw-tab-list {
+  gap: 0.2rem;
+  border-block-end: 0;
+  padding-block-end: 3px;
+  background: linear-gradient(90deg, #7b5227, #d9b173 22%, #a87538 48%, #e6bf82 74%, #75491f) bottom / 100% 2px no-repeat;
+}
+.sw-tab-list .sw-tab { padding-inline: 0.95rem; color: #d9cdb8; }
+.sw-tab-list .sw-tab:hover:not(:disabled, [data-state="active"]) { background: #ffffff0d; color: #fff0d3; }
+.sw-tab-list .sw-tab[data-state="active"] { border-end-start-radius: 0; border-end-end-radius: 0; border-block-end-width: 0; margin-block-end: -1px; }
+[data-variant="ink"] .sw-tab-list,
+.sw-tab-list[data-variant="ink"] { background: linear-gradient(90deg, #7e94a0a6, #7e94a026) bottom / 100% 1px no-repeat; }
+[data-variant="ink"] .sw-tab[data-state="active"] {
+  border: 0;
+  margin: 0;
+  background: radial-gradient(ellipse 50% 4px at 50% 100%, #8fd3f5, #3c9acb 60%, transparent) bottom / 100% 4px no-repeat;
+  filter: drop-shadow(0 0 5px #62b9e480);
+}
+[data-variant="folio"] .sw-tab { border-radius: 9px 9px 0 0; }
+[data-variant="folio"] .sw-tab[data-state="active"] {
+  border: 0;
+  background: linear-gradient(180deg, #f6e9c8, #e3cd9c);
+  color: #2c2017;
+  box-shadow: inset 0 1px 0 #fffaf0, 0 -3px 8px -3px #0009;
+}
+.sw-tabs[data-orientation="vertical"] .sw-tab-list {
+  padding: 0 3px 0 0;
+  border-inline-end: 0;
+  background: linear-gradient(180deg, #7b5227, #d9b173 30%, #a87538 60%, #75491f) right / 2px 100% no-repeat;
+}
+.sw-tabs[data-orientation="vertical"] .sw-tab[data-state="active"] { margin: 0; border-block-end-width: 1.5px; border-radius: 5px 0 0 5px; }
+
+/* Glass: the slider is the progress tube with a brass knob. */
+.rail {
+  height: 14px;
+  inset-inline: 0;
+  border: 0;
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, transparent 12%, #f2faff73 14% 26%, transparent 30%) 0 0 / 100% 100%,
+    linear-gradient(180deg, #02131f66, transparent 40%, #a4ecff38 90%),
+    linear-gradient(90deg, #0c4f86, #1f86bb calc(var(--level) * 0.6), #4fc0e4 var(--level), #101c23 var(--level), #1d303a);
+  box-shadow: inset 0 0 0 1px #0009, 0 0 0 1px #9fc0cc4d, 0 0 0 2.5px #17110a, 0 0 0 3.5px #a9814d, 0 4px 8px -1px #0009;
+}
+.crystal {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 50% 50%, #7b5227 0 1.5px, transparent 2px),
+    radial-gradient(circle at 36% 28%, #fff4d6, #e0b270 32%, #a87538 62%, #6b4722 72%, transparent 73%),
+    repeating-conic-gradient(from 3deg, #f1cf96 0 7deg, #6b4722 7deg 15deg);
+  box-shadow: inset 0 0 0 1px #3c2712b3, 0 0 0 1px #1c1208, 0 3px 6px #000b;
+}
+.prism-control input::-webkit-slider-thumb { width: 25px; }
+.prism-control input:focus-visible + .rail { outline: 0; }
+.prism-control input:focus-visible ~ .crystal { outline: 2px solid var(--_sw-control-focus); outline-offset: 3px; }
+
+/* Switch */
+.feather-seat {
+  border-color: var(--_sw-control-border);
+  background: var(--_sw-control-surface);
+  box-shadow: var(--_sw-well-depth);
+}
+.feather-control input:checked + .feather-seat {
+  background: linear-gradient(180deg, #0a3a5c, #1c79a8 70%, #3aa3cd);
+  border-color: #d9b173;
+}
+.feather-control input:checked + .feather-seat svg { fill: #f3e4c2; stroke: #6b4722; filter: drop-shadow(0 2px 2px #0008); }
+.feather-control input:checked + .feather-seat::before { background: linear-gradient(90deg, #d7f7ff, #8fdcf5); }
+
+/* Panel. Things that rest on the page are quieter than things that open over it. */
+.sw-surface { border-radius: 8px; box-shadow: inset 0 1px 0 #ffe9bd1f, inset 0 0 0 2px #0b141a8c, 0 6px 16px -8px #000c; }
+.sw-float,
+.sw-menu,
+.picker-list,
+.calendar-panel,
+.sw-calendar,
+.sw-surface.sw-command {
+  border: 1px solid var(--_sw-menu-border);
+  border-radius: 8px;
+  background: var(--_sw-menu-surface);
+  box-shadow: inset 0 1px 0 #ffe9bd24, inset 0 0 0 3px #0b141a99, 0 18px 44px -8px #000000d9;
+}
+.sw-float .sw-command { box-shadow: none; }
+.picker-list,
+.sw-menu { padding: 0.4rem; }
+.picker-option,
+.sw-menu [role="menuitem"],
+.sw-command [cmdk-item] {
+  min-height: 42px;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+/* The row under your hand catches the candle. */
+.picker-option[data-active],
+.sw-menu [data-highlighted],
+.sw-command [cmdk-item][aria-selected="true"] {
+  color: var(--_sw-menu-active-text);
+  border-color: #c08c4c59;
+  background: linear-gradient(90deg, #ffbe7033, transparent 70%), var(--_sw-menu-active);
+  box-shadow: inset 2px 0 #e6bf82;
+}
+/* Wax marks the choice. */
+.picker-option::before {
+  width: 11px;
+  height: 11px;
+  top: calc(50% - 5.5px);
+  left: 0.65rem;
+  transform: none;
+  border: 1px solid #8a9aa273;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+}
+.picker-option[data-active]::before { box-shadow: none; }
+.picker-option[aria-selected="true"]::before,
+.sw-command [cmdk-item] .sw-current {
+  border: 0;
+  border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%;
+  background:
+    radial-gradient(ellipse 22% 13% at 32% 20%, #ffe9e4, transparent),
+    radial-gradient(circle at 50% 52%, #74131a 0 36%, #b8323a 44%, #8d1a22 62%, #560d13);
+  box-shadow: 0 1px 2px #0009;
+}
+.sw-command [cmdk-item] .sw-current { width: 13px; height: 13px; flex: none; font-size: 0; }
+.sw-menu [role="menuitem"]::before { border: 0; background: #c08c4c; opacity: 0.55; }
+.sw-menu [data-highlighted]::before { background: #ffcf99; opacity: 1; box-shadow: none; }
+
+/* Calendar: brass around today, wax on the chosen day. */
+.sw-calendar .rdp-today:not(.rdp-outside, .rdp-selected) .rdp-day_button {
+  text-decoration: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #c99a58;
+}
+.calendar-day[aria-current="date"] { border-color: #c99a58; border-radius: 50%; }
+.calendar-day[aria-current="date"]::after { display: none; }
+.calendar-day { aspect-ratio: 1; width: min(100%, 42px); }
+.sw-calendar .rdp-selected:not(.rdp-range_start, .rdp-range_middle, .rdp-range_end) .rdp-day_button,
+.calendar-grid [aria-selected="true"] .calendar-day {
+  color: #fff1dc;
+  font-weight: 750;
+  border-color: transparent;
+  border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%;
+  background:
+    radial-gradient(ellipse 22% 9% at 32% 13%, #ffe9e4cc, transparent),
+    radial-gradient(circle at 50% 51%, #7e161d 0 54%, #4a0a10 58%, #b8323a 64%, transparent 72%),
+    radial-gradient(circle at 36% 28%, #c23b42, #8d1a22 54%, #560d13);
+  box-shadow: inset 0 -2px 3px #3c060b99, 0 2px 4px #0009;
+}
+
+/* Folds, notices and pins */
+.sw-collapsible {
+  border: 1px solid var(--_sw-menu-border);
+  border-radius: var(--_sw-radius);
+  background: linear-gradient(180deg, #1c2c36, #121e26);
+  box-shadow: inset 0 1px 0 #ffe9bd1f, 0 2px 4px -1px #0008;
+}
+.sw-collapsible[open] { background: linear-gradient(180deg, #223642, #121e26 60%); }
+.sw-badge { border-radius: 4px; box-shadow: inset 0 1px 0 #ffffff24, 0 1px 2px #0008; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-tab.sw-latched-toggle { transition: translate 120ms ease-out, box-shadow 160ms ease-out; }
+}
+@media (forced-colors: active) {
+  :is(.sw-tab-list .sw-tab[data-state="active"], .sw-page[aria-current="page"], .sw-latched-toggle[aria-pressed="true"]) { border: 2px solid Highlight; }
+}

@@ -108,7 +108,8 @@
 	display: grid;
 	place-items: center;
 	min-height: 15rem;
-	padding: clamp(1.15rem, 4vw, 2.5rem);
+	--preview-pad: clamp(1.15rem, 4vw, 2.5rem);
+	padding: var(--preview-pad);
 	border: 1px solid var(--docs-line);
 	box-shadow: inset 0 0 0 4px #131e25;
 	background: radial-gradient(at 50% 12%, #233541, #132029 75%);
