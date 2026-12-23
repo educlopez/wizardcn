@@ -90,6 +90,13 @@
 		0 6px #9f7043,
 		0 13px #582c19;
 }
+.book[data-shut] :is(.live, .pages) {
+	opacity: 0;
+	pointer-events: none;
+}
+.pages {
+	transition: opacity 500ms ease;
+}
 .live,
 .queue {
 	position: absolute;

@@ -13,9 +13,9 @@ export function UnfoldingMap() {
 		const outer = track.current, inner = pinned.current;
 		if (!outer || !inner) return () => undefined;
 		return scrub(outer, set, {
-			from: 0.72,
+			from: matchMedia("(min-width: 761px)").matches ? 0.3 : 0.72,
 			to: 0.12,
-			hold: () => (outer.offsetHeight - inner.offsetHeight) * 0.8,
+			hold: () => (outer.offsetHeight - inner.offsetHeight) * 0.82,
 		});
 	}, []);
 	return (
@@ -23,7 +23,7 @@ export function UnfoldingMap() {
 			<div className={s.pinned} ref={pinned}>
 				<CloisterMap bare opening={opening} />
 			</div>
-			<span className={s.unfolded} id="unfolded" />
+			<span className={s.unfolded} id="unfolded" tabIndex={-1} />
 		</div>
 	);
 }

@@ -1,6 +1,8 @@
-# WizardCN
+# Wizardcn
 
-A shadcn registry of React components made of wax, ink, brass and paper. Four signature pieces carry the idea (Sealed Letter, Owl Post, Ink Map and Potion Meter), and the everyday controls share the same materials.
+A shadcn registry of React components made of wax, ink, brass and paper. Four signature pieces carry the idea (Sealed Letter, Owl Post, Ink Map and Potion Meter), seven familiars act out what an agent is doing, and the everyday controls share the same six materials.
+
+Live at [wizardcn.educalvolopez.com](https://wizardcn.educalvolopez.com).
 
 ## Development
 
@@ -13,7 +15,7 @@ pnpm dev
 
 Open `http://localhost:3000`. The catalog is at `/spellwork/docs`; each component has its own page with a live preview, usage, source and install command. Both `pnpm dev` and `pnpm build` generate the static shadcn registry under `public/r/`. Run `pnpm registry:build` after editing a registry component if the dev server is already running.
 
-To add a component, declare it in `registry.json`, add its usage to `app/spellwork/docs/catalog.ts` and its preview to `app/spellwork/docs/preview.tsx`. Then run `node scripts/document-spellwork-catalog.mjs`. The home page index, sidebar, search and spellbook read that catalog. The old `/components` addresses redirect to it.
+To add a component, declare it in `registry.json`, add its usage to `app/spellwork/docs/catalog.ts` and its preview to `app/spellwork/docs/preview.tsx`. Then run `node scripts/document-spellwork-catalog.mjs`. The wand shop on the home page, the sidebar, search and spellbook read that catalog. The old `/components` addresses redirect to it.
 
 ## Spellwork
 
@@ -30,10 +32,10 @@ The Spellwork edition lives at `/spellwork/docs`. Use **Cmd+K** or **Ctrl+K** to
 
 ## Install a component
 
-Run this from a React + TypeScript shadcn project with CSS Modules. Replace the origin with the one running WizardCN:
+Run this from a React + TypeScript shadcn project with CSS Modules. Use `http://localhost:3000` instead to try a local copy:
 
 ```sh
-npx shadcn@latest add http://localhost:3000/r/potion-meter.json
+npx shadcn@latest add https://wizardcn.educalvolopez.com/r/potion-meter.json
 ```
 
 ```tsx
@@ -55,17 +57,13 @@ The signature pieces also install `tokens.css`, scoped to `--wz-*` variables, wi
 From a React + TypeScript project with a shadcn configuration and CSS Modules, run:
 
 ```sh
-npx shadcn@latest add http://localhost:3000/r/sealed-letter.json
+npx shadcn@latest add https://wizardcn.educalvolopez.com/r/sealed-letter.json
 ```
 
-Use the registry origin if it is hosted elsewhere. Or add its namespace to your `components.json`:
+Or register the short name once per project:
 
-```json
-{
-  "registries": {
-    "@wizardcn": "http://localhost:3000/r/{name}.json"
-  }
-}
+```sh
+npx shadcn@latest registry add "@wizardcn=https://wizardcn.educalvolopez.com/r/{name}.json"
 ```
 
 Then run `npx shadcn@latest add @wizardcn/sealed-letter`.
@@ -88,15 +86,23 @@ export function Invitation() {
 - `defaultOpen` is for initial visibility. Use `open` and `onOpenChange` for app-controlled visibility and to reseal it.
 - `openLabel` localizes the seal's accessible label. `sound` defaults to false; enable it only after the visitor opts in. Keyboard activation and reduced-motion preferences use a shortened presentation.
 - Pass `className` and standard div props to the root. Supported CSS custom properties are listed in the component stylesheet.
-- The registry installs four files under the consumer's configured components directory. SVG assets are inline and CSS is scoped; there are no extra runtime packages, downloads or changes to global styles.
+- The files land in `sealed-letter/` under your configured components directory. SVG assets are inline and CSS is scoped; there are no extra runtime packages, downloads or changes to global styles.
 
 ## Install Ink Map
 
 ```sh
-npx shadcn@latest add http://localhost:3000/r/ink-map.json
+npx shadcn@latest add https://wizardcn.educalvolopez.com/r/ink-map.json
 ```
 
-Provide real destination URLs and SVG routes; the same links are available in List view.
+Provide real destination URLs and SVG routes; the same links are available in List view. The sheet unfolds once, when it is first seen. Pass `opening` to drive it from your own source, such as scroll, and `bare` to leave out the title bar and the list.
+
+## Skills for coding agents
+
+```sh
+npx skills add wizardcn.educalvolopez.com
+```
+
+Run `npx skills update` to get later versions. The site lists the files of `.agents/skills/` at `/.well-known/agent-skills/index.json`, with a digest for each one. To publish another skill, add it to `app/spellwork/skills/names.ts`.
 
 ## Deploy and share
 

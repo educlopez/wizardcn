@@ -26,12 +26,12 @@ import {
 import "../spellwork-core/generated/spellwork.css";
 
 const colors = [
-	"#eab98a",
-	"#67b9e1",
-	"#80d7c4",
-	"#f187a9",
-	"#93c5fc",
-	"#edda8f",
+	"#dda25c", // brass
+	"#56b3de", // moonwater
+	"#7fbf9b", // verdigris
+	"#c9504f", // wax
+	"#ecd9ae", // parchment
+	"#8197a6", // slate
 ];
 type Point = Record<string, string | number | null>;
 type Series = { key: string; label: string; color?: string };
@@ -94,8 +94,8 @@ export function SpellworkChartSuite({
 		<Tooltip
 			cursor={{ stroke: "#dfb78a", strokeOpacity: 0.45, fill: "#95b5c61a" }}
 			contentStyle={{
-				background: "#1a2933",
-				border: "1px solid #6c828e",
+				background: "#101b22",
+				border: "1px solid #a9814d",
 				borderRadius: 6,
 				color: "#fff0dc",
 				fontSize: 12,
@@ -195,12 +195,21 @@ export function SpellworkChartSuite({
 							width={horizontal ? 65 : 36}
 						/>
 						{tooltip}
-						{keys.map((line) => (
+						<defs>
+							{keys.map((line, i) => (
+								<linearGradient key={line.key} id={id + "bar" + i} x1="0" y1="0" x2={horizontal ? "1" : "0"} y2={horizontal ? "0" : "1"}>
+									<stop offset="0" stopColor={line.color} stopOpacity={horizontal ? 0.55 : 1} />
+									<stop offset="1" stopColor={line.color} stopOpacity={horizontal ? 1 : 0.55} />
+								</linearGradient>
+							))}
+						</defs>
+						{keys.map((line, i) => (
 							<Bar
 								key={line.key}
 								name={line.label}
 								dataKey={line.key}
-								fill={line.color}
+								fill={`url(#${id}bar${i})`}
+								stroke={line.color}
 								stackId={stack}
 								radius={stack ? 0 : 3}
 								isAnimationActive={false}
@@ -265,7 +274,7 @@ export function SpellworkChartSuite({
 							dataKey={categoryKey}
 							tick={{ fill: "#cbd9e2", fontSize: 11 }}
 						/>
-						<PolarRadiusAxis tick={false} axisLine={false} />
+						<PolarRadiusAxis tick={false} axisLine={false} domain={[0, "dataMax"]} />
 						{tooltip}
 						{keys.map((line) => (
 							<Radar

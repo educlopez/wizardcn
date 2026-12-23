@@ -18,7 +18,7 @@ export async function generateMetadata({
 		robots: { index: false },
 		title:
 			(blocks.find((block) => block.id === slug)?.title ?? "Block") +
-			" · Spellwork Preview",
+			" · Wizardcn preview",
 	};
 }
 export default async function IsolatedBlock({

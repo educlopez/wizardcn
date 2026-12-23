@@ -3,13 +3,13 @@ import { catalog } from "../docs/catalog";
 import { LegacyEffectLink } from "./legacy-link";
 import s from "../spellwork.module.css";
 
-export const metadata = { title: "Effect components · Spellwork" };
+export const metadata = { title: "Effect components · Wizardcn" };
 
 export default function EffectsPage() {
 	return (
 		<main className={s.wideMain} id="spellwork-content" tabIndex={-1}>
 			<LegacyEffectLink />
-			<p className={s.kicker}>Spellwork / Components</p>
+			<p className={s.kicker}>Components</p>
 			<h1>Effect components</h1>
 			<p className={s.lead}>
 				Open a component to try its preview, read its source and copy its

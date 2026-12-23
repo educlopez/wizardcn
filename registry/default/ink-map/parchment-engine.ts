@@ -1,11 +1,11 @@
-/* A sheet of old paper, folded in eight, that opens flat on a dark desk. */
+/* A sheet of old paper, folded in eight, that opens flat flat. */
 
 const VERTEX = `#version 300 es
 precision highp float;
 layout(location=0) in vec2 aAt; // within one panel
 uniform vec2 uPanel, uFold;     // column and row; angle of the pleats and of the lower half
-uniform float uLift;            // 1 draws the shadow on the desk
-out vec2 vMap; out vec3 vWorld;
+uniform float uLift;            // above 0, draws the shadow at that spread
+out vec2 vMap; out vec3 vWorld; out vec2 vClip;
 void main() {
   float w = .4, side = mod(uPanel.x, 2.), across = side > .5 ? 1. - aAt.x : aAt.x;
   float x = ((uPanel.x + aAt.x) - 2.) * w * cos(uFold.x), z = -across * w * sin(uFold.x);
@@ -15,14 +15,15 @@ void main() {
   vMap = vec2((uPanel.x + aAt.x) / 4., (uPanel.y + aAt.y) / 2.);
   vWorld = vec3(x, y, z);
   float height = z + w * sin(uFold.x);
-  if (uLift > .5) { x += .012 + height * .22; y -= .016 + height * .30; z = -.5; }
-  float eye = 4., k = uLift > .5 ? 1. : eye / (eye - z);
+  if (uLift > 0.) { x += .010 + height * .20 * uLift; y -= .014 + height * .27 * uLift; z = -.5; }
+  float eye = 4., k = uLift > 0. ? 1. : eye / (eye - z);
   gl_Position = vec4(x * k / .8, y * k * 2., -z * .2, 1.);
+  vClip = gl_Position.xy;
 }`;
 
 const FRAGMENT = `#version 300 es
 precision highp float;
-in vec2 vMap; in vec3 vWorld; uniform float uLift; out vec4 o;
+in vec2 vMap; in vec3 vWorld; in vec2 vClip; uniform float uLift; out vec4 o;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 float cloud(vec2 p) { float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 7.1; a *= .5; } return v; }
@@ -31,7 +32,11 @@ void main() {
   vec2 p = vec2(vMap.x * 1.6, vMap.y), edge = min(vMap, 1. - vMap) * vec2(1.6, 1.);
   float rim = min(edge.x, edge.y), torn = rim - .004 - .007 * cloud(p * 26.) * noise(p * 5.), px = fwidth(rim) + 1e-5;
   float cover = smoothstep(-px, px, torn);
-  if (uLift > .5) { o = vec4(0., 0., 0., smoothstep(-.004, .034, rim) * .30); return; }
+  if (uLift > 0.) {
+    vec2 out2 = smoothstep(vec2(1.), vec2(.93), abs(vClip));
+    float a = smoothstep(-.004, .05, rim) * .062 * out2.x * out2.y;
+    o = vec4(vec3(.17, .085, .03) * a, a); return;
+  }
   if (cover < .01) discard;
   vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld))); if (n.z < 0.) n = -n;
   float e = .004, h = rumple(p);
@@ -108,7 +113,8 @@ function createRenderer() {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(fold, pleat, half);
-    for (const pass of [1, 0]) {
+    // Several faint copies at growing distance make a soft edge.
+    for (const pass of [0.35, 0.55, 0.75, 0.95, 1.15, 1.35, 1.55, 0]) {
       gl.uniform1f(lift, pass);
       if (pass) gl.disable(gl.DEPTH_TEST);
       else gl.enable(gl.DEPTH_TEST);

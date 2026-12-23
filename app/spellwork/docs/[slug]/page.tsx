@@ -2,6 +2,7 @@ import { Spellbook } from "../spellbook";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { notFound } from "next/navigation";
+import { addCommand } from "../../../install";
 import { siteOrigin } from "../../../site";
 import { catalog } from "../catalog";
 import { SpellworkCodeBlock } from "@/registry/default/spellwork-code-block/spellwork-code-block";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
 	const { slug } = await params;
 	const entry = catalog.find((c) => c.slug === slug);
 	return {
-		title: (entry?.title ?? "Components") + " · Spellwork",
+		title: (entry?.title ?? "Components") + " · Wizardcn",
 		description: entry?.description,
 	};
 }
@@ -40,7 +41,6 @@ export default async function SpellworkComponent({
 	const item = catalog[idx];
 	if (!item) notFound();
 	const [prev, next] = [catalog[idx - 1], catalog[idx + 1]];
-	const endpoint = siteOrigin + "/r/" + item.name + ".json";
 	const source = await readFile(join(process.cwd(), item.source), "utf8");
 	return (
 		<>
@@ -107,7 +107,7 @@ export default async function SpellworkComponent({
 											</p>
 											<SpellworkCodeBlock
 												layout="command"
-												code={`npx shadcn@latest add "${endpoint}"`}
+												code={addCommand(item.name, siteOrigin)}
 												label="install command"
 											/>
 											<a className={s.json} href={"/r/" + item.name + ".json"}>

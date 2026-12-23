@@ -1,9 +1,10 @@
 import { SpellworkCodeBlock } from "@/registry/default/spellwork-code-block/spellwork-code-block";
 import { SpellworkFluidHover } from "@/registry/default/spellwork-foundations/spellwork-fluid-hover";
 import { SpellworkScrollArea } from "@/registry/default/spellwork-scroll-area/spellwork-scroll-area";
+import { addCommand } from "../../../install";
 import { siteOrigin } from "../../../site";
 import s from "./system.module.css";
-export const metadata = { title: "Foundations · Spellwork" };
+export const metadata = { title: "Foundations · Wizardcn" };
 
 const references = [
 	["Surfaces and color", "surfaces"],
@@ -22,7 +23,6 @@ const materials = [
 ] as const;
 
 export default function SystemPage() {
-	const endpoint = siteOrigin + "/r/spellwork-foundations.json";
 	return (
 		<>
 			<p className={s.kicker}>Design system / 01</p>
@@ -42,7 +42,7 @@ export default function SystemPage() {
 				<h2 id="install-foundations">Installation</h2>
 				<SpellworkCodeBlock
 					label="install foundations"
-					code={`npx shadcn@latest add "${endpoint}"`}
+					code={addCommand("spellwork-foundations", siteOrigin)}
 				/>
 				<p>
 					Import the stylesheet once, then add <code>sw-foundation</code> to the

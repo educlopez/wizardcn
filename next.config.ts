@@ -9,6 +9,12 @@ const config: NextConfig = {
         destination: "/spellwork/docs/:slug",
         permanent: true,
       },
+      // Early studies, kept in the repository for reference only.
+      {
+        source: "/spellwork/:study(index|button|controls).html",
+        destination: "/",
+        permanent: true,
+      },
       {
         source: "/components/:path*",
         destination: "/spellwork/docs",

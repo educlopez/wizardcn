@@ -7,7 +7,7 @@ const tones = {
 	ink: ["#e6f3fa", "#68bfeb", "#ffcb91"],
 	wax: ["#fff2c0", "#ff986f", "#ffc583"],
 	feather: ["#e9f2f7", "#52b3e2", "#c3e2f3"],
-	prism: ["#fff1c0", "#ff9eb9", "#f9cf88"],
+	prism: ["#fff1c0", "#ffb27a", "#f9cf88"],
 	seal: ["#e6f4ff", "#54b1dd", "#ffca9b"],
 	rails: ["#d9fbff", "#77bfff", "#f9c089"],
 };

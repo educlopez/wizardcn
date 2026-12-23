@@ -192,6 +192,7 @@ export function InkMap({
   return (
     <nav
       aria-label={label}
+      data-bare={bare || undefined}
       className={className ? `${styles.root} ${className}` : styles.root}
     >
       <header className={styles.header} hidden={bare}>

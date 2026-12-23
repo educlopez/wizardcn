@@ -516,3 +516,19 @@
     --wz-ink-spread: 0;
   }
 }
+
+/* Bare: the sheet lies straight on the page, with nothing under it. */
+.root[data-bare] {
+  background: none;
+  border: 0;
+}
+.root[data-bare]
+  .scene:has(
+    > :is([data-sheet="waiting"], [data-sheet="folded"], [data-sheet="inking"], [data-sheet="soaking"], [data-sheet="open"])
+  ) {
+  background: none;
+  box-shadow: none;
+}
+.root[data-bare] .scene:has(> [data-sheet="waiting"])::after {
+  display: none;
+}
