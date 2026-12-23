@@ -1,4 +1,5 @@
 .stack {
+	container-type: inline-size;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	justify-items: center;
@@ -16,6 +17,8 @@
 	--sealed-letter-width: 23rem;
 	width: 100%;
 	min-height: 18rem;
+	/* The raised flap needs the space above the envelope. */
+	margin-top: 5rem;
 }
 .owl { width: 100%; }
 .message {
@@ -26,10 +29,10 @@
 }
 .message h3 { font: 600 1.35rem/1.2 var(--wz-font-engraved); }
 .shelf {
-	--potion-meter-size: clamp(6.5rem, 24cqi, 9.5rem);
+	--potion-meter-size: clamp(7.5rem, 38cqi, 15rem);
 	display: flex;
 	justify-content: center;
-	gap: clamp(1rem, 8cqi, 4.5rem);
+	gap: clamp(0.25rem, 3cqi, 2rem);
 }
 .pour { width: min(100%, 21rem); }
 .map { width: 100%; min-width: 0; }

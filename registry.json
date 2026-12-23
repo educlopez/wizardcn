@@ -47,6 +47,16 @@
           "target": "@components/wizardcn/owl-post/owl-courier.tsx"
         },
         {
+          "path": "registry/default/owl-post/owl-shader.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/owl-post/owl-shader.ts"
+        },
+        {
+          "path": "registry/default/owl-post/owl-engine.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/owl-post/owl-engine.ts"
+        },
+        {
           "path": "registry/default/owl-post/owl-post.module.css",
           "type": "registry:file",
           "target": "@components/wizardcn/owl-post/owl-post.module.css"
@@ -73,6 +83,16 @@
           "path": "registry/default/sealed-letter/letter-audio.ts",
           "type": "registry:component",
           "target": "@components/sealed-letter/letter-audio.ts"
+        },
+        {
+          "path": "registry/default/sealed-letter/letter-shader.ts",
+          "type": "registry:component",
+          "target": "@components/sealed-letter/letter-shader.ts"
+        },
+        {
+          "path": "registry/default/sealed-letter/letter-engine.ts",
+          "type": "registry:component",
+          "target": "@components/sealed-letter/letter-engine.ts"
         },
         {
           "path": "registry/default/sealed-letter/sealed-letter.module.css",
@@ -115,7 +135,7 @@
     {
       "name": "potion-meter",
       "title": "Potion Meter",
-      "description": "A flask that fills with your value and sloshes when it changes.",
+      "description": "A glass flask of simulated potion that fills with your value and sloshes when it changes.",
       "type": "registry:component",
       "registryDependencies": [
         "@wizardcn/tokens"
@@ -125,6 +145,16 @@
           "path": "registry/default/potion-meter/potion-meter.tsx",
           "type": "registry:component",
           "target": "@components/wizardcn/potion-meter/potion-meter.tsx"
+        },
+        {
+          "path": "registry/default/potion-meter/potion-shader.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/potion-meter/potion-shader.ts"
+        },
+        {
+          "path": "registry/default/potion-meter/potion-liquid.ts",
+          "type": "registry:component",
+          "target": "@components/wizardcn/potion-meter/potion-liquid.ts"
         },
         {
           "path": "registry/default/potion-meter/potion-meter.module.css",

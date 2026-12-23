@@ -14,20 +14,20 @@
   --mail-width: 15rem;
   --drop: 2.2rem;
   --journey: 2160ms;
-  padding: 9rem 1rem 1rem;
+  padding: 12rem 1rem 1rem;
   color: #38271c;
 }
 .landing[data-delivery-size="compact"] {
   --mail-width: 10.75rem;
   --drop: 1.55rem;
   --journey: 1680ms;
-  padding: 6.75rem 0.75rem 0.75rem;
+  padding: 9rem 0.75rem 0.75rem;
 }
 .landing[data-delivery-size="grand"] {
-  --mail-width: min(27rem, 82cqw);
+  --mail-width: min(25rem, 82cqw);
   --drop: 3.2rem;
   --journey: 2500ms;
-  padding: 13rem 1rem 4.4rem;
+  padding: 18rem 1rem 4.4rem;
 }
 .landing[data-delivery-size="grand"] .flight {
   width: 78%;
@@ -59,10 +59,46 @@
   pointer-events: none;
   width: 101%;
   left: -0.5%;
-  bottom: 100%;
+  /* The top edge of the envelope, however tall its message makes the root. */
+  bottom: calc(var(--mail-width) / 1.65);
   margin-bottom: -20%;
   visibility: hidden;
   transform-origin: 50% 70%;
+}
+/* Wider than the drawn owl: open wings need the room. */
+.owl {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--owl-width, 165%);
+  aspect-ratio: 3.7 / 2.4;
+  max-width: none;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+/* The shadow the owl throws on the letter it is holding. */
+.flight[data-owl="real"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 24%;
+  bottom: -14%;
+  width: 56%;
+  height: 30%;
+  background: radial-gradient(closest-side, #2a17086b, #2a170800);
+}
+.flight[data-owl="real"] .owl {
+  visibility: inherit;
+}
+.flight:not([data-owl="drawn"]) .bird {
+  visibility: hidden;
+}
+@media (scripting: enabled) {
+  .landing:has([data-owl="waiting"])
+    :is(.carrier, .flight, .mail, .wing, .talons),
+  .landing:has([data-owl="waiting"])::before {
+    animation-play-state: paused !important;
+  }
 }
 .bird {
   width: 100%;

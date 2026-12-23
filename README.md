@@ -42,9 +42,11 @@ import { PotionMeter } from "@/components/wizardcn/potion-meter/potion-meter";
 <PotionMeter label="Storage used" value={64} tone="moonwater" />;
 ```
 
-`PotionMeter` takes `value`, `max`, `format` and one of four tones: `moonwater`, `ember`, `verdant` or `amethyst`. It exposes a native meter role, and the potion moves only when the value does.
+`PotionMeter` takes `value`, `max`, `format` and one of four tones: `moonwater`, `ember`, `verdant` or `amethyst`. It exposes a native meter role. The potion is simulated in WebGL 2 with one shared context, moves when the value or the pointer moves it, and stops drawing once it settles. Reduced motion shows it still, and a drawn flask covers browsers without WebGL 2.
 
 `OwlPost` wraps Sealed Letter in a delivery. Mount it once per letter and change its `key` to send the owl again. Set `animateDelivery={false}` to show the letter already on the page.
+
+The letter and the owl are drawn in WebGL 2 and stop once they settle. The wax cracks where it is pressed. Keyboard use and reduced motion skip to the open letter, and drawn versions cover browsers without WebGL 2.
 
 The signature pieces also install `tokens.css`, scoped to `--wz-*` variables, with an offline Latin subset of [Cinzel Variable](https://fontsource.org/fonts/cinzel/about) and its SIL Open Font License. They do not change your shadcn theme. Set `data-wizardcn-theme="parchment"` for a light subtree.
 

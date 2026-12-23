@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ComponentPropsWithRef, CSSProperties } from "react";
 import "../tokens/tokens.css";
+import type { PotionLiquid } from "./potion-liquid";
 import styles from "./potion-meter.module.css";
 
 export type PotionTone = "moonwater" | "ember" | "verdant" | "amethyst";
@@ -19,7 +20,15 @@ export type PotionMeterProps = Omit<
   format?: (value: number, max: number) => string;
 };
 
-// The liquid surface travels between these two heights of the flask.
+/** Pigment in linear light: the dark body, then the veins that catch the light. */
+const PIGMENTS = {
+  moonwater: { deep: [0.004, 0.065, 0.26], light: [0.1, 0.52, 1] },
+  ember: { deep: [0.3, 0.045, 0.008], light: [1, 0.36, 0.045] },
+  verdant: { deep: [0.01, 0.13, 0.05], light: [0.24, 0.85, 0.16] },
+  amethyst: { deep: [0.1, 0.025, 0.25], light: [0.55, 0.22, 1] },
+} as const;
+
+// Without WebGL 2 the drawn flask below stays. Its surface travels between these two heights of the flask.
 const EMPTY = 149;
 const FULL = 47;
 const FLASK =
@@ -44,6 +53,11 @@ export function PotionMeter({
   );
   const reading = format(current, limit);
   const [stirred, setStirred] = useState(false);
+  const [real, setReal] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const liquid = useRef<PotionLiquid | null>(null);
+  const fraction = current / limit;
+  const latest = useRef(fraction);
   const previous = useRef(current);
 
   // The potion only moves when the value does, then it settles.
@@ -55,13 +69,36 @@ export function PotionMeter({
     return () => clearTimeout(timer);
   }, [current]);
 
-  const surface = EMPTY - (EMPTY - FULL) * (current / limit);
+  useEffect(() => {
+    latest.current = fraction;
+    liquid.current?.pour(fraction);
+  }, [fraction]);
+
+  useEffect(() => {
+    let mounted = true;
+    void import("./potion-liquid").then(({ mountPotion }) => {
+      if (!mounted || !canvas.current) return;
+      liquid.current = mountPotion(canvas.current, {
+        ...PIGMENTS[tone],
+        fraction: latest.current,
+        onReady: () => setReal(true),
+      });
+    });
+    return () => {
+      mounted = false;
+      liquid.current?.dispose();
+      liquid.current = null;
+    };
+  }, [tone]);
+
+  const surface = EMPTY - (EMPTY - FULL) * fraction;
 
   return (
     <div
       {...props}
       className={className ? `${styles.root} ${className}` : styles.root}
       data-tone={tone}
+      data-real={real || undefined}
       data-stirred={stirred || undefined}
       data-empty={current === 0 || undefined}
       role="meter"
@@ -71,7 +108,9 @@ export function PotionMeter({
       aria-valuenow={current}
       aria-valuetext={reading}
     >
-      <svg viewBox="0 0 120 164" className={styles.flask} aria-hidden="true">
+      <span className={styles.vessel} aria-hidden="true">
+      <canvas ref={canvas} className={styles.canvas} />
+      <svg viewBox="-15 -12 150 195" className={styles.flask}>
         <defs>
           <clipPath id={`${id}-glass`}>
             <path d={FLASK} />
@@ -107,9 +146,9 @@ export function PotionMeter({
           d="M25 91Q29 76 42 69M22 104Q22 100 23 97M54 20V49"
         />
         <path className={styles.collar} d="M46 48Q60 53 74 48V54Q60 59 46 54Z" />
-        <path className={styles.lip} d="M43 9H77V16H43Z" />
-        <path className={styles.cork} d="M50 0H70L68 9H52Z" />
+        <path className={styles.wax} d="M42 3Q42 0 45 0H75Q78 0 78 3V19Q75 24 72 18Q68 13 64 18T56 17Q51 13 48 20Q44 26 42 20Z" />
       </svg>
+      </span>
       <span className={styles.text}>
         <span id={`${id}-label`} className={styles.label}>
           {label}
