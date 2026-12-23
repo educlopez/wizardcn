@@ -28,6 +28,7 @@
 	color: #ffdfb4;
 }
 .header {
+	transition: background-color 400ms ease, border-color 400ms ease;
 	position: sticky;
 	top: 0;
 	z-index: 22;
@@ -75,10 +76,13 @@
 	.bar > button { justify-self: end; }
 }
 .brand {
+	--emblem: 66;
 	display: inline-grid;
 	align-items: center;
 	justify-self: start;
-	min-height: 44px;
+	/* Kept while the emblem is out on the home page, so nothing below moves. */
+	height: var(--wizardcn-header-emblem-height);
+	aspect-ratio: 1201 / 701;
 }
 .brand img {
 	display: block;
@@ -142,6 +146,7 @@
 }
 @media (max-width: 720px) {
 	.shell { --wizardcn-header-emblem-height: 56px; }
+	.brand { --emblem: 56; }
 	.bar {
 		grid-template-columns: 1fr auto;
 		gap: 0.12rem 0.45rem;
@@ -192,3 +197,15 @@
 }
 .lost h1 { font: 500 clamp(2.2rem, 5vw, 4rem) / 1.08 var(--wz-font-engraved); text-wrap: balance; }
 .lost p { max-width: 30rem; color: var(--docs-muted); margin-bottom: 0.6rem; }
+
+/* Home: the emblem is out of its corner, so the header lets the sky through. */
+:global(:is([data-emblem="flying"], [data-emblem="resting"])) .header {
+	background: transparent;
+	border-color: transparent;
+	backdrop-filter: none;
+}
+.bar nav, .bar > :last-child { transition: opacity 700ms ease 300ms; }
+:global([data-opening]) .bar nav, :global([data-opening]) .bar > :last-child { opacity: 0; transition: none; }
+:global([data-emblem="resting"]) .brand img,
+:global([data-opening]:not([data-playing])) .brand img { visibility: hidden; }
+:global(:is([data-emblem="flying"], [data-emblem="resting"]):not([data-opening])) .bar nav { opacity: var(--menu, 1); }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/registry/default/tokens/tokens.css";
+import { openingScript } from "./spellwork/home/opening-script";
 import { site, siteOrigin } from "./site";
 import "./globals.css";
 
@@ -46,7 +47,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: openingScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

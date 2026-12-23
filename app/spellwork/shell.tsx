@@ -23,11 +23,12 @@ export default function SpellworkShell({ children }: { children: ReactNode }) {
 				<a className={s.skip} href="#spellwork-content">
 					Skip to content
 				</a>
-				<header className={s.header}>
+				<header className={s.header} data-site-header="">
 					<div className={s.bar}>
 						<Link
 							href="/"
 							className={s.brand}
+							data-brand=""
 							aria-label="Wizardcn home"
 						>
 							<img src="/spellwork/art/wizardcn-emblem.webp" width="1201" height="701" alt="" />

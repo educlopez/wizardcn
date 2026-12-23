@@ -1,0 +1,2 @@
+/** Runs before the first paint. The opening plays once per visit, from the top of the page. */
+export const openingScript = `(function(d,s){try{var r=d.documentElement;if(location.pathname!=="/"||location.hash||scrollY>40)return;r.dataset.emblem="resting";if(matchMedia("(prefers-reduced-motion: reduce)").matches||s.getItem("wizardcn-opening"))return;r.dataset.emblem="flying";r.dataset.opening="";setTimeout(function(){if(!r.dataset.playing)delete r.dataset.opening},5000)}catch(e){}})(document,sessionStorage)`;
