@@ -50,7 +50,9 @@
 	width: 100%;
 	max-width: 74rem;
 	/* The owl crosses the space beside the heading before it lets go. */
-	margin-top: -7.6rem;
+	margin-top: -11.2rem;
+	--sealed-letter-open-shift: 1.5rem;
+	--sealed-letter-min-height: 15.5rem;
 	pointer-events: none;
 }
 .post button, .post a { pointer-events: auto; }
@@ -166,7 +168,7 @@
 @media (max-width: 760px) {
 	.heading { grid-template-columns: minmax(0, 1fr); }
 	.hero { min-height: 0; }
-	.post { margin-top: -8.5rem; }
+	.post { margin-top: -17.2rem; --sealed-letter-min-height: 19.25rem; --sealed-letter-open-shift: 0px; }
 	.volume { width: 100%; height: 38rem; }
 	.bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
 	.potions { grid-row: auto; border-inline-end: 0; border-bottom: 1px solid #7e94a04d; }

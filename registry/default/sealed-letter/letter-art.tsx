@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import styles from "./sealed-letter.module.css";
 
 export function SealMark({ id }: { id: string }) {
@@ -11,12 +11,19 @@ export function SealMark({ id }: { id: string }) {
 
 export function LetterArt({
   id,
+  back,
+  front,
   children,
 }: {
   id: string;
+  back: Ref<HTMLCanvasElement>;
+  front: Ref<HTMLCanvasElement>;
   children: ReactNode;
 }) {
+  // The drawn letter below stays when WebGL 2 is missing. Otherwise the two
+  // canvases replace it, one on each side of the message.
   return (
+    <>
     <div className={styles.art}>
       <svg
         width="0"
@@ -267,7 +274,12 @@ export function LetterArt({
           <path d="m44 38 5-3-1 6zm11 15 6 3-7 3zm-13 23 6 1-2 5zm22-49 4-2 1 4z" />
         </svg>
       </div>
+      <canvas ref={back} className={styles.canvas} aria-hidden="true" />
+    </div>
+    <div className={`${styles.art} ${styles.cover}`}>
+      <canvas ref={front} className={styles.canvas} aria-hidden="true" />
       {children}
     </div>
+    </>
   );
 }

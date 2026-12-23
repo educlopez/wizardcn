@@ -1,7 +1,9 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import styles from "./owl-post.module.css";
 
-// Original cut-paper barn owl. Both wings beat around the shoulder, while
-// the envelope remains under the talons until the courier reaches the page.
+// The drawn owl flies when WebGL 2 is missing.
 function Wing() {
   return (
     <g stroke="#573e32" strokeWidth=".9" strokeLinejoin="round">
@@ -21,8 +23,41 @@ function Wing() {
   );
 }
 export function OwlCourier() {
+  const flight = useRef<HTMLSpanElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [owl, setOwl] = useState<"waiting" | "drawn" | "real">("waiting");
+
+  useEffect(() => {
+    let mounted = true;
+    let stop: (() => void) | null = null;
+    // The journey holds until the owl is ready, but never for long.
+    const patience = setTimeout(() => {
+      mounted = false;
+      setOwl("drawn");
+    }, 1200);
+    void import("./owl-engine")
+      .then(({ mountOwl }) => {
+        if (!mounted || !canvas.current || !flight.current) return;
+        stop = mountOwl(canvas.current, flight.current);
+        clearTimeout(patience);
+        setOwl(stop ? "real" : "drawn");
+      })
+      .catch(() => undefined);
+    return () => {
+      mounted = false;
+      clearTimeout(patience);
+      stop?.();
+    };
+  }, []);
+
   return (
-    <span aria-hidden="true" className={styles.flight}>
+    <span
+      ref={flight}
+      aria-hidden="true"
+      className={styles.flight}
+      data-owl={owl}
+    >
+      <canvas ref={canvas} className={styles.owl} />
       <svg viewBox="0 0 152 98" fill="none" className={styles.bird}>
         <g className={styles.wing}>
           <Wing />

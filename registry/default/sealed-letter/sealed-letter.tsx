@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ComponentPropsWithoutRef, MouseEvent } from "react";
 import { LetterArt, SealMark } from "./letter-art";
 import { createLetterAudio } from "./letter-audio";
+import type { LetterEngine } from "./letter-engine";
 import styles from "./sealed-letter.module.css";
 
 export type SealedLetterProps = Omit<
@@ -38,6 +39,12 @@ export function SealedLetter({
   const focusWithinPanel = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const back = useRef<HTMLCanvasElement>(null);
+  const front = useRef<HTMLCanvasElement>(null);
+  const engine = useRef<LetterEngine | null>(null);
+  const press = useRef<readonly [number, number] | null>(null);
+  const latest = useRef(visible);
+  const [real, setReal] = useState(false);
   const audio = useRef<ReturnType<typeof createLetterAudio>>(null);
 
   useEffect(() => {
@@ -46,6 +53,35 @@ export function SealedLetter({
       audio.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    void import("./letter-engine").then(({ mountLetter }) => {
+      if (!mounted || !back.current || !front.current) return;
+      engine.current = mountLetter(back.current, front.current, {
+        open: latest.current,
+        onReady: () => setReal(true),
+      });
+    });
+    return () => {
+      mounted = false;
+      engine.current?.dispose();
+      engine.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    latest.current = visible;
+    if (visible && panel.current && back.current?.parentElement) {
+      // A long message starts small enough to fit inside its envelope.
+      const room = back.current.parentElement.offsetHeight * 0.82;
+      const fit = Math.min(0.93, room / panel.current.offsetHeight);
+      panel.current.style.setProperty("--fit", fit.toFixed(3));
+    }
+    if (visible) engine.current?.open(press.current);
+    else engine.current?.close();
+    press.current = null;
+  }, [visible]);
 
   useEffect(() => {
     if (!sound || !visible) audio.current?.stop();
@@ -73,6 +109,14 @@ export function SealedLetter({
   function openLetter(event: MouseEvent<HTMLButtonElement>) {
     pending.current = true;
     setGesture(event.detail === 0 ? "keyboard" : "pointer");
+    if (event.detail !== 0) {
+      // The wax cracks from the point that was pressed.
+      const box = event.currentTarget.getBoundingClientRect();
+      const x = ((event.clientX - box.left) / box.width) * 2 - 1;
+      const y = 1 - ((event.clientY - box.top) / box.height) * 2;
+      const far = Math.max(1, Math.hypot(x, y) / 0.7);
+      press.current = [x / far, y / far];
+    }
     if (sound) {
       try {
         audio.current ??= createLetterAudio();
@@ -90,9 +134,10 @@ export function SealedLetter({
       {...rootProps}
       className={className ? `${styles.root} ${className}` : styles.root}
       data-state={visible ? "open" : "sealed"}
+      data-real={real || undefined}
       data-gesture={gesture ?? undefined}
     >
-      <LetterArt id={id}>
+      <LetterArt id={id} back={back} front={front}>
         <button
           ref={trigger}
           type="button"

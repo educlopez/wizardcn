@@ -10,3 +10,4 @@
 
 /registry/default/spellwork-core/generated/*.js
 /registry/default/spellwork-core/generated/*.css
+.vercel

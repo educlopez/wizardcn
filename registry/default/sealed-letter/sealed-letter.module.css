@@ -6,6 +6,8 @@
   justify-items: center;
   align-items: center;
   min-inline-size: 0;
+  /* Reserve room when the message is taller than the envelope. */
+  min-block-size: var(--sealed-letter-min-height, 0);
   padding: var(--sealed-letter-padding, clamp(0.875rem, 5%, 2.5rem));
 }
 
@@ -19,6 +21,29 @@
   transform: rotate(-6deg);
   perspective: 1100px;
   pointer-events: none;
+}
+
+/* Same frame as .art, above the letter while it leaves the envelope. */
+.cover {
+  z-index: 3;
+}
+/* Leaves room for the raised flap and for falling wax. */
+.canvas {
+  position: absolute;
+  left: -13.636%;
+  top: -70%;
+  width: 127.273%;
+  height: 215%;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.root[data-real] .canvas {
+  opacity: 1;
+}
+.root[data-real] :is(.sheet, .waxBits, .trigger svg) {
+  visibility: hidden;
 }
 
 .definitions {
@@ -101,15 +126,31 @@
 
 .message {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   grid-area: 1 / 1;
-  width: min(92%, var(--sealed-letter-message-width, 25rem));
+  width: min(
+    88%,
+    var(
+      --sealed-letter-message-width,
+      calc(var(--sealed-letter-width, 29rem) * 0.88)
+    )
+  );
   margin-block-end: clamp(0.75rem, 9%, 2.75rem);
   padding: var(--sealed-letter-message-padding, clamp(0.875rem, 5%, 1.625rem));
   border: 1px solid var(--sealed-letter-border, #9e805b);
   background: var(
     --sealed-letter-paper,
-    radial-gradient(ellipse at 38% 16%, #fcf0d8, #ecdbb5 85%)
+    linear-gradient(
+        #0000 33.1%,
+        #7a532b26 33.4%,
+        #fff6 33.7%,
+        #0000 35.5%,
+        #0000 66.2%,
+        #7a532b26 66.5%,
+        #fff6 66.8%,
+        #0000 68.6%
+      ),
+      radial-gradient(ellipse at 34% 12%, #fdf3dd, #efdfba 62%, #dfc899)
   );
   color: var(--sealed-letter-ink, #38261f);
   box-shadow: 0 7px 26px #170d0b40;
@@ -137,7 +178,13 @@
   transform: rotateX(118deg);
 }
 .root[data-state="open"] .art {
-  transform: rotate(-4deg);
+  transform: translateY(var(--sealed-letter-open-shift, 0)) rotate(-4deg);
+}
+.root[data-real] .message {
+  align-self: end;
+  transform-origin: 50% 100%;
+  margin-block-start: var(--sealed-letter-open-shift, 0);
+  margin-block-end: calc(clamp(0.75rem, 9%, 2.75rem) - var(--sealed-letter-open-shift, 0px));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -168,12 +215,40 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* Out of the pocket behind the front paper, then down in front of it. */
+  .root[data-real][data-state="open"][data-gesture="pointer"] .message {
+    animation: draw-letter 1080ms 560ms both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trigger {
     transition: none;
   }
   .trigger:active {
     scale: none;
+  }
+}
+
+@keyframes draw-letter {
+  0% {
+    z-index: 2;
+    transform: translateY(calc(4% - var(--sealed-letter-open-shift, 0px)))
+      rotate(-5deg) scale(var(--fit, 0.93));
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1);
+  }
+  56% {
+    z-index: 2;
+    transform: translateY(-74%) rotate(-3deg) scale(0.97);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  57% {
+    z-index: 4;
+  }
+  100% {
+    z-index: 4;
+    transform: none;
   }
 }
 
@@ -186,7 +261,7 @@
     transform: rotate(-5deg) translateY(2%);
   }
   100% {
-    transform: rotate(-4deg);
+    transform: translateY(var(--sealed-letter-open-shift, 0)) rotate(-4deg);
   }
 }
 

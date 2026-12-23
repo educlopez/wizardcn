@@ -3,8 +3,8 @@
   --potion-light: #a5dcf7;
   display: inline-grid;
   justify-items: center;
-  gap: var(--wz-space-2);
-  inline-size: var(--potion-meter-size, 9rem);
+  gap: var(--wz-space-1);
+  inline-size: var(--potion-meter-size, 11rem);
   color: var(--potion-meter-text, var(--wz-text));
   font-family: var(--wz-font-body);
 }
@@ -21,10 +21,30 @@
   --potion-light: #d8bcff;
 }
 
-.flask {
+.vessel {
+  position: relative;
   display: block;
   inline-size: 100%;
-  overflow: visible;
+  aspect-ratio: 10 / 13;
+}
+.canvas,
+.flask {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  transition: opacity 260ms ease;
+}
+.canvas {
+  opacity: 0;
+}
+.root[data-real] .canvas {
+  opacity: 1;
+}
+.root[data-real] .flask {
+  opacity: 0;
+  pointer-events: none;
 }
 .shadow {
   fill: #0006;
@@ -45,16 +65,13 @@
   stroke-linecap: round;
   opacity: 0.55;
 }
-.collar,
-.lip {
+.collar {
   fill: #c19a5b;
   stroke: #5e4424;
   stroke-width: 0.8;
 }
-.cork {
-  fill: #a87b4e;
-  stroke: #5b3e23;
-  stroke-width: 0.8;
+.wax {
+  fill: #722e2d;
 }
 
 .level {
