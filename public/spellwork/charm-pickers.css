@@ -136,7 +136,7 @@
 }
 .calendar-panel {
   background: radial-gradient(ellipse at 50% 4%, #1c3341, #11212a 70%);
-  border: 1px solid #d5a28f;
+  border: 1px solid #d5b88f;
   color: var(--_sw-control-text);
   box-shadow:
     inset 0 0 0 3px #13232c,
@@ -154,7 +154,7 @@
 .calendar-panel h2 {
   font:
     normal clamp(1.3rem, 4vw, 1.75rem)/1.1 var(--sw-font-display, Georgia, serif);
-  color: #fbd9bb;
+  color: #f5dfc1;
   padding-bottom: 0.85rem;
   border-bottom: 1px solid #6c818d;
 }
@@ -182,7 +182,7 @@
     0.67rem/1.3 ui-monospace,
     Menlo,
     monospace;
-  color: #ecd0c9;
+  color: #ecddc9;
   padding: 0.35rem 0;
   text-transform: uppercase;
 }
@@ -276,7 +276,7 @@
 .calendar-utility {
   padding: 0.3rem 0.6rem;
   font-size: 0.84rem !important;
-  color: #ffddbe !important;
+  color: #f6e2c7 !important;
 }
 .calendar-close {
   margin-inline-start: auto;
@@ -323,7 +323,7 @@
   }
   @keyframes day-spark {
     from {
-      box-shadow: inset 0 0 12px #f6bf94ad;
+      box-shadow: inset 0 0 12px #efcc9bad;
     }
   }
 }

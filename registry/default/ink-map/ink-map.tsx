@@ -1,7 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import "../tokens/tokens.css";
 import "./scribe.css";
-import { Parchment } from "./parchment";
+import { Parchment, type ParchmentOpening } from "./parchment";
 import styles from "./ink-map.module.css";
 
 export type InkMapDestination = {
@@ -30,6 +30,10 @@ export type InkMapProps = {
     hint: string;
     pause: string;
   }>;
+  /** Leaves out the title bar and the list view. */
+  bare?: boolean;
+  /** Unfolds the sheet from your own source, such as scroll, instead of once on sight. */
+  opening?: ParchmentOpening;
   className?: string;
 };
 
@@ -170,6 +174,8 @@ export function InkMap({
   defaultView = "map",
   label = "Ink map",
   labels,
+  bare = false,
+  opening,
   className,
 }: InkMapProps) {
   const id = useId();
@@ -188,7 +194,7 @@ export function InkMap({
       aria-label={label}
       className={className ? `${styles.root} ${className}` : styles.root}
     >
-      <header className={styles.header}>
+      <header className={styles.header} hidden={bare}>
         <span className={styles.title}>{label}</span>
         <fieldset className={styles.views}>
           <legend className={styles.visuallyHidden}>{text.view}</legend>
@@ -211,14 +217,18 @@ export function InkMap({
       </header>
       <div className={styles.map}>
         {walkers.length > 0 && (
-          <label className={styles.pause}>
-            <input type="checkbox" /> {text.pause}
+          <label className={styles.pause} title={text.pause}>
+            <input type="checkbox" aria-label={text.pause} />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 6v12M15.5 6v12" />
+              <path d="M8.5 5.5v13l10-6.5Z" />
+            </svg>
           </label>
         )}
         <p className={styles.hint}>{text.hint}</p>
         <div className={styles.viewport}>
           <div className={styles.scene}>
-            <Parchment />
+            <Parchment opening={opening} />
             <svg
               className={styles.artwork}
               viewBox="0 0 800 500"

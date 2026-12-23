@@ -9,7 +9,8 @@
 .landing {
   position: relative;
   isolation: isolate;
-  overflow: clip;
+  /* Raised wings may pass the top. The sides are where the owl comes and goes. */
+  overflow-x: clip;
   container-type: inline-size;
   --mail-width: 15rem;
   --drop: 2.2rem;
@@ -26,7 +27,7 @@
 .landing[data-delivery-size="grand"] {
   --mail-width: min(25rem, 82cqw);
   --drop: 3.2rem;
-  --journey: 2500ms;
+  --journey: 3100ms;
   padding: 18rem 1rem 4.4rem;
 }
 .landing[data-delivery-size="grand"] .flight {
@@ -169,22 +170,18 @@
   63% {
     visibility: visible;
     transform: none;
-    opacity: 1;
   }
   72% {
     transform: translate(6%, -9%) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.42, 0.1, 0.75, 0.8);
   }
-  90% {
-    opacity: 1;
-  }
-  99% {
+  99.9% {
     visibility: visible;
-    opacity: 0;
-    transform: translate(calc(55cqw + 60%), -34%) rotate(9deg) scale(0.76);
+    transform: translate(calc(50cqw + 80%), -46%) rotate(9deg) scale(0.8);
   }
   100% {
     visibility: hidden;
-    opacity: 0;
+    transform: translate(calc(50cqw + 80%), -46%) rotate(9deg) scale(0.8);
   }
 }
 @keyframes wingbeat {

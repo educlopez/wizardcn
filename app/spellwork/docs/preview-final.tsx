@@ -218,12 +218,14 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 			break;
 		case "combobox":
 			demo = (
+				<div className={s.specimen}>
 				<SpellworkCombobox
 					label="Choose a cabinet"
 					options={directory}
 					value={shelf}
 					onValueChange={setShelf}
 				/>
+				</div>
 			);
 			break;
 		case "command":

@@ -46,7 +46,7 @@ type Turn = {
 	goal?: number;
 	frame: number;
 };
-export default function BookReader({ initial }: { initial: number }) {
+export default function BookReader({ initial, held = false }: { initial: number; held?: boolean }) {
 	const [index, setIndex] = useState(initial);
 	const [target, setTarget] = useState<number | null>(null);
 	const [fallback, setFallback] = useState(false);
@@ -71,7 +71,6 @@ export default function BookReader({ initial }: { initial: number }) {
 	}
 	useLayoutEffect(() => {
 		const node = root.current!;
-		let alive = true;
 		function setup() {
 			reset();
 			setTarget(null);
@@ -101,15 +100,7 @@ export default function BookReader({ initial }: { initial: number }) {
 			}
 		});
 		observer.observe(node);
-		if (!quiet())
-			document.fonts.ready.then(() => {
-				if (alive && live.current && !turn.current && !opened.current) {
-					opened.current = true;
-					stopInk.current = writeDiary(live.current, 0);
-				}
-			});
 		return () => {
-			alive = false;
 			stopInk.current?.();
 			reset();
 			observer.disconnect();
@@ -117,6 +108,17 @@ export default function BookReader({ initial }: { initial: number }) {
 			engine.current = null;
 		};
 	}, [index, initial]);
+	// The first page writes itself once the book is open to be read.
+	useEffect(() => {
+		if (held || opened.current || quiet()) return;
+		let alive = true;
+		document.fonts.ready.then(() => {
+			if (!alive || !live.current || turn.current) return;
+			opened.current = true;
+			stopInk.current = writeDiary(live.current, 0);
+		});
+		return () => { alive = false; };
+	}, [held]);
 	function begin(dir: number) {
 		if (turn.current || !catalog[index + dir]) return;
 		stopInk.current?.();

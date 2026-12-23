@@ -396,7 +396,7 @@
     {
       "name": "spellwork-slider",
       "title": "Spellwork Slider",
-      "description": "A crystal that follows the value and radiates light as it moves.",
+      "description": "A brass knob on a glass tube that fills as the value rises.",
       "type": "registry:component",
       "registryDependencies": [
         "@wizardcn/spellwork-core"
@@ -1670,11 +1670,8 @@
     {
       "name": "spellwork-familiar",
       "title": "Agent Familiar",
-      "description": "Seven bundled Open Bot Avatar silhouettes with live states and a static fallback.",
+      "description": "Seven small animals with fur, feathers and scales that watch the pointer and act out agent states.",
       "type": "registry:ui",
-      "dependencies": [
-        "open-bot-avatar@0.5.2"
-      ],
       "registryDependencies": [
         "@wizardcn/spellwork-fx-core"
       ],
@@ -1695,9 +1692,14 @@
           "target": "@components/wizardcn/spellwork-familiar/familiar-art.ts"
         },
         {
-          "path": "registry/default/spellwork-familiar/familiar-finish.ts",
+          "path": "registry/default/spellwork-familiar/familiar-engine.ts",
           "type": "registry:file",
-          "target": "@components/wizardcn/spellwork-familiar/familiar-finish.ts"
+          "target": "@components/wizardcn/spellwork-familiar/familiar-engine.ts"
+        },
+        {
+          "path": "registry/default/spellwork-familiar/familiar-shader.ts",
+          "type": "registry:file",
+          "target": "@components/wizardcn/spellwork-familiar/familiar-shader.ts"
         },
         {
           "path": "registry/default/spellwork-familiar/familiar-definitions.json",

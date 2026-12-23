@@ -1,17 +1,19 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import {
-	validateAvatar,
-	type AvatarDefinition,
-	type AvatarMood,
-	type AvatarState,
-} from "open-bot-avatar";
-import type { AvatarOptions, MountedAvatar } from "open-bot-avatar/dom";
 import { useSpellworkMotion } from "../spellwork-fx-core/motion";
 import definitions from "./familiar-definitions.json";
 import { familiarArt } from "./familiar-art";
-import { withFamiliarArt } from "./familiar-finish";
+import type { LivingFamiliar } from "./familiar-engine";
 import "./familiar.css";
+
+export type FamiliarState =
+	| "idle"
+	| "thinking"
+	| "working"
+	| "waiting"
+	| "blocked"
+	| "done";
+export type FamiliarMood = "neutral" | "happy";
 
 export const familiarKinds = [
 	"owl",
@@ -33,47 +35,12 @@ export const familiarColors: Record<FamiliarKind, string> = {
 	lion: "#d88451",
 	badger: "#e5b960",
 };
-const validated = Object.fromEntries(
-	familiarKinds.map((kind) => {
-		const result = validateAvatar(definitions[kind]);
-		if (!result.ok)
-			throw new Error(
-				"Invalid familiar: " + kind + " " + result.errors.join(", "),
-			);
-		return [kind, result.value];
-	}),
-) as Record<FamiliarKind, AvatarDefinition>;
-
-function addFaceDetails(view: Element, kind: FamiliarKind) {
-	const svgNS = "http://www.w3.org/2000/svg";
-	const svg = document.createElementNS(svgNS, "svg");
-	svg.setAttribute("class", "sw-familiar-face");
-	svg.setAttribute("viewBox", "0 0 100 100");
-	svg.setAttribute("aria-hidden", "true");
-	for (const [fill, d] of familiarArt[kind]) {
-		const path = document.createElementNS(svgNS, "path");
-		path.setAttribute("fill", fill);
-		path.setAttribute("d", d);
-		svg.append(path);
-	}
-	view.insertBefore(svg, view.querySelector("[data-eye]"));
-}
-
-async function getMaterial(
-	material: FamiliarMaterial,
-): Promise<AvatarOptions["material"]> {
-	if (material === "fluffy")
-		return (await import("open-bot-avatar/materials/fluffy")).fluffy;
-	if (material === "glass")
-		return (await import("open-bot-avatar/materials/glass")).glass;
-	return "flat";
-}
 export function SpellworkFamiliar({
 	kind,
 	size = 88,
 	state = "idle",
 	mood = "neutral",
-	material = "flat",
+	material = "fluffy",
 	live = true,
 	followPointer = true,
 	label,
@@ -82,8 +49,8 @@ export function SpellworkFamiliar({
 }: {
 	kind: FamiliarKind;
 	size?: number;
-	state?: AvatarState;
-	mood?: AvatarMood;
+	state?: FamiliarState;
+	mood?: FamiliarMood;
 	material?: FamiliarMaterial;
 	live?: boolean;
 	followPointer?: boolean;
@@ -92,11 +59,12 @@ export function SpellworkFamiliar({
 	style?: CSSProperties;
 }) {
 	const frame = useRef<HTMLSpanElement>(null),
-		stage = useRef<HTMLSpanElement>(null),
-		mounted = useRef<MountedAvatar | null>(null);
+		stage = useRef<HTMLCanvasElement>(null),
+		mounted = useRef<LivingFamiliar | null>(null);
 	const [visible, setVisible] = useState(false);
+	const [alive, setAlive] = useState(false);
 	const mayMove = useSpellworkMotion();
-	const definition = validated[kind],
+	const definition = definitions[kind],
 		color = familiarColors[kind];
 	const latest = useRef({ state, mood, followPointer });
 	useEffect(() => {
@@ -117,52 +85,30 @@ export function SpellworkFamiliar({
 		return () => io.disconnect();
 	}, [live]);
 	useEffect(() => {
-		const outer = frame.current,
-			host = stage.current;
-		if (!outer || !host || !live || !visible || !mayMove) return;
-		let alive = true;
-		// The SVG scene lets the face travel with the original body transforms.
-		const paint = new MutationObserver(() => {
-			const view = host.querySelector("[data-view]");
-			if (view && !view.querySelector(".sw-familiar-face")) {
-				addFaceDetails(view, kind);
-			}
-			outer.toggleAttribute(
-				"data-animated",
-				Boolean(view || host.querySelector("canvas")),
-			);
-		});
-		paint.observe(host, { childList: true });
-		Promise.all([import("open-bot-avatar/dom"), getMaterial(material)])
-			.then(([engine, surface]) => {
-				if (!alive) return;
-				mounted.current = engine.mountAvatar(host, {
-					definition,
-					color,
-					material:
-						surface && surface !== "flat"
-							? withFamiliarArt(surface, kind, () =>
-									queueMicrotask(() => {
-										if (alive) mounted.current?.update({ renderer: "scene" });
-									}),
-								)
-							: surface,
-					renderer: material === "flat" ? "scene" : undefined,
-					label: "",
-					...latest.current,
+		const canvas = stage.current;
+		const contrast = matchMedia("(forced-colors: active)").matches;
+		if (!canvas || !live || !visible || material === "flat" || contrast) return;
+		let current = true;
+		void import("./familiar-engine")
+			.then(({ mountFamiliar }) => {
+				if (!current) return;
+				mounted.current = mountFamiliar(canvas, {
+					kind,
+					glass: material === "glass",
+					still: !mayMove,
+					look: latest.current,
 				});
+				setAlive(Boolean(mounted.current));
 			})
-			.catch(() => {
-				if (alive) host.replaceChildren();
-			});
+			.catch(() => undefined);
 		return () => {
-			alive = false;
-			paint.disconnect();
-			mounted.current?.destroy();
+			current = false;
+			mounted.current?.dispose();
 			mounted.current = null;
-			delete outer.dataset.animated;
 		};
-	}, [definition, color, kind, live, material, visible, mayMove]);
+	}, [kind, live, material, visible, mayMove, size]);
+	// The last frame stays on the canvas when the familiar scrolls out of view.
+	const sculpted = alive && live && material !== "flat";
 	const eyes = definition.eyes;
 	const name = label ?? definition.name;
 	return (
@@ -175,6 +121,7 @@ export function SpellworkFamiliar({
 			style={{ width: size, height: size, ...style }}
 			data-familiar={kind}
 			data-state={state}
+			data-animated={sculpted || undefined}
 		>
 			<svg
 				className="sw-familiar-still"
@@ -199,7 +146,7 @@ export function SpellworkFamiliar({
 					/>
 				))}
 			</svg>
-			<span className="sw-familiar-stage" ref={stage} aria-hidden="true" />
+			<canvas className="sw-familiar-stage" ref={stage} aria-hidden="true" />
 		</span>
 	);
 }

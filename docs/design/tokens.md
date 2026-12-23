@@ -36,17 +36,17 @@ These are public override names, read by [the core material aliases](../../publi
 | --- | --- | --- |
 | `--sw-control-text` | `#ffedcf` | Field and picker text. |
 | `--sw-control-muted` | `#a8b2b7` | Placeholder text, never the input's only label. |
-| `--sw-control-border` | `#b78a85` | Resting field and select border. |
-| `--sw-control-surface` | `linear-gradient(180deg, #0f1920, #14212a)` | Common field well. |
+| `--sw-control-border` | `#a9814d` | Resting field and select border. |
+| `--sw-control-surface` | `linear-gradient(180deg, #080f14, #101b23 45%, #15232c)` | Common field well. |
 | `--sw-control-recess` | `#131e24` | Native options. |
-| `--sw-control-inset` | `#354369` | File input inset action. |
+| `--sw-control-inset` | `#26394a` | File input inset action. |
 | `--sw-control-focus` | `#ffdcab` | Picker keyboard outline. |
-| `--sw-control-accent` | `#f6bf94` | Static picker glyphs and menu state mark. |
+| `--sw-control-accent` | `#f0c284` | Static picker glyphs and menu state mark. |
 | `--sw-field-focus` | `#ffe1ad` | Field keyboard edge. |
 | `--sw-field-invalid` | `#ffa5a1` | Invalid field edge and error text. |
-| `--sw-menu-surface` | `linear-gradient(155deg, #1a2a35, #12202a)` | Open menu and options list. |
-| `--sw-menu-border` | `#c99789` | Raised menu outline. |
-| `--sw-menu-active` | `#2b3e4b` | Highlighted option background. |
+| `--sw-menu-surface` | `linear-gradient(160deg, #1d2e39, #101b23 70%)` | Open menu and options list. |
+| `--sw-menu-border` | `#a9814d` | Raised menu outline. |
+| `--sw-menu-active` | `#25394a` | Highlighted option background. |
 | `--sw-menu-active-text` | `#ffe7c0` | Highlighted option text. |
 | `--sw-menu-active-border` | `#7a909d` | Highlighted or open menu edge. |
 

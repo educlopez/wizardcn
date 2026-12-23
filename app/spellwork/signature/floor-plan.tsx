@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { CloisterFurnishings } from "./cloister-furnishings";
 import {
-  InkMap,
+  InkMap, type InkMapProps,
   type InkMapDestination,
 } from "@/registry/default/ink-map/ink-map";
 import { alma, elias, floors, walls, routes } from "./cloister-survey";
@@ -155,11 +155,13 @@ export function FloorPlan() {
     </g>
   );
 }
-export function CloisterMap() {
+export function CloisterMap({ bare, opening }: Pick<InkMapProps, "bare" | "opening">) {
   return (
     <InkMap
       destinations={destinations}
       label="The North Cloister"
+      bare={bare}
+      opening={opening}
       artwork={<FloorPlan />}
       walkers={[
         { name: "Alma Vesper", points: alma, seconds: 27, phase: 0.27 },

@@ -6,7 +6,7 @@ export function SpellworkMark({ className }: { className?: string }) {
 			aria-hidden="true"
 		>
 			<img
-				src="/spellwork/art/spellwork-mark.svg"
+				src="/spellwork/art/wizardcn-mark.svg"
 				width="32"
 				height="32"
 				alt=""

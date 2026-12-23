@@ -33,7 +33,7 @@ This inventory includes 76 catalog entries. [Foundations](../../app/spellwork/do
 | [SpellworkCheckbox](../../registry/default/spellwork-checkbox/spellwork-checkbox.tsx) | A native checkbox that stamps its mark into wax. | `/spellwork/docs/checkbox` · [Usage](../../app/spellwork/docs/catalog.ts#L54) |
 | [SpellworkRadioGroup](../../registry/default/spellwork-radio-group/spellwork-radio-group.tsx) | Single choice with diamond wax marks and native keyboard navigation. | `/spellwork/docs/radio-group` · [Usage](../../app/spellwork/docs/catalog.ts#L60) |
 | [SpellworkSwitch](../../registry/default/spellwork-switch/spellwork-switch.tsx) | A levitating quill inside a native switch. | `/spellwork/docs/switch` · [Usage](../../app/spellwork/docs/catalog.ts#L66) |
-| [SpellworkSlider](../../registry/default/spellwork-slider/spellwork-slider.tsx) | A crystal that follows the value and radiates light as it moves. | `/spellwork/docs/slider` · [Usage](../../app/spellwork/docs/catalog.ts#L72) |
+| [SpellworkSlider](../../registry/default/spellwork-slider/spellwork-slider.tsx) | A brass knob on a glass tube that fills as the value rises. | `/spellwork/docs/slider` · [Usage](../../app/spellwork/docs/catalog.ts#L72) |
 | [SpellworkSelect](../../registry/default/spellwork-select/spellwork-select.tsx) | An illuminated listbox with a native select fallback. | `/spellwork/docs/select` · [Usage](../../app/spellwork/docs/catalog.ts#L78) |
 | [SpellworkDatePicker](../../registry/default/spellwork-date-picker/spellwork-date-picker.tsx) | A keyboard-operable almanac with a native date input fallback. | `/spellwork/docs/date-picker` · [Usage](../../app/spellwork/docs/catalog.ts#L84) |
 | [SpellworkCalendar](../../registry/default/spellwork-calendar/spellwork-calendar.tsx) | An inline DayPicker calendar with selection modes and keyboard navigation. | `/spellwork/docs/calendar` · [Usage](../../app/spellwork/docs/catalog-final.ts#L20) |
@@ -69,7 +69,7 @@ This inventory includes 76 catalog entries. [Foundations](../../app/spellwork/do
 | [SpellworkVeil, type SpellworkVeilHandle](../../registry/default/spellwork-veil/spellwork-veil.tsx) | Scoped Glimm sweeps with optional HTML-in-Canvas motion. | `/spellwork/docs/veil` · [Usage](../../app/spellwork/docs/catalog.ts#L110) |
 | [SpellworkBeam](../../registry/default/spellwork-beam/spellwork-beam.tsx) | An intent-driven or continuous animated border, powered by Border Beam. | `/spellwork/docs/beam` · [Usage](../../app/spellwork/docs/catalog.ts#L116) |
 | [SpellworkVoice](../../registry/default/spellwork-voice/spellwork-voice.tsx) | A local audio-reactive glow with explicit microphone opt-in. | `/spellwork/docs/voice` · [Usage](../../app/spellwork/docs/catalog.ts#L122) |
-| [SpellworkFamiliar](../../registry/default/spellwork-familiar/spellwork-familiar.tsx) | Seven bundled Open Bot Avatar silhouettes with live states and a static fallback. | `/spellwork/docs/familiar` · [Usage](../../app/spellwork/docs/catalog.ts#L128) |
+| [SpellworkFamiliar](../../registry/default/spellwork-familiar/spellwork-familiar.tsx) | Seven small animals with fur, feathers and scales that watch the pointer and act out agent states. | `/spellwork/docs/familiar` · [Usage](../../app/spellwork/docs/catalog.ts#L128) |
 
 ## Surfaces
 

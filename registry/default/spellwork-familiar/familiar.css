@@ -17,15 +17,11 @@
 }
 .sw-familiar-stage {
 	pointer-events: none;
+	visibility: hidden;
+}
+.sw-familiar[data-animated] > .sw-familiar-stage {
+	visibility: visible;
 }
 .sw-familiar[data-animated] > .sw-familiar-still {
 	visibility: hidden;
-}
-.sw-familiar-face {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	transform: translateZ(13cqw);
-	backface-visibility: hidden;
 }

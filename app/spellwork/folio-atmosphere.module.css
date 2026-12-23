@@ -8,3 +8,15 @@
 	visibility: hidden;
 }
 :global([data-folio-flow]) > .field { visibility: visible; }
+
+.edge {
+	--reach: clamp(78px, 10vw, 150px);
+	position: absolute;
+	z-index: -1;
+	inset-inline: 0;
+	width: 100%;
+	height: calc(var(--reach) * 2);
+	pointer-events: none;
+}
+.edge[data-side="top"] { top: calc(-1 * var(--reach)); }
+.edge[data-side="bottom"] { bottom: calc(-1 * var(--reach)); }

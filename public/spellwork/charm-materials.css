@@ -1,17 +1,22 @@
 :where(.spellwork-ui, .spellwork-controls-study) {
   --_sw-control-text: var(--sw-control-text, #ffedcf);
   --_sw-control-muted: var(--sw-control-muted, #a8b2b7);
-  --_sw-control-border: var(--sw-control-border, #b78a85);
-  --_sw-control-surface: var(--sw-control-surface, linear-gradient(180deg, #0f1920, #14212a));
+  --_sw-control-border: var(--sw-control-border, #a9814d);
+  --_sw-control-surface: var(--sw-control-surface, linear-gradient(180deg, #080f14, #101b23 45%, #15232c));
   --_sw-control-recess: var(--sw-control-recess, #131e24);
-  --_sw-control-inset: var(--sw-control-inset, #354369);
+  --_sw-control-inset: var(--sw-control-inset, #26394a);
   --_sw-control-focus: var(--sw-control-focus, #ffdcab);
-  --_sw-control-accent: var(--sw-control-accent, #f6bf94);
+  --_sw-control-accent: var(--sw-control-accent, #f0c284);
   --_sw-field-focus: var(--sw-field-focus, #ffe1ad);
   --_sw-field-invalid: var(--sw-field-invalid, #ffa5a1);
-  --_sw-menu-surface: var(--sw-menu-surface, linear-gradient(155deg, #1a2a35, #12202a));
-  --_sw-menu-border: var(--sw-menu-border, #c99789);
-  --_sw-menu-active: var(--sw-menu-active, #2b3e4b);
+  --_sw-menu-surface: var(--sw-menu-surface, linear-gradient(160deg, #1d2e39, #101b23 70%));
+  --_sw-menu-border: var(--sw-menu-border, #a9814d);
+  --_sw-menu-active: var(--sw-menu-active, #25394a);
   --_sw-menu-active-text: var(--sw-menu-active-text, #ffe7c0);
   --_sw-menu-active-border: var(--sw-menu-active-border, #7a909d);
+  --_sw-radius: 6px;
+  --_sw-well-depth: inset 0 3px 6px -1px #000c, inset 0 0 0 1px #05090c99, 0 1px 0 #ffe3b32e;
+  --_sw-brass: linear-gradient(112deg, #6b4722, #c08c4c 13%, #fff0c4 24%, #b98344 36%, #7b5227 58%, #d59a55 77%, #ffd59a 85%, #75491f);
+  --_sw-enamel: linear-gradient(108deg, transparent 10%, #dcefff1f 10.6% 20%, transparent 20.6%), linear-gradient(180deg, #34475f, #1d2b3e);
+  --_sw-enamel-lit: radial-gradient(ellipse 70% 120% at 50% 110%, #ffb86a73, transparent), linear-gradient(180deg, #27485c, #3a6379);
 }

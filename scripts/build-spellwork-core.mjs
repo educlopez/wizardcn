@@ -25,6 +25,7 @@ const sources = await Promise.all(
     "charm-controls.css",
     "charm-pickers.css",
     "charm-library.css",
+    "charm-finish.css",
   ].map((file) => readFile(new URL(file, publicDir), "utf8")),
 );
 const materials = await readFile(new URL("charm-materials.css", publicDir), "utf8");

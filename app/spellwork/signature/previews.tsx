@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { InkMap } from "@/registry/default/ink-map/ink-map";
 import { OwlPost } from "@/registry/default/owl-post/owl-post";
 import { PotionMeter } from "@/registry/default/potion-meter/potion-meter";
@@ -44,10 +44,23 @@ function OwlPreview() {
 	);
 }
 
-export function PotionBench() {
+/** With pour, the flask starts almost empty and fills when it is first seen. */
+export function PotionBench({ pour = false }: { pour?: boolean }) {
 	const [used, setUsed] = useState(64);
+	const bench = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const element = bench.current;
+		if (!pour || !element || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const sight = new IntersectionObserver(([entry]) => {
+			if (!entry.isIntersecting) return setUsed(6);
+			setUsed(64);
+			sight.disconnect();
+		}, { threshold: 0.55 });
+		sight.observe(element);
+		return () => sight.disconnect();
+	}, [pour]);
 	return (
-		<div className={s.stack}>
+		<div className={s.stack} ref={bench}>
 			<div className={s.shelf}>
 				<PotionMeter label="Storage used" value={used} tone="moonwater" />
 				<PotionMeter label="Credits left" value={100 - used} tone="ember" />

@@ -1,10 +1,10 @@
 .charm {
   --charm-ink: #fff0d3;
-  --charm-rim: #d19a87;
+  --charm-rim: #d1b287;
   --charm-glass: #26334d;
   --charm-light: #dbedff;
   --charm-fire: #65b7e0;
-  --charm-gold: #ffcc9e;
+  --charm-gold: #f1d4ac;
   position: relative;
   isolation: isolate;
   display: inline-grid;
@@ -40,7 +40,7 @@
   border: 3px solid transparent;
   border-radius: 6px;
   background:
-    radial-gradient(ellipse 46% 120% at calc(88% + var(--lx) * 14%) calc(112% + var(--ly) * 14%), #ffab5c42, transparent) padding-box,
+    radial-gradient(ellipse 46% 120% at calc(88% + var(--lx) * 14%) calc(112% + var(--ly) * 14%), #e8b77342, transparent) padding-box,
     linear-gradient(180deg, #ffffff1c, transparent 46%, #04090c66) padding-box,
     linear-gradient(var(--charm-enamel, var(--charm-glass)), var(--charm-enamel, var(--charm-glass))) padding-box,
     linear-gradient(
@@ -126,7 +126,7 @@ a.charm-button:hover {
   --charm-fire: #498bac;
   --charm-gold: #814850;
 }
-.charm-paper .charm-sigil { stroke: #f5b88d; }
+.charm-paper .charm-sigil { stroke: #eec894; }
 .charm[data-intensity="quiet"] .charm-face {
   padding-inline: 0.98rem;
 }

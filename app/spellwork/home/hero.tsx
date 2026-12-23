@@ -17,7 +17,7 @@ export function Hero({ origin }: { origin: string }) {
 				<div className={s.invitation}>
 					<h2>You’re expected.</h2>
 					<p>The library is open, and a map has been left out for you.</p>
-					<SpellworkButton href="#map">Unfold the map</SpellworkButton>
+					<SpellworkButton href="#unfolded">Unfold the map</SpellworkButton>
 				</div>
 			</OwlPost>
 			<div className={s.start}>

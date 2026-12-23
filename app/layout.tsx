@@ -14,7 +14,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: site.title,
   description: site.description,
-  icons: { icon: { url: "/spellwork/art/wizardcn-mark.svg", type: "image/svg+xml" } },
+  icons: {
+    icon: { url: "/spellwork/art/wizardcn-mark.svg", type: "image/svg+xml" },
+    apple: { url: "/spellwork/art/wizardcn-touch.png", sizes: "180x180" },
+  },
   openGraph: {
     title: site.title,
     description: site.description,
