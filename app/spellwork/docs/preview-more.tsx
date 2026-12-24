@@ -111,8 +111,8 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 						description="Latest observations from the north cabinet."
 						media={
 							<img
-								src="/spellwork/art/observatory.svg"
-								alt="Silhouette of the observatory by moonlight"
+								src="/spellwork/art/observatory.webp"
+								alt="A stone observatory with a brass dome and lit windows under a full moon"
 							/>
 						}
 					>
@@ -230,8 +230,8 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 								description="Field notes · 8 pages"
 								media={
 									<img
-										src="/spellwork/art/atlas.svg"
-										alt="Ink floor plan of the archive passages"
+										src="/spellwork/art/atlas.webp"
+										alt="A folded floor plan on a desk, weighed down by a compass, dividers and a candle"
 									/>
 								}
 							/>
@@ -265,8 +265,8 @@ export function PreviewMore({ slug, compact }: { slug: Slug; compact?: boolean }
 					<SpellworkAspectRatio ratio={16 / 9}>
 						<img
 							className={s.specimenImage}
-							src="/spellwork/art/observatory.svg"
-							alt="An observatory and candlelit towers overlooking a misty wooded ridge"
+							src="/spellwork/art/observatory.webp"
+							alt="A stone observatory with a brass dome and lit windows under a full moon"
 						/>
 					</SpellworkAspectRatio>
 				</div>

@@ -40,40 +40,20 @@
 .home[data-folio-flow] > [data-folio-surface="ink"] { background-color: transparent; }
 .home > section { scroll-margin-top: 3.5rem; }
 
-/* Opening */
-.hero {
-	position: relative;
-	isolation: isolate;
-	display: grid;
-	justify-items: center;
-	align-content: start;
-	min-height: calc(100svh - 5rem);
-	padding: clamp(1.5rem, 3.6svh, 3rem) var(--folio-pad) clamp(6rem, 11vw, 10.5rem);
-}
-.title { display: grid; justify-items: center; gap: 0.9rem; text-align: center; }
-.title h1 {
-	font: 500 clamp(1.05rem, 0.75rem + 1.75vw, 2.3rem) / 1.15 var(--wz-font-engraved);
-	text-wrap: balance;
-	letter-spacing: 0.01em;
-	color: #fbeed2;
-	text-shadow: 0 0 1.4rem #05080c;
-}
-/* Where the emblem rests. The image itself belongs to the header. */
-.rest { width: min(82vw, clamp(13.7rem, 46svh, 26.5rem)); aspect-ratio: 1201 / 701; }
-.rest img { width: 100%; height: auto; visibility: hidden; }
-:global([data-emblem="resting"]) .rest img { visibility: visible; }
-.awaited { min-height: 34rem; }
-
-/* The storm fills the first window, behind the header too, and thins out into the ink. */
+/* Opening: the storm covers the first window, then opens over the desk. */
 .storm {
 	position: absolute;
-	z-index: -1;
+	z-index: 4;
 	inset: 0 0 auto;
+	display: none;
 	width: 100%;
 	height: 100lvh;
 	background: #04070a;
-	mask-image: linear-gradient(#000 62%, #0000);
+	pointer-events: none;
 }
+:global(:is([data-opening], [data-landing])) .storm { display: block; }
+:global([data-landing]) .storm { animation: part 1300ms cubic-bezier(0.4, 0, 0.3, 1) both; }
+@keyframes part { to { opacity: 0; transform: scale(1.45); } }
 .skip {
 	position: fixed;
 	z-index: 40;
@@ -88,57 +68,7 @@
 	cursor: pointer;
 }
 .skip:hover, .skip:focus-visible { color: #fff; border-color: #fff8; }
-.title h1, .start { transition: opacity 900ms ease 250ms; }
-:global([data-opening]) .storm { mask-image: none; z-index: 1; }
 :global([data-opening]) .skip { display: block; }
-:global([data-opening]) :is(.title h1, .start) { opacity: 0; }
-.start p {
-	max-width: 35rem;
-	color: var(--on-ink-muted);
-	font-size: clamp(1rem, 1.25vw, 1.15rem);
-	text-align: center;
-	text-wrap: balance;
-	margin-bottom: 0.7rem;
-}
-.post {
-	z-index: 1;
-	/* Edge to edge: the owl comes in and leaves past the sides of the window. */
-	width: calc(100% + 2 * var(--folio-pad));
-	margin-inline: calc(-1 * var(--folio-pad));
-	margin-top: -11.2rem;
-	--sealed-letter-open-shift: 1.5rem;
-	--sealed-letter-min-height: 15.5rem;
-	pointer-events: none;
-}
-.post button, .post a { pointer-events: auto; }
-.invitation {
-	display: grid;
-	justify-items: center;
-	gap: 0.65rem;
-	padding-block: 0.6rem;
-	text-align: center;
-	color: #38261f;
-}
-.invitation h2 { font: 600 clamp(1.4rem, 2.4vw, 1.9rem) / 1.15 var(--wz-font-engraved); }
-.invitation p { max-width: 19rem; line-height: 1.5; }
-.start {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	justify-items: center;
-	gap: 0.35rem;
-	width: min(100%, 41rem);
-}
-.start > :nth-child(2) { width: 100%; }
-.sound {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	min-height: 44px;
-	padding-inline: 0.8rem;
-	color: var(--on-ink-muted);
-	font-size: 0.875rem;
-}
-.sound:hover, .sound[aria-pressed="true"] { color: var(--wz-brass-200); }
 
 /* Shared chapter heading */
 .heading {
@@ -175,13 +105,22 @@
 .heading h2 .blot { display: inline-block; padding: 0.12em 0.08em; margin: -0.12em -0.08em; }
 
 /* Map: the track is taller than the sheet, so the sheet waits while it unfolds. */
-.track { position: relative; }
+.track {
+	--sheet: min(var(--folio-measure), 100vw - 2 * var(--folio-pad));
+	--sheet-height: calc(var(--sheet) * 0.625);
+	position: relative;
+}
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+	.track { --sheet: min(100vw - 2 * var(--folio-pad), (100svh - 6.5rem) * 0.625); --sheet-height: calc(var(--sheet) * 1.6); }
+}
+@media (max-width: 760px) { .track { --sheet: calc(100vw - 2 * var(--folio-pad)); } }
+.pinned { width: var(--sheet); min-height: var(--sheet-height); margin-inline: auto; }
 .unfolded { position: absolute; inset-block-end: 0; width: 1px; height: 1px; }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
 	.track::after { content: ""; display: block; height: 130svh; }
-	.pinned { position: sticky; top: max(4.75rem, (100svh + 3.5rem - var(--folio-measure) * 0.625) / 2); }
+	.pinned { position: sticky; top: max(4.75rem, (100svh + 3.5rem - var(--sheet-height)) / 2); }
 	/* Scrolling here leaves the open map in the middle of the window. */
-	.unfolded { inset-block-end: 8svh; height: calc(var(--folio-measure) * 0.625 + 6rem); scroll-margin-top: 0; }
+	.unfolded { inset-block-end: 8svh; height: calc(var(--sheet-height) + 6rem); scroll-margin-top: 0; }
 }
 
 /* Book */
@@ -228,9 +167,6 @@
 
 @media (max-width: 760px) {
 	.heading { grid-template-columns: minmax(0, 1fr); }
-	.home > section { scroll-margin-top: 5rem; }
-	.hero { min-height: 0; }
-	.post { margin-top: -17.2rem; --sealed-letter-min-height: 19.25rem; --sealed-letter-open-shift: 0px; }
 	.bookTrack { --volume: 38rem; }
 	.familiars li { flex-basis: 25%; }
 	.bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }

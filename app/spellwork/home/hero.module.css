@@ -1,0 +1,181 @@
+/* The desk. The picture and the letter share one box, so the letter always lies in the same place on the wood. */
+.desk {
+	--gutter: var(--folio-gutter);
+	position: relative;
+	isolation: isolate;
+	/* The window it is composed for, and below it the room the next sheet of paper soaks into. */
+	--window: clamp(42rem, 100svh, 76rem);
+	--soak: clamp(78px, 10vw, 150px);
+	height: calc(var(--window) + var(--soak));
+	margin-top: calc(-1 * var(--header, 5rem));
+	overflow: clip;
+}
+/* Shade for the menu and the words. */
+.desk::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	pointer-events: none;
+	background:
+		linear-gradient(#070a0ea0, #070a0e00 8rem),
+		radial-gradient(ellipse 46% 48% at 24% 45%, #070a0eb8, #070a0e70 60%, #070a0e00);
+}
+.scene {
+	position: absolute;
+	left: 50%;
+	top: calc(var(--window) / 2);
+	width: calc(max(100vw, var(--window) * 1.7778) * 1.03);
+	aspect-ratio: 16 / 9;
+	transform: translate(-50%, -48.2%);
+}
+/* The wood fades out inside the picture itself: masks and blurs over an area this big cost frames. */
+.plate { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lightning { opacity: 0; }
+.glow {
+	position: absolute;
+	left: 68%;
+	top: -10%;
+	width: 42%;
+	aspect-ratio: 1;
+	background: radial-gradient(closest-side, #ffae5a38, #ff9a4012 45%, #ff8a2a00);
+	pointer-events: none;
+}
+.letter {
+	position: absolute;
+	z-index: 2;
+	left: 54.5%;
+	top: 50%;
+	width: 26.5%;
+	transform: translateY(-50%);
+	--sealed-letter-width: 100%;
+	--sealed-letter-padding: 0;
+}
+.shade {
+	position: absolute;
+	z-index: -1;
+	left: -3%;
+	top: 19%;
+	width: 94%;
+	height: 82%;
+	background: #050302;
+	box-shadow: 0 0 1.6rem 0.9rem #050302;
+	opacity: 0.75;
+	transform: rotate(-6deg);
+}
+.owl {
+	position: absolute;
+	z-index: 3;
+	left: 25.4%;
+	top: -28%;
+	width: 55%;
+	height: auto;
+	opacity: 0;
+	pointer-events: none;
+}
+.copy {
+	position: absolute;
+	z-index: 3;
+	left: var(--gutter);
+	top: calc(var(--window) / 2);
+	display: grid;
+	gap: 1.3rem;
+	justify-items: start;
+	width: min(36rem, 44%);
+	transform: translateY(-46%);
+	transition: opacity 900ms ease 250ms;
+}
+.copy h1 {
+	font: 500 clamp(2.3rem, 4.5vw, 4.4rem) / 1.04 var(--wz-font-engraved);
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+	color: #fbeed2;
+	text-shadow: 0 0 2rem #05080c;
+}
+.copy > p {
+	max-width: 31rem;
+	font-size: clamp(1rem, 1.2vw, 1.15rem);
+	line-height: 1.55;
+	color: #d3dadb;
+	text-wrap: pretty;
+	text-shadow: 0 0 1rem #05080c;
+}
+.command { width: min(100%, 31rem); }
+.invitation { display: grid; justify-items: center; gap: 0.65rem; padding-block: 0.6rem; text-align: center; color: #38261f; }
+.invitation h2 { font: 600 clamp(1.3rem, 2vw, 1.75rem) / 1.15 var(--wz-font-engraved); }
+.invitation p { max-width: 19rem; line-height: 1.5; }
+.sound {
+	position: absolute;
+	z-index: 3;
+	right: max(var(--folio-pad), var(--gutter));
+	bottom: calc(var(--soak) + 1.6rem);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding-inline: 0.8rem;
+	color: #d3dadb;
+	font-size: 0.875rem;
+	text-shadow: 0 0 0.6rem #05080c, 0 0 0.2rem #05080c;
+	cursor: pointer;
+	transition: opacity 900ms ease 250ms, color 160ms ease;
+}
+.sound:hover, .sound[aria-pressed="true"] { color: var(--wz-brass-200); }
+
+@media (prefers-reduced-motion: no-preference) {
+	/* A flame jumps rather than glides, and a few steps are cheap to paint. */
+	.glow { animation: gutter 3.1s steps(4) infinite; }
+	.owl { animation: pass 1500ms cubic-bezier(0.35, 0.1, 0.6, 0.9) 250ms both; }
+	.letter { animation: drop 620ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both; }
+	.shade { animation: settle 620ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both; }
+	.desk:not([data-ready]) :is(.owl, .letter, .shade) { animation-play-state: paused; }
+	.desk[data-away] .glow { animation-play-state: paused; }
+	/* The clouds open and the camera comes down to the table. */
+	:global([data-landing]) .scene { animation: descend 2200ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+@keyframes gutter {
+	0%, 100% { opacity: 0.85; }
+	18% { opacity: 1; }
+	31% { opacity: 0.78; }
+	52% { opacity: 0.96; }
+	67% { opacity: 0.82; }
+	80% { opacity: 1; }
+}
+@keyframes pass {
+	0% { opacity: 0; transform: translate(-75%, -30%) scale(1.25) rotate(16deg); }
+	20% { opacity: 0.8; }
+	30% { transform: translate(-42%, 14%) scale(1.15) rotate(13deg) scaleX(0.72); }
+	48% { opacity: 0.85; transform: translate(0, 62%) rotate(8deg) scaleX(1.05); }
+	66% { transform: translate(42%, 78%) scale(1.05) rotate(-4deg) scaleX(0.72); }
+	100% { opacity: 0; transform: translate(115%, 45%) scale(1.3) rotate(-16deg); }
+}
+@keyframes drop {
+	from { opacity: 0; transform: translate(-4%, calc(-50% - 2.6rem)) scale(1.13) rotate(5deg); }
+	40% { opacity: 1; }
+}
+@keyframes settle { from { opacity: 0; transform: translate(-9%, 13%) rotate(-6deg) scale(1.08); } }
+@keyframes descend { from { transform: translate(-50%, -48.2%) scale(1.2); } }
+
+:global([data-opening]) :is(.copy, .sound) { opacity: 0; }
+:global([data-opening]) .desk { min-height: calc(100lvh + var(--soak)); }
+/* The emblem crosses first, then the words come up. */
+:global([data-landing]) :is(.copy, .sound) { transition-delay: 1000ms; }
+
+/* Words above, desk below. */
+@media (max-width: 860px) {
+	.desk {
+		display: grid;
+		grid-template: auto auto 1fr / minmax(0, 1fr);
+		height: auto;
+		min-height: calc(100svh + var(--soak));
+		padding: 7rem 0 calc(var(--soak) + 1.5rem);
+	}
+	.desk::after { content: none; }
+	.copy { position: relative; left: 0; top: 0; width: auto; padding-inline: var(--folio-pad); transform: none; }
+	.scene { position: relative; top: 0; width: max(190vw, 46rem); margin-top: -3.5rem; transform: translate(-68%, 0); }
+	.plate { mask-image: linear-gradient(#0000, #000 22%); }
+	.letter { --wide: min(44%, 78vw, 31rem); left: calc(69.5% - var(--wide) / 2); top: 60%; width: var(--wide); }
+	.copy h1 { font-size: clamp(2.3rem, 6.6vw, 3.9rem); }
+	.sound { position: relative; right: auto; bottom: auto; justify-self: center; margin-top: -3.2rem; }
+	@keyframes descend { from { transform: translate(-68%, 0) scale(1.15); } }
+}

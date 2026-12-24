@@ -46,23 +46,23 @@
 	gap: clamp(0.65rem, 2vw, 1.7rem);
 	padding: 0.35rem clamp(0.8rem, 3vw, 2.4rem);
 }
-.bar nav {
+.bar > nav {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 0.15rem clamp(0.4rem, 1.25vw, 1rem);
 }
-.bar nav a {
+.bar > nav a {
 	font: 550 0.84rem var(--wizard-font);
 	display: inline-grid;
 	min-height: 40px;
 	color: var(--docs-muted);
 	text-decoration: none;
 }
-.bar nav a:hover {
+.bar > nav a:hover {
 	color: #ffdcab;
 }
-.bar nav a span {
+.bar > nav a span {
 	display: grid;
 	align-items: center;
 	grid-area: 1 / 1;
@@ -76,7 +76,6 @@
 	.bar > button { justify-self: end; }
 }
 .brand {
-	--emblem: 66;
 	display: inline-grid;
 	align-items: center;
 	justify-self: start;
@@ -91,7 +90,7 @@
 	height: var(--wizardcn-header-emblem-height);
 }
 .brand:focus-visible,
-.bar nav a:focus-visible {
+.bar > nav a:focus-visible {
 	outline: 2px solid #f3bc8a;
 	outline-offset: 3px;
 }
@@ -146,27 +145,8 @@
 }
 @media (max-width: 720px) {
 	.shell { --wizardcn-header-emblem-height: 56px; }
-	.brand { --emblem: 56; }
-	.bar {
-		grid-template-columns: 1fr auto;
-		gap: 0.12rem 0.45rem;
-	}
-	.bar nav {
-		grid-row: 2;
-		grid-column: 1 / -1;
-		column-gap: 0.7rem;
-	}
-	.bar nav a {
-		min-height: 32px;
-	}
-	.bar > button {
-		grid-column: 2;
-		grid-row: 1;
-	}
-}
-@media (max-width: 365px) {
-	.bar nav { column-gap: .4rem; }
-	.bar nav a { font-size: .79rem; }
+	.bar { grid-template-columns: 1fr auto auto; gap: 0.5rem; }
+	.bar > nav { display: none; }
 }
 
 /* Skills */
@@ -198,14 +178,12 @@
 .lost h1 { font: 500 clamp(2.2rem, 5vw, 4rem) / 1.08 var(--wz-font-engraved); text-wrap: balance; }
 .lost p { max-width: 30rem; color: var(--docs-muted); margin-bottom: 0.6rem; }
 
-/* Home: the emblem is out of its corner, so the header lets the sky through. */
+/* Home: at the top of the page the header lets the scene through. */
 :global(:is([data-emblem="flying"], [data-emblem="resting"])) .header {
 	background: transparent;
 	border-color: transparent;
 	backdrop-filter: none;
 }
-.bar nav, .bar > :last-child { transition: opacity 700ms ease 300ms; }
-:global([data-opening]) .bar nav, :global([data-opening]) .bar > :last-child { opacity: 0; transition: none; }
-:global([data-emblem="resting"]) .brand img,
+.bar > nav, .bar > button { transition: opacity 700ms ease 300ms; }
+:global([data-opening]) .bar > nav, :global([data-opening]) .bar > button { opacity: 0; transition: none; }
 :global([data-opening]:not([data-playing])) .brand img { visibility: hidden; }
-:global(:is([data-emblem="flying"], [data-emblem="resting"]):not([data-opening])) .bar nav { opacity: var(--menu, 1); }

@@ -118,8 +118,8 @@ export function BlockStudy({
 					resetHref={hrefBase + "/" + id + "#demo-auth-note"}
 					media={
 						<img
-							src="/spellwork/art/observatory.svg"
-							alt="Observatory near the archive"
+							src="/spellwork/art/observatory.webp"
+							alt="A stone observatory with a brass dome and lit windows under a full moon"
 						/>
 					}
 					onEmail={() =>

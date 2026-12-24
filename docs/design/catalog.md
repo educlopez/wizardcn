@@ -9,7 +9,7 @@ This inventory includes 76 catalog entries. [Foundations](../../app/spellwork/do
 | Component source | Purpose | Live route and existing example |
 | --- | --- | --- |
 | [SealedLetter](../../registry/default/sealed-letter/sealed-letter.tsx) | A letter that stays closed until you break its wax seal. | `/spellwork/docs/sealed-letter` · [Usage](../../app/spellwork/docs/catalog.ts#L6) |
-| [OwlPost](../../registry/default/owl-post/owl-post.tsx) | A barn owl flies in and drops a wax-sealed letter you can open. | `/spellwork/docs/owl-post` · [Usage](../../app/spellwork/docs/catalog.ts#L12) |
+| [OwlPost](../../registry/default/owl-post/owl-post.tsx) | The owl familiar flies in and drops a wax-sealed letter you can open. | `/spellwork/docs/owl-post` · [Usage](../../app/spellwork/docs/catalog.ts#L12) |
 | [InkMap](../../registry/default/ink-map/ink-map.tsx) | A parchment floor plan for navigation, with footsteps that patrol the corridors. | `/spellwork/docs/ink-map` · [Usage](../../app/spellwork/docs/catalog.ts#L18) |
 | [PotionMeter](../../registry/default/potion-meter/potion-meter.tsx) | A glass flask of simulated potion that fills with your value and sloshes when it changes. | `/spellwork/docs/potion-meter` · [Usage](../../app/spellwork/docs/catalog.ts#L24) |
 

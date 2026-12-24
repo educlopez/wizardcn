@@ -104,7 +104,10 @@ function createRenderer() {
 
   return (target: CanvasRenderingContext2D, pleat: number, half: number) => {
     if (gl.isContextLost()) return false;
-    const { width, height } = target.canvas;
+    // A tall sheet is the wide one with its axes swapped, so the light still comes from the left.
+    const tall = target.canvas.height > target.canvas.width;
+    const width = tall ? target.canvas.height : target.canvas.width;
+    const height = tall ? target.canvas.width : target.canvas.height;
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
@@ -124,7 +127,9 @@ function createRenderer() {
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         }
     }
-    target.clearRect(0, 0, width, height);
+    target.setTransform(1, 0, 0, 1, 0, 0);
+    target.clearRect(0, 0, target.canvas.width, target.canvas.height);
+    if (tall) target.setTransform(0, 1, 1, 0, 0, 0);
     target.drawImage(canvas, 0, 0);
     return true;
   };

@@ -18,6 +18,8 @@ export type InkMapProps = {
   walkers?: readonly InkMapWalker[];
   destinations: readonly InkMapDestination[];
   artwork?: ReactNode;
+  /** Sheet width and height in map coordinates. A tall sheet suits phones. Default: 800 by 500. */
+  size?: readonly [width: number, height: number];
   currentId?: string;
   highlightedId?: string;
   defaultView?: "map" | "list";
@@ -169,6 +171,7 @@ export function InkMap({
   destinations,
   walkers = [],
   artwork,
+  size: [width, height] = [800, 500],
   currentId,
   highlightedId,
   defaultView = "map",
@@ -228,18 +231,18 @@ export function InkMap({
         )}
         <p className={styles.hint}>{text.hint}</p>
         <div className={styles.viewport}>
-          <div className={styles.scene}>
+          <div className={styles.scene} data-tall={height > width || undefined} style={{ aspectRatio: `${width} / ${height}` }}>
             <Parchment opening={opening} />
             <svg
               className={styles.artwork}
-              viewBox="0 0 800 500"
+              viewBox={`0 0 ${width} ${height}`}
               aria-hidden="true"
             >
               <rect
                 x="15"
                 y="15"
-                width="770"
-                height="470"
+                width={width - 30}
+                height={height - 30}
                 rx="1"
                 fill="none"
                 stroke="currentColor"
@@ -248,15 +251,15 @@ export function InkMap({
               <rect
                 x="21"
                 y="21"
-                width="758"
-                height="458"
+                width={width - 42}
+                height={height - 42}
                 rx="1"
                 fill="none"
                 stroke="currentColor"
                 opacity=".35"
               />
               <path
-                d="M26 45V26H45m710 0h19v19M26 455v19h19m710 0h19v-19"
+                d={`M26 45V26H45M${width - 45} 26h19v19M26 ${height - 45}v19h19M${width - 45} ${height - 26}h19v-19`}
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -277,14 +280,14 @@ export function InkMap({
                     className={styles.pin}
                     href={href}
                     aria-current={currentId === id ? "page" : undefined}
-                    style={{ left: percent(x, 800), top: percent(y, 500) }}
+                    style={{ left: percent(x, width), top: percent(y, height) }}
                   >
                     <span className={styles.mark} aria-hidden="true" />
                     <span className={styles.name}>{title}</span>
                   </a>
                   {route && (
                     <svg
-                      viewBox="0 0 800 500"
+                      viewBox={`0 0 ${width} ${height}`}
                       className={styles.route}
                       aria-hidden="true"
                     >

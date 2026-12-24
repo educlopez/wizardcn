@@ -9,7 +9,7 @@ const still = "/social/og-image.png";
 const gif = "/social/og-animated.gif";
 const poster = "/social/og-animated-poster.png";
 const alt =
-  "Wizardcn: UI components, under a spell. A barn owl delivers a letter sealed in burgundy wax.";
+  "Wizardcn: UI components, under a spell. A letter sealed in burgundy wax on a desk at night, under the shadow of an owl.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),

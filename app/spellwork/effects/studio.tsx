@@ -35,7 +35,7 @@ const folios = [
 		number: "I",
 		art: "observatory",
 		description:
-			"A note from the rooftop register. The brass instrument tracks movement in the northern sky.",
+			"A note from the rooftop register. The telescope under the brass dome tracks the northern sky.",
 	},
 	{
 		title: "The Passage Atlas",
@@ -43,7 +43,7 @@ const folios = [
 		number: "II",
 		art: "atlas",
 		description:
-			"A folded plan of the lower archive, with routes inked between the stone corridors.",
+			"A folded plan of the North Cloister, with a compass and dividers left where the survey stopped.",
 	},
 	{
 		title: "The Lantern Room",
@@ -51,7 +51,7 @@ const folios = [
 		number: "III",
 		art: "lantern",
 		description:
-			"A field lantern for reading in the stacks. Its light passes through an engraved brass cage.",
+			"A field lantern for reading in the stacks. Its light passes through a cage of brass arches.",
 	},
 ] as const;
 function FolioStudio() {
@@ -117,7 +117,7 @@ function FolioStudio() {
 							<p>{leaf.description}</p>
 						</div>
 						<figure>
-							<img src={`/spellwork/art/${leaf.art}.svg`} alt="" />
+							<img src={`/spellwork/art/${leaf.art}.webp`} alt="" />
 							<figcaption>Plate {leaf.number}</figcaption>
 						</figure>
 					</article>

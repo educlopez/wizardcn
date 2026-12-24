@@ -36,7 +36,7 @@ export default function WizardcnHome() {
 						<UnfoldingMap />
 					</section>
 					<section className={s.book} id="spellbook" aria-labelledby="book-heading" data-folio-surface="ink">
-						<Heading id="book-heading" title="The whole library, bound." note="Drag a corner to turn the page. Every specimen on the right is live." />
+						<Heading id="book-heading" title="The whole library, bound." note="Drag a corner to turn the page. Every specimen is live." />
 						<InlineSpellbook />
 					</section>
 					<Cabinet />

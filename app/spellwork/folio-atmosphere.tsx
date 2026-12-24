@@ -48,7 +48,7 @@ export function FolioAtmosphere() {
 			canvas.height = Math.round(box.height * ratio);
 			draw();
 		};
-		// Nothing is drawn while only paper is on screen.
+		// Nothing is drawn while only paper is on screen, or the desk, which covers the ink itself.
 		const sight = new IntersectionObserver((entries) => {
 			for (const { target, isIntersecting } of entries)
 				if (isIntersecting) seen.add(target); else seen.delete(target);
@@ -65,7 +65,7 @@ export function FolioAtmosphere() {
 			if (!alive) return;
 			paint = getAtmosphereEngine();
 			resize.observe(canvas);
-			for (const section of host.querySelectorAll(':scope > [data-folio-surface="ink"]')) sight.observe(section);
+			for (const section of host.querySelectorAll(':scope > [data-folio-surface="ink"]:not([data-folio-still])')) sight.observe(section);
 		}).catch(() => undefined);
 		host.addEventListener("pointermove", aim, { passive: true });
 		host.addEventListener("pointerleave", reset);

@@ -39,4 +39,5 @@
 	gap: clamp(0.25rem, 3cqi, 2rem);
 }
 .pour { width: min(100%, 21rem); }
+.pour :is(label, output) { color: var(--potion-meter-text, inherit); }
 .map { width: 100%; min-width: 0; }
