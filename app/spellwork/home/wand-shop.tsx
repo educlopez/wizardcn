@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import Link from "next/link";
 import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-button";
 import { catalog } from "../docs/catalog";
+import { play } from "../sound/sound";
 import { still } from "../scrub";
 import { Heading } from "./heading";
 import { cutFor, mountWand, type Wand } from "./wand-engine";
@@ -102,6 +103,7 @@ export function WandShop() {
 
 	const choose = (index: number) => {
 		setChosen(index);
+		play("wand");
 		wand.current?.choose(cutFor(stock[index].slug));
 		slideTo(index, still() ? "instant" : "smooth");
 	};

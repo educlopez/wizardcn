@@ -5,6 +5,7 @@ import Link from "next/link";
 import "@fontsource/italianno/latin-400.css";
 import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-button";
 import { portraitCredits } from "./portraits";
+import { play } from "./sound/sound";
 import { still } from "./scrub";
 import type { Gate } from "./home/storm-engine";
 import s from "./folio-footer.module.css";
@@ -79,6 +80,7 @@ export function FolioFooter() {
 	const leave = () => {
 		if (!gate.current || still()) return top();
 		setLeaving("through");
+		play("whoosh");
 		gate.current.through();
 	};
 

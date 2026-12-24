@@ -32,7 +32,6 @@ export default async function ChartGallery({
 	if (!current) notFound();
 	return (
 		<main className={shell.wideMain} id="spellwork-content" tabIndex={-1}>
-			<p className={shell.kicker}>Data visualisation</p>
 			<h1>
 				{current[1]}
 				{family === "tooltip" ? "" : " charts"}

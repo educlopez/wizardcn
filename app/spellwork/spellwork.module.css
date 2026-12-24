@@ -73,8 +73,8 @@
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		padding-inline: clamp(1.15rem, 3.8vw, 4.65rem);
 	}
-	.bar > button { justify-self: end; }
 }
+.tools { display: flex; align-items: center; justify-self: end; gap: clamp(0.3rem, 1vw, 0.8rem); }
 .brand {
 	display: inline-grid;
 	align-items: center;
@@ -145,7 +145,7 @@
 }
 @media (max-width: 720px) {
 	.shell { --wizardcn-header-emblem-height: 56px; }
-	.bar { grid-template-columns: 1fr auto auto; gap: 0.5rem; }
+	.bar { grid-template-columns: 1fr auto; gap: 0.5rem; }
 	.bar > nav { display: none; }
 }
 

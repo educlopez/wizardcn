@@ -1,18 +1,18 @@
-import { Spellbook } from "../spellbook";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import registry from "@/registry.json";
+import { SpellworkAccordion } from "@/registry/default/spellwork-accordion/spellwork-accordion";
+import { SpellworkBreadcrumb } from "@/registry/default/spellwork-breadcrumb/spellwork-breadcrumb";
+import { SpellworkCodeBlock } from "@/registry/default/spellwork-code-block/spellwork-code-block";
 import { addCommand } from "../../../install";
 import { siteOrigin } from "../../../site";
-import { catalog } from "../catalog";
-import { SpellworkCodeBlock } from "@/registry/default/spellwork-code-block/spellwork-code-block";
-import { SpellworkAccordion } from "@/registry/default/spellwork-accordion/spellwork-accordion";
-import { SpellworkTabs } from "@/registry/default/spellwork-tabs/spellwork-tabs";
-import { SpellworkBreadcrumb } from "@/registry/default/spellwork-breadcrumb/spellwork-breadcrumb";
-import { SpellworkSheet } from "@/registry/default/spellwork-sheet/spellwork-sheet";
-import { Preview } from "../preview";
 import { EffectPreview } from "../../effects/studio";
 import { getFamiliarKind } from "../../familiars/selection";
+import { catalog } from "../catalog";
+import { Preview } from "../preview";
+import { Spellbook } from "../spellbook";
 import s from "../docs.module.css";
 
 type Props = {
@@ -32,125 +32,90 @@ export async function generateMetadata({ params }: Props) {
 	};
 }
 
-export default async function SpellworkComponent({
-	params,
-	searchParams,
-}: Props) {
+/** What the CLI brings along: other pieces of the registry, and packages from npm. */
+function needs(name: string) {
+	const item = registry.items.find((entry) => entry.name === name) as
+		| { files: unknown[]; dependencies?: string[]; registryDependencies?: string[] }
+		| undefined;
+	return {
+		files: item?.files.length ?? 0,
+		pieces: (item?.registryDependencies ?? []).map((entry) => entry.replace(/^@wizardcn\//, "").replace(/^.*\/r\/|\.json$/g, "")),
+		packages: item?.dependencies ?? [],
+	};
+}
+
+export default async function SpellworkComponent({ params, searchParams }: Props) {
 	const { slug } = await params;
-	const idx = catalog.findIndex((c) => c.slug === slug);
-	const item = catalog[idx];
+	const index = catalog.findIndex((c) => c.slug === slug);
+	const item = catalog[index];
 	if (!item) notFound();
-	const [prev, next] = [catalog[idx - 1], catalog[idx + 1]];
+	const [prev, next] = [catalog[index - 1], catalog[index + 1]];
 	const source = await readFile(join(process.cwd(), item.source), "utf8");
+	const { files, pieces, packages } = needs(item.name);
+	const effect = item.slug === "veil" || item.slug === "beam" || item.slug === "voice" || item.slug === "familiar";
 	return (
-		<>
-			<Spellbook
-				prev={prev && { href: prev.href, title: prev.title }}
-				next={next && { href: next.href, title: next.title }}
-				number={idx + 1}
-				crumb={
-					<SpellworkBreadcrumb
-						items={[
-							{ label: "Components", href: "/spellwork/docs" },
-							{ label: item.title, href: item.href },
-						]}
-					/>
-				}
-				intro={
-					<>
-						<h1>{item.title}</h1>
-						<p data-entry="" className={s.description}>
-							{item.description}
-						</p>
-					</>
-				}
-				preview={
-					<section id="preview" aria-labelledby="preview-title">
-						<h2 id="preview-title">Preview</h2>
-						<div className={s.preview} data-preview="">
-							{item.slug === "veil" ||
-							item.slug === "beam" ||
-							item.slug === "voice" ||
-							item.slug === "familiar" ? (
-								<EffectPreview
-									slug={item.slug}
-									initial={
-										item.slug === "familiar"
-											? getFamiliarKind((await searchParams).familiar)
-											: "owl"
-									}
-								/>
-							) : (
-								<Preview key={item.slug} slug={item.slug} />
-							)}
-						</div>
-					</section>
-				}
-				install={
-					<SpellworkSheet
-						openLabel="Install & code"
-						closeLabel="Close guide"
-						title={item.title + " guide"}
-						description="Install the component, copy an example or inspect the source."
-					>
-						<SpellworkTabs
-							label="Documentation examples"
-							variant="ink"
-							tabs={[
-								{
-									value: "install",
-									label: "Install",
-									content: (
-										<div className={s.installGuide}>
-											<p>
-												Run this from a project already configured for shadcn.
-											</p>
-											<SpellworkCodeBlock
-												layout="command"
-												code={addCommand(item.name, siteOrigin)}
-												label="install command"
-											/>
-											<a className={s.json} href={"/r/" + item.name + ".json"}>
-												View registry JSON
-											</a>
-										</div>
-									),
-								},
-								{
-									value: "example",
-									label: "Example",
-									content: (
-										<SpellworkCodeBlock
-											code={item.example}
-											label="usage example"
-										/>
-									),
-								},
-								{
-									value: "source",
-									label: "Source",
-									content: (
-										<SpellworkAccordion
-											items={[
-												{
-													id: "component",
-													label: "View component source",
-													content: (
-														<SpellworkCodeBlock
-															code={source}
-															label="component source"
-														/>
-													),
-												},
-											]}
-										/>
-									),
-								},
-							]}
+		<article className={s.page}>
+			<header className={s.intro}>
+				<SpellworkBreadcrumb
+					items={[
+						{ label: "Components", href: "/spellwork/docs" },
+						{ label: item.group, href: `/spellwork/docs#${item.group.toLowerCase()}` },
+						{ label: item.title, href: item.href },
+					]}
+				/>
+				<h1>{item.title}</h1>
+				<p className={s.description}>{item.description}</p>
+			</header>
+			<section id="preview" className={s.stage} aria-label="Preview">
+				<div className={s.preview} data-preview="">
+					{effect ? (
+						<EffectPreview
+							slug={item.slug as "veil" | "beam" | "voice" | "familiar"}
+							initial={item.slug === "familiar" ? getFamiliarKind((await searchParams).familiar) : "owl"}
 						/>
-					</SpellworkSheet>
-				}
-			/>
-		</>
+					) : (
+						<Preview key={item.slug} slug={item.slug} />
+					)}
+				</div>
+			</section>
+			<div className={s.reading}>
+				<section id="install" aria-labelledby="install-title">
+					<h2 id="install-title">Install</h2>
+					<p>Run this in a project already set up for shadcn.</p>
+					<SpellworkCodeBlock layout="command" code={addCommand(item.name, siteOrigin)} label="install command" />
+				</section>
+				<section id="usage" aria-labelledby="usage-title">
+					<h2 id="usage-title">Usage</h2>
+					<SpellworkCodeBlock code={item.example} label="usage example" />
+				</section>
+				<section id="source" aria-labelledby="source-title">
+					<h2 id="source-title">Source</h2>
+					<SpellworkAccordion
+						items={[{ id: "component", label: item.source.split("/").pop() ?? "Component", content: <SpellworkCodeBlock code={source} label="component source" /> }]}
+					/>
+				</section>
+			</div>
+			<aside className={s.margin} aria-label="About this component">
+				<nav aria-label="On this page">
+					<a href="#install">Install</a>
+					<a href="#usage">Usage</a>
+					<a href="#source">Source</a>
+				</nav>
+				<dl>
+					<div><dt>Copies</dt><dd>{files === 1 ? "1 file" : `${files} files`}</dd></div>
+					{pieces.length > 0 && <div><dt>Brings</dt><dd>{pieces.join(", ")}</dd></div>}
+					{packages.length > 0 && <div><dt>Packages</dt><dd>{packages.join(", ")}</dd></div>}
+				</dl>
+				<div className={s.elsewhere}>
+					<a href={`https://github.com/educlopez/wizardcn/blob/main/${item.source}`}>View on GitHub</a>
+					<a href={`/r/${item.name}.json`}>Registry JSON</a>
+				</div>
+				<Spellbook number={index + 1} />
+			</aside>
+			<nav className={s.adjacent} aria-label="Adjacent components">
+				{prev && <Link href={prev.href} rel="prev"><small>Previous</small>{prev.title}</Link>}
+				{next && <Link href={next.href} rel="next"><small>Next</small>{next.title}</Link>}
+			</nav>
+		</article>
 	);
 }

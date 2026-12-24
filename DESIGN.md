@@ -22,6 +22,8 @@ Every control is made of six materials, lit by the same room: a leaded window to
 | Panel | It holds or opens. Night lacquer with a brass hairline. | Card, menu, popover, calendar, dialog |
 | Parchment | You read it as a page. | Letter, map, folio tab, page sections |
 
+On the site, each material also has its own sound, off until someone turns it on. The registry components stay silent unless a prop asks for sound.
+
 Focus is candlelight, on every control. Red is wax, or an error with a message. Do not add a seventh material for one component.
 
 ## Reuse and scope

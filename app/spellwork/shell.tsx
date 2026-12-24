@@ -4,6 +4,7 @@ import { CatalogSearch } from "./docs/catalog-search";
 import { catalog } from "./docs/catalog";
 import { SpellworkChapterLink } from "./chapter-link";
 import { SiteMenu } from "./site-menu";
+import { SoundSwitch } from "./sound/sound-layer";
 import { SpellworkVeilProvider } from "@/registry/default/spellwork-veil/spellwork-veil";
 import "@/registry/default/spellwork-foundations/spellwork-foundations.css";
 import s from "./spellwork.module.css";
@@ -47,59 +48,62 @@ export default function SpellworkShell({ children }: { children: ReactNode }) {
 								),
 							)}
 						</nav>
-						<CatalogSearch
-							entries={[
-								...catalog.map(({ href, title, description, group }) => ({
-									href,
-									title,
-									detail: description,
-									group,
-								})),
-								{
-									href: "/spellwork/docs/system",
-									title: "Foundations",
-									detail:
-										"Shared scrollbars, edge fades, typography and sizing.",
-									group: "System",
-									keywords: "tokens motion font fluid",
-								},
-								{
-									href: "/spellwork/blocks",
-									title: "Blocks",
-									detail:
-										"Dashboard, grouped navigation, login and signup patterns.",
-									group: "Patterns",
-									keywords: "data SaaS reports forms",
-								},
-								{
-									href: "/spellwork/charts/area",
-									title: "Charts",
-									detail:
-										"Area, bar, line, pie, radar, radial charts and tooltip recipes.",
-									group: "Data",
-								},
-								{
-									href: "/spellwork/skills",
-									title: "Skills",
-									detail:
-										"Agent guidance for composing and illustrating Spellwork.",
-									group: "System",
-								},
-								{
-									href: "/spellwork/docs/coverage",
-									title: "Catalog coverage",
-									detail: "Compare Spellwork with the shadcn/ui catalog.",
-									group: "System",
-								},
-								{
-									href: "/r/registry.json",
-									title: "Registry index",
-									detail: "Machine-readable installation manifest.",
-									group: "System",
-								},
-							]}
-						/>
-						<SiteMenu links={nav} />
+						<div className={s.tools}>
+							<SoundSwitch />
+							<CatalogSearch
+								entries={[
+									...catalog.map(({ href, title, description, group }) => ({
+										href,
+										title,
+										detail: description,
+										group,
+									})),
+									{
+										href: "/spellwork/docs/system",
+										title: "Foundations",
+										detail:
+											"Shared scrollbars, edge fades, typography and sizing.",
+										group: "System",
+										keywords: "tokens motion font fluid",
+									},
+									{
+										href: "/spellwork/blocks",
+										title: "Blocks",
+										detail:
+											"Dashboard, grouped navigation, login and signup patterns.",
+										group: "Patterns",
+										keywords: "data SaaS reports forms",
+									},
+									{
+										href: "/spellwork/charts/area",
+										title: "Charts",
+										detail:
+											"Area, bar, line, pie, radar, radial charts and tooltip recipes.",
+										group: "Data",
+									},
+									{
+										href: "/spellwork/skills",
+										title: "Skills",
+										detail:
+											"Agent guidance for composing and illustrating Spellwork.",
+										group: "System",
+									},
+									{
+										href: "/spellwork/docs/coverage",
+										title: "Catalog coverage",
+										detail: "Compare Spellwork with the shadcn/ui catalog.",
+										group: "System",
+									},
+									{
+										href: "/r/registry.json",
+										title: "Registry index",
+										detail: "Machine-readable installation manifest.",
+										group: "System",
+									},
+								]}
+							/>
+							<SiteMenu links={nav} />
+						</div>
 					</div>
 				</header>
 				{children}

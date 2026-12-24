@@ -4,13 +4,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { SealedLetter } from "@/registry/default/sealed-letter/sealed-letter";
 import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-button";
 import { still } from "../scrub";
+import { play, useSound } from "../sound/sound";
 import { Opening } from "./opening";
 import { InstallCommand } from "./install-command";
 import s from "./hero.module.css";
 
 /** A letter on a desk at night. The storm is outside: its lightning lights the table through the window. */
 export function Hero({ origin }: { origin: string }) {
-	const [sound, setSound] = useState(false);
+	const sound = useSound();
 	const desk = useRef<HTMLElement>(null);
 	const lightning = useRef<HTMLImageElement>(null);
 	// The letter waits until the clouds have opened.
@@ -24,6 +25,7 @@ export function Hero({ origin }: { origin: string }) {
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		const strike = () => {
 			const force = 0.3 + Math.random() * 0.5;
+			if (!document.hidden) play("thunder", force);
 			if (!document.hidden) bolt.animate(
 				[{ opacity: 0 }, { opacity: force, offset: 0.06 }, { opacity: force * 0.15, offset: 0.16 }, { opacity: force * 0.8, offset: 0.22 }, { opacity: 0 }],
 				{ duration: 900, easing: "ease-out" },
@@ -65,13 +67,6 @@ export function Hero({ origin }: { origin: string }) {
 				{/* The owl that brought it is only ever seen as a shadow on the wood. */}
 				<img className={s.owl} src="/spellwork/art/owl-shadow.webp" width="720" height="390" alt="" />
 			</div>
-			<button type="button" className={s.sound} aria-pressed={sound} onClick={() => setSound(!sound)}>
-				<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-					<path d="M3 8v4h3l4 3V5L6 8H3Z" />
-					<path d={sound ? "M13 7a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" : "m13 8 4 4m0-4-4 4"} />
-				</svg>
-				Wax sound
-			</button>
 			<Opening onArrive={arrive} />
 		</section>
 	);

@@ -1,0 +1,13 @@
+.sound {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	color: #bec9d0;
+	border-radius: 0.4rem;
+	cursor: pointer;
+	transition: color 160ms ease;
+}
+.sound:hover, .sound[aria-pressed="true"] { color: #ffdcab; }
+.sound:focus-visible { outline: 2px solid #f3bc8a; outline-offset: -2px; }

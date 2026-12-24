@@ -104,24 +104,6 @@
 .invitation { display: grid; justify-items: center; gap: 0.65rem; padding-block: 0.6rem; text-align: center; color: #38261f; }
 .invitation h2 { font: 600 clamp(1.3rem, 2vw, 1.75rem) / 1.15 var(--wz-font-engraved); }
 .invitation p { max-width: 19rem; line-height: 1.5; }
-.sound {
-	position: absolute;
-	z-index: 3;
-	right: max(var(--folio-pad), var(--gutter));
-	bottom: calc(var(--soak) + 1.6rem);
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	min-height: 44px;
-	padding-inline: 0.8rem;
-	color: #d3dadb;
-	font-size: 0.875rem;
-	text-shadow: 0 0 0.6rem #05080c, 0 0 0.2rem #05080c;
-	cursor: pointer;
-	transition: opacity 900ms ease 250ms, color 160ms ease;
-}
-.sound:hover, .sound[aria-pressed="true"] { color: var(--wz-brass-200); }
-
 @media (prefers-reduced-motion: no-preference) {
 	/* A flame jumps rather than glides, and a few steps are cheap to paint. */
 	.glow { animation: gutter 3.1s steps(4) infinite; }
@@ -156,10 +138,10 @@
 @keyframes settle { from { opacity: 0; transform: translate(-9%, 13%) rotate(-6deg) scale(1.08); } }
 @keyframes descend { from { transform: translate(-50%, -48.2%) scale(1.2); } }
 
-:global([data-opening]) :is(.copy, .sound) { opacity: 0; }
+:global([data-opening]) .copy { opacity: 0; }
 :global([data-opening]) .desk { min-height: calc(100lvh + var(--soak)); }
 /* The emblem crosses first, then the words come up. */
-:global([data-landing]) :is(.copy, .sound) { transition-delay: 1000ms; }
+:global([data-landing]) .copy { transition-delay: 1000ms; }
 
 /* Words above, desk below. */
 @media (max-width: 860px) {
@@ -176,6 +158,5 @@
 	.plate { mask-image: linear-gradient(#0000, #000 22%); }
 	.letter { --wide: min(44%, 78vw, 31rem); left: calc(69.5% - var(--wide) / 2); top: 60%; width: var(--wide); }
 	.copy h1 { font-size: clamp(2.3rem, 6.6vw, 3.9rem); }
-	.sound { position: relative; right: auto; bottom: auto; justify-self: center; margin-top: -3.2rem; }
 	@keyframes descend { from { transform: translate(-68%, 0) scale(1.15); } }
 }

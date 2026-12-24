@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { catalog } from "./catalog";
+import { play } from "../sound/sound";
 import { Preview } from "./preview";
 import { EffectPreview } from "../effects/studio";
 import { createBook, capture } from "./paper";
@@ -151,6 +152,7 @@ export default function BookReader({ initial, opening }: { initial: number; open
 			if (progress < 1) engine.current?.open(progress);
 			else {
 				done = true;
+				play("page");
 				queueMicrotask(finish);
 			}
 		});
@@ -162,6 +164,7 @@ export default function BookReader({ initial, opening }: { initial: number; open
 	function begin(dir: number) {
 		if (shut || turn.current || !catalog[index + dir]) return;
 		stopInk.current?.();
+		play("page");
 		turn.current = { dir, p: 0, rise: 0, ready: false, frame: 0 };
 		setTarget(index + dir);
 	}
@@ -239,7 +242,9 @@ export default function BookReader({ initial, opening }: { initial: number; open
 	function go(dir: number) {
 		if (turn.current) return;
 		if (quiet() || !engine.current) {
-			if (catalog[index + dir]) setIndex(index + dir);
+			if (!catalog[index + dir]) return;
+			play("page");
+			setIndex(index + dir);
 			return;
 		}
 		begin(dir);

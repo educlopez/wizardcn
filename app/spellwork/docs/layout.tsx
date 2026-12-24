@@ -2,11 +2,7 @@ import type { ReactNode } from "react";
 import { CatalogNav } from "./catalog-nav";
 import s from "./docs.module.css";
 
-export default function SpellworkDocsLayout({
-	children,
-}: {
-	children: ReactNode;
-}) {
+export default function SpellworkDocsLayout({ children }: { children: ReactNode }) {
 	return (
 		<div className={s.layout}>
 			<CatalogNav />
