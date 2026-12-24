@@ -1,15 +1,15 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/registry/default/tokens/tokens.css";
-import { openingScript } from "./spellwork/home/opening-script";
+import { openingScript } from "./(site)/home/opening-script";
 import { site, siteOrigin } from "./site";
 import "./globals.css";
 
-const still = "/social/og-image.png";
+const still = site.image;
 const gif = "/social/og-animated.gif";
 const poster = "/social/og-animated-poster.png";
-const alt =
-  "Wizardcn: UI components, under a spell. A letter sealed in burgundy wax on a desk at night, under the shadow of an owl.";
+const alt = site.imageAlt;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -51,7 +51,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: openingScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

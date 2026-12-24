@@ -11,7 +11,7 @@ metadata:
 
 Use this workflow for screens built with Wizardcn. It does not restyle your shadcn theme, and it does not invent product actions.
 
-1. Find the mechanic in the request or the product spec. Look for a component, block or chart that already does that job in the catalog at `https://wizardcn.educalvolopez.com/spellwork/docs`. Ask when a product rule has no source.
+1. Find the mechanic in the request or the product spec. Look for a component, block or chart that already does that job in the catalog at `https://wizardcn.educalvolopez.com/docs`. Ask when a product rule has no source.
 2. Install only what you need with `npx shadcn@latest add "https://wizardcn.educalvolopez.com/r/<item>.json"`. Files land in `components/wizardcn/`, except Sealed Letter, which lands in `components/sealed-letter/`. Read the new files before importing them.
 3. Choose the material by what the part does:
    - **Well**, dark with a brass lip: you write or choose here.

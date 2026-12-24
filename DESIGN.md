@@ -28,7 +28,7 @@ Focus is candlelight, on every control. Red is wax, or an error with a message. 
 
 ## Reuse and scope
 
-- **Use the live catalog for public examples.** Its routes come from [catalog.ts](app/spellwork/docs/catalog.ts) and its sibling catalogs; [registry.json](registry.json) is the source for installable names and files. Prop types in the linked implementation win if a note or example differs.
+- **Use the live catalog for public examples.** Its routes come from [catalog.ts](app/(site)/docs/catalog.ts) and its sibling catalogs; [registry.json](registry.json) is the source for installable names and files. Prop types in the linked implementation win if a note or example differs.
 - **Do not copy the landing's art direction into an app.** Use registry controls for controls. Keep the landing’s choreography and effects outside library-wide style changes.
 - **Do not use a raw button to imitate the registry.** Use `SpellworkButton` for actions and `SpellworkButton href` for button-styled navigation. Keep ordinary text navigation as a link. A native control inside `SpellworkField` is intentional when no component matches.
 - **Use one full-intensity primary action per view or panel.** Use `quiet` on secondary buttons so their effects do not compete. No invented `variant` or `size` on `SpellworkButton`.
@@ -39,4 +39,4 @@ Focus is candlelight, on every control. Red is wax, or an error with a message. 
 
 - [Foundations implementation](registry/default/spellwork-foundations/spellwork-foundations.css)
 - [Shared control materials](registry/source/charm-materials.css) and [their finish](registry/source/charm-finish.css)
-- [Catalog and live previews](app/spellwork/docs/catalog.ts)
+- [Catalog and live previews](app/(site)/docs/catalog.ts)

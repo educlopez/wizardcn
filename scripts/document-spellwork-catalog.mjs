@@ -10,7 +10,7 @@ const seen = new Set();
 const exampleSources = ["catalog.ts", "catalog-more.ts", "catalog-final.ts"];
 
 for (const file of exampleSources) {
-	const path = "app/spellwork/docs/" + file;
+	const path = "app/(site)/docs/" + file;
 	const source = ts.createSourceFile(file, await read(path), ts.ScriptTarget.Latest, true);
 	const visit = (node) => {
 		if (ts.isArrayLiteralExpression(node) && node.elements.length === 4 && node.elements.every(ts.isStringLiteral)) {
@@ -22,7 +22,7 @@ for (const file of exampleSources) {
 			if (!groups.has(group)) groups.set(group, []);
 			const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
 			const description = item.description?.replaceAll("|", "\\|") ?? "";
-			groups.get(group).push(`| [${exports}](../../${item.files[0].path}) | ${description} | \`/spellwork/docs/${slug}\` · [Usage](../../${path}#L${line}) |`);
+			groups.get(group).push(`| [${exports}](../../${item.files[0].path}) | ${description} | \`/docs/${slug}\` · [Usage](../../${path}#L${line}) |`);
 		}
 		ts.forEachChild(node, visit);
 	};
@@ -40,7 +40,7 @@ const contents = [
 	"",
 	"Generated from `registry.json` and the live catalog source. Do not edit rows: run `node scripts/document-spellwork-catalog.mjs` to refresh, or add `--check` to verify it. Props (including variants, sizes and defaults) are defined by the linked implementation.",
 	"",
-	`This inventory includes ${seen.size} catalog entries. [Foundations](../../app/spellwork/docs/system/page.tsx), [blocks](../../app/spellwork/blocks/page.tsx) and [chart families](../../app/spellwork/charts/page.tsx) have separate indexes.`,
+	`This inventory includes ${seen.size} catalog entries. [Foundations](../../app/(site)/docs/foundations/page.tsx), [blocks](../../app/(site)/blocks/page.tsx) and [chart families](../../app/(site)/charts/page.tsx) have separate indexes.`,
 	"",
 	...Array.from(groups, ([group, rows]) => [
 		"## " + group, "", "| Component source | Purpose | Live route and existing example |", "| --- | --- | --- |", ...rows, "",

@@ -1,18 +1,19 @@
 import type { Metadata, ResolvingMetadata } from "next";
+import { StructuredData } from "./seo";
 import { site, siteOrigin } from "./site";
-import { FolioAtmosphere } from "./spellwork/folio-atmosphere";
-import { InkEdges } from "./spellwork/ink-edge";
-import { FolioFooter } from "./spellwork/folio-footer";
-import { FolioMotionProvider } from "./spellwork/folio-motion";
-import SpellworkShell from "./spellwork/shell";
-import { Cabinet } from "./spellwork/home/cabinet";
-import { WandShop } from "./spellwork/home/wand-shop";
-import { Hero } from "./spellwork/home/hero";
-import { InlineSpellbook } from "./spellwork/home/inline-spellbook";
-import { Heading } from "./spellwork/home/heading";
-import { UnfoldingMap } from "./spellwork/home/unfolding-map";
-import { SmoothScroll } from "./spellwork/smooth-scroll";
-import s from "./spellwork/home/home.module.css";
+import { FolioAtmosphere } from "./(site)/folio-atmosphere";
+import { InkEdges } from "./(site)/ink-edge";
+import { FolioFooter } from "./(site)/folio-footer";
+import { FolioMotionProvider } from "./(site)/folio-motion";
+import SpellworkShell from "./(site)/shell";
+import { Cabinet } from "./(site)/home/cabinet";
+import { WandShop } from "./(site)/home/wand-shop";
+import { Hero } from "./(site)/home/hero";
+import { InlineSpellbook } from "./(site)/home/inline-spellbook";
+import { Heading } from "./(site)/home/heading";
+import { UnfoldingMap } from "./(site)/home/unfolding-map";
+import { SmoothScroll } from "./(site)/smooth-scroll";
+import s from "./(site)/home/home.module.css";
 
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
 	const defaults = await parent;
@@ -25,6 +26,25 @@ export async function generateMetadata(_: unknown, parent: ResolvingMetadata): P
 export default function WizardcnHome() {
 	return (
 		<SpellworkShell>
+			<StructuredData
+				data={{
+					"@context": "https://schema.org",
+					"@graph": [
+						{ "@type": "WebSite", name: site.name, url: siteOrigin, description: site.description },
+						{
+							"@type": "SoftwareSourceCode",
+							name: site.name,
+							description: site.description,
+							url: siteOrigin,
+							codeRepository: "https://github.com/educlopez/wizardcn",
+							programmingLanguage: "TypeScript",
+							runtimePlatform: "React",
+							license: "https://opensource.org/license/mit",
+							author: { "@type": "Person", name: "Eduardo Calvo", url: "https://educalvolopez.com" },
+						},
+					],
+				}}
+			/>
 			<main className={s.home} aria-label={site.name} data-wizardcn-home="" id="spellwork-content" tabIndex={-1}>
 				<FolioMotionProvider>
 					<SmoothScroll />
