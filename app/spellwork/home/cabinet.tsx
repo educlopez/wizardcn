@@ -6,6 +6,7 @@ import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-b
 import { SpellworkFamiliar, familiarKinds, type FamiliarKind } from "@/registry/default/spellwork-familiar/spellwork-familiar";
 import { PotionBench } from "../signature/previews";
 import { InkEdges } from "../ink-edge";
+import { play } from "../sound/sound";
 import { Heading } from "./heading";
 import s from "./home.module.css";
 
@@ -15,6 +16,7 @@ export function Cabinet() {
 	const rest = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 	const call = (kind: FamiliarKind) => {
 		clearTimeout(rest.current);
+		play(kind);
 		setCalled(null);
 		requestAnimationFrame(() => setCalled(kind));
 		rest.current = setTimeout(() => setCalled(null), 2600);

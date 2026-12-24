@@ -1,14 +1,3 @@
-.toolbar {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 0.65rem;
-	flex-wrap: wrap;
-	margin-bottom: 1.75rem;
-}
-.toolbar ~ nav {
-	margin-top: 1rem;
-}
 .overlay {
 	position: fixed;
 	inset: 0;

@@ -7,12 +7,13 @@ import { SealedLetter } from "@/registry/default/sealed-letter/sealed-letter";
 import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-button";
 import { SpellworkSlider } from "@/registry/default/spellwork-slider/spellwork-slider";
 import { SpellworkSwitch } from "@/registry/default/spellwork-switch/spellwork-switch";
+import { setSound, useSound } from "../sound/sound";
 import { CloisterMap } from "./floor-plan";
 import s from "./signature.module.css";
 
 function LetterPreview() {
 	const [open, setOpen] = useState(false);
-	const [sound, setSound] = useState(false);
+	const sound = useSound();
 	return (
 		<div className={s.stack}>
 			<SealedLetter className={s.letter} open={open} onOpenChange={setOpen} sound={sound}>
@@ -30,10 +31,11 @@ function LetterPreview() {
 }
 
 function OwlPreview() {
+	const sound = useSound();
 	const [dispatch, setDispatch] = useState(1);
 	return (
 		<div className={s.stack}>
-			<OwlPost key={dispatch} className={s.owl} postmark={`North tower · No. ${dispatch}`}>
+			<OwlPost key={dispatch} sound={sound} className={s.owl} postmark={`North tower · No. ${dispatch}`}>
 				<div className={s.message}>
 					<h3>Your report has arrived</h3>
 					<p>The latest observations are ready to read.</p>
@@ -65,7 +67,7 @@ export function PotionBench({ pour = false }: { pour?: boolean }) {
 				<PotionMeter label="Storage used" value={used} tone="moonwater" />
 				<PotionMeter label="Credits left" value={100 - used} tone="ember" />
 			</div>
-			<div className={s.pour}>
+			<div className={s.pour} data-sound="pour">
 				<SpellworkSlider label="Pour" value={used} onChange={(e) => setUsed(Number(e.currentTarget.value))} format={(n) => `${n}%`} />
 			</div>
 		</div>

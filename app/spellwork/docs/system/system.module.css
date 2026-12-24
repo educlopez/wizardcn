@@ -1,11 +1,5 @@
-.kicker {
-	margin: 0;
-	color: var(--sw-brass);
-	font: 0.72rem var(--sw-font-code);
-	text-transform: uppercase;
-	letter-spacing: 0.13em;
-}
 .intro {
+	margin-top: 0.55rem;
 	color: var(--sw-muted);
 }
 .index {

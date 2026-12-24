@@ -25,7 +25,6 @@ const materials = [
 export default function SystemPage() {
 	return (
 		<>
-			<p className={s.kicker}>Design system / 01</p>
 			<h1>Foundations</h1>
 			<p className={`${s.intro} sw-text sw-measure`} data-type="lead">
 				Start with paper, ink and a consistent rhythm. Add light and motion only

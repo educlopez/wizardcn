@@ -8,7 +8,6 @@ export default async function BlocksPage() {
 	const sources = await readBlockSources();
 	return (
 		<main className={s.wideMain} id="spellwork-content" tabIndex={-1}>
-			<p className={s.kicker}>Pattern library</p>
 			<h1>Building blocks for real apps.</h1>
 			<p className={s.lead}>
 				Preview a block, try a narrower viewport, or inspect the registry files

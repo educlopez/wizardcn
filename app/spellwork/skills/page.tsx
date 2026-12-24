@@ -18,7 +18,6 @@ export default async function SkillsPage() {
 	);
 	return (
 		<main className={s.wideMain} id="spellwork-content" tabIndex={-1}>
-			<p className={s.kicker}>For your coding agent</p>
 			<h1>Skills</h1>
 			<p className={s.lead}>
 				Two instruction files that teach an agent to build with Wizardcn: which

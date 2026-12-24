@@ -76,13 +76,12 @@ const match = (name: string) =>
 	);
 const ready = upstream.filter(match).length;
 
-export const metadata = { title: "Catalog coverage · Wizardcn" };
+export const metadata = { title: "Compared with shadcn/ui · Wizardcn" };
 
 export default function CoveragePage() {
 	return (
 		<>
-			<p className={s.crumb}>Components / Coverage</p>
-			<h1>Catalog coverage</h1>
+			<h1>Compared with shadcn/ui</h1>
 			<p className={s.description}>
 				{ready} of {upstream.length} components in the{" "}
 				<a
@@ -91,8 +90,7 @@ export default function CoveragePage() {
 				>
 					shadcn/ui catalog
 				</a>{" "}
-				have a Spellwork installation and preview. Spellwork originals are not
-				counted toward upstream coverage.
+				have a counterpart here.
 			</p>
 			<ul className={s.coverage}>
 				{upstream.map((name) => {
@@ -104,9 +102,7 @@ export default function CoveragePage() {
 							) : (
 								<span>{name}</span>
 							)}
-							<small data-ready={Boolean(entry)}>
-								{entry ? "Has a Spellwork entry" : "Pending"}
-							</small>
+							{!entry && <small>Not yet</small>}
 						</li>
 					);
 				})}
