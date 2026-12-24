@@ -12,12 +12,14 @@ export type ParchmentOpening = (set: (progress: number) => void) => () => void;
 
 export function Parchment({ opening }: { opening?: ParchmentOpening }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const cover = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<State>("waiting");
 
   useEffect(() => {
     const element = canvas.current;
+    const veil = cover.current;
     const scene = element?.parentElement;
-    if (!element || !scene) return;
+    if (!element || !veil || !scene) return;
     const flat = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ended = new AbortController();
     let mounted = true;
@@ -40,10 +42,11 @@ export function Parchment({ opening }: { opening?: ParchmentOpening }) {
     void import("./parchment-engine")
       .then(({ mountParchment }) => {
         if (!mounted) return;
-        sheet = mountParchment(element, {
+        sheet = mountParchment(element, veil, {
           flat,
           onFlat: () => {
             setState("inking");
+            sheet?.soak();
             dry = setTimeout(() => setState("open"), 1700);
           },
         });
@@ -55,14 +58,14 @@ export function Parchment({ opening }: { opening?: ParchmentOpening }) {
             release?.();
             release = undefined;
             sheet?.hold(1);
-            scene.style.removeProperty("--wz-ink-spread");
+            sheet?.soak(1);
             setState("open");
           };
           // The sheet lies flat first; the ink takes the last part of the way.
           release = opening((progress) => {
             sheet?.hold(Math.min(1, progress / 0.66));
             const ink = Math.min(1, Math.max(0, (progress - 0.6) / 0.4));
-            scene.style.setProperty("--wz-ink-spread", ink.toFixed(3));
+            sheet?.soak(ink);
             setState(ink <= 0 ? "folded" : ink < 1 ? "soaking" : "open");
           });
           scene.addEventListener("focusin", finish, { once: true, signal: ended.signal });
@@ -85,11 +88,14 @@ export function Parchment({ opening }: { opening?: ParchmentOpening }) {
   }, [opening]);
 
   return (
-    <canvas
-      ref={canvas}
-      aria-hidden="true"
-      className={styles.sheet}
-      data-sheet={state}
-    />
+    <>
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className={styles.sheet}
+        data-sheet={state}
+      />
+      <canvas ref={cover} aria-hidden="true" className={styles.veil} />
+    </>
   );
 }

@@ -141,17 +141,23 @@ const ease = (t: number) => {
   return v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2;
 };
 const DURATION = 1500;
+const SOAK = 1600;
+/** Where the ink comes through first, as fractions of the sheet. */
+const DROPS = [[0.5, 0.52], [0.21, 0.27], [0.8, 0.22], [0.74, 0.76], [0.16, 0.81]] as const;
 
 export type ParchmentSheet = {
   open: () => void;
   /** Holds the sheet at a point between folded (0) and flat (1). */
   hold: (progress: number) => void;
+  /** Lets the ink through, up to a point between 0 and 1. Without one it soaks by itself. */
+  soak: (amount?: number) => void;
   dispose: () => void;
 };
 
 /** Draws the sheet once, folded or flat, and again only while it opens. */
 export function mountParchment(
   canvas: HTMLCanvasElement,
+  cover: HTMLCanvasElement,
   { flat, onFlat }: { flat: boolean; onFlat: () => void },
 ): ParchmentSheet | null {
   renderer ??= createRenderer();
@@ -180,6 +186,33 @@ export function mountParchment(
       paint();
     }
   };
+  /* The ink is already on the sheet, under a copy of the paper. Opening holes in the copy
+     costs far less than masking the drawing, which browsers redraw for every step. */
+  const veil = cover.getContext("2d");
+  let soaking = 0, amount = -1;
+  const part = (next: number) => {
+    if (!veil || next === amount) return;
+    amount = next;
+    const { width, height } = canvas;
+    const covered = next > 0 && next < 1;
+    if (cover.width !== (covered ? width : 1)) cover.width = covered ? width : 1;
+    if (cover.height !== (covered ? height : 1)) cover.height = covered ? height : 1;
+    if (!covered) return;
+    veil.globalCompositeOperation = "copy";
+    veil.drawImage(canvas, 0, 0);
+    veil.globalCompositeOperation = "destination-out";
+    for (const [u, v] of DROPS) {
+      const x = u * width, y = v * height;
+      const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
+      const far = next * 0.74 * reach, near = Math.max(0, far - 0.09 * reach);
+      if (far < 1) continue;
+      const hole = veil.createRadialGradient(x, y, near, x, y, far);
+      hole.addColorStop(0, "#000");
+      hole.addColorStop(1, "#0000");
+      veil.fillStyle = hole;
+      veil.fillRect(x - far, y - far, far * 2, far * 2);
+    }
+  };
   const watcher = new ResizeObserver(size);
   watcher.observe(canvas);
   size();
@@ -205,8 +238,20 @@ export function mountParchment(
       progress = next;
       paint();
     },
+    soak(next) {
+      cancelAnimationFrame(soaking);
+      if (next !== undefined) return part(next);
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - start) / SOAK));
+        part(Math.max(0.001, 1 - (1 - t) ** 1.6));
+        if (t < 1) soaking = requestAnimationFrame(tick);
+      };
+      tick(start);
+    },
     dispose() {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(soaking);
       watcher.disconnect();
     },
   };
