@@ -67,7 +67,7 @@
 	align-items: center;
 	grid-area: 1 / 1;
 }
-@media (min-width: 980px) {
+@media (min-width: 1120px) {
 	.bar {
 		max-width: none;
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -75,6 +75,9 @@
 	}
 }
 .tools { display: flex; align-items: center; justify-self: end; gap: clamp(0.3rem, 1vw, 0.8rem); }
+.github { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: #bec9d0; border-radius: 0.4rem; transition: color 160ms ease; }
+.github:hover { color: #ffdcab; }
+.github:focus-visible { outline: 2px solid #f3bc8a; outline-offset: -2px; }
 .brand {
 	display: inline-grid;
 	align-items: center;
@@ -147,6 +150,8 @@
 	.shell { --wizardcn-header-emblem-height: 56px; }
 	.bar { grid-template-columns: 1fr auto; gap: 0.5rem; }
 	.bar > nav { display: none; }
+	/* On a phone it is in the menu. */
+	.github { display: none; }
 }
 
 /* Skills */

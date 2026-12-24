@@ -167,6 +167,6 @@
 		display: none;
 	}
 }
-@media (max-width: 720px) {
-	.trigger .keys { display: none; }
+@media (max-width: 1119px) {
+	.trigger .keys, .full { display: none; }
 }
