@@ -116,7 +116,6 @@
 .scene {
   position: relative;
   min-width: 42rem;
-  aspect-ratio: 8 / 5;
   isolation: isolate;
   background:
     var(--wz-brass-grain),
@@ -515,6 +514,18 @@
   from {
     --wz-ink-spread: 0;
   }
+}
+
+/* Nothing walks on a folded sheet, so there is nothing to stop yet. */
+.map:has([data-sheet="folded"]) .pause {
+  visibility: hidden;
+}
+/* A tall sheet fits a narrow page, so nothing scrolls sideways. */
+.scene[data-tall] {
+  min-width: 0;
+}
+.root:has(.scene[data-tall]) .hint {
+  display: none;
 }
 
 /* Bare: the sheet lies straight on the page, with nothing under it. */

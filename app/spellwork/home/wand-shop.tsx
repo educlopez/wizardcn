@@ -32,6 +32,8 @@ export function WandShop() {
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const shop = useRef<HTMLElement>(null);
 	const wall = useRef<HTMLDivElement>(null);
+	const shelves = useRef<HTMLDivElement>(null);
+	const boxes = useRef<(HTMLButtonElement | null)[]>([]);
 	const wand = useRef<Wand | null>(null);
 	const piece = stock[chosen];
 	const cut = cutFor(piece.slug);
@@ -47,6 +49,14 @@ export function WandShop() {
 			wand.current = null;
 		};
 	}, []);
+
+	// On a phone the shelves slide sideways: bring the box to the middle.
+	const slideTo = (index: number, behavior: ScrollBehavior) => {
+		const row = shelves.current, pile = boxes.current[index]?.parentElement;
+		if (row && pile && row.scrollWidth > row.clientWidth + 1)
+			row.scrollTo({ left: pile.offsetLeft - (row.clientWidth - pile.offsetWidth) / 2, behavior });
+	};
+	useEffect(() => slideTo(stock.findIndex(({ slug }) => slug === "combobox"), "instant"), []);
 
 	// The pointer carries a light along the shelves.
 	useEffect(() => {
@@ -68,19 +78,32 @@ export function WandShop() {
 			goalY = Math.max(-0.1, Math.min(1.1, (event.clientY - box.top) / box.height));
 			frame ||= requestAnimationFrame(step);
 		};
-		const sight = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; });
+		// Without a pointer, the light stays with whoever is looking.
+		const touch = matchMedia("(pointer: coarse)").matches;
+		const listening = touch && !matchMedia("(max-width: 760px)").matches;
+		const read = () => {
+			if (!seen) return;
+			const box = element.getBoundingClientRect();
+			goalY = Math.max(0, Math.min(1, (innerHeight * 0.55 - box.top) / box.height));
+			frame ||= requestAnimationFrame(step);
+		};
+		const sight = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (listening) read(); });
 		sight.observe(element);
-		addEventListener("pointermove", move, { passive: true });
+		// On phones the light is painted in place.
+		if (listening) addEventListener("scroll", read, { passive: true });
+		else if (!touch) addEventListener("pointermove", move, { passive: true });
 		return () => {
 			cancelAnimationFrame(frame);
 			sight.disconnect();
 			removeEventListener("pointermove", move);
+			removeEventListener("scroll", read);
 		};
 	}, []);
 
 	const choose = (index: number) => {
 		setChosen(index);
 		wand.current?.choose(cutFor(stock[index].slug));
+		slideTo(index, still() ? "instant" : "smooth");
 	};
 	const another = () => {
 		const step = 1 + Math.floor(Math.random() * (stock.length - 1));
@@ -91,9 +114,9 @@ export function WandShop() {
 		const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
 		if (!by) return;
 		event.preventDefault();
-		const boxes = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button")].filter((box) => box.offsetParent);
-		const now = boxes.indexOf(document.activeElement as HTMLButtonElement);
-		boxes[(now + by + boxes.length) % boxes.length]?.focus();
+		const reachable = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button")].filter((box) => box.offsetParent);
+		const now = reachable.indexOf(document.activeElement as HTMLButtonElement);
+		reachable[(now + by + reachable.length) % reachable.length]?.focus();
 	};
 
 	let count = -1;
@@ -113,7 +136,7 @@ export function WandShop() {
 				<canvas ref={canvas} className={s.wand} data-drawn={drawn || undefined} aria-hidden="true" />
 			</div>
 			<div className={s.wall} ref={wall} role="group" aria-label="Boxes on the shelves" onKeyDown={walk}>
-				<div className={s.shelves}>
+				<div className={s.shelves} ref={shelves}>
 					{piles.map((pile, n) => (
 						<div className={s.pile} key={n}>
 							{pile.map((entry, i) => {
@@ -123,6 +146,7 @@ export function WandShop() {
 									<button
 										type="button"
 										key={entry.slug}
+										ref={(node) => { boxes.current[index] = node; }}
 										className={s.box}
 										aria-pressed={index === chosen}
 										tabIndex={index === chosen ? 0 : -1}

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { CatalogSearch } from "./docs/catalog-search";
 import { catalog } from "./docs/catalog";
 import { SpellworkChapterLink } from "./chapter-link";
+import { SiteMenu } from "./site-menu";
 import { SpellworkVeilProvider } from "@/registry/default/spellwork-veil/spellwork-veil";
 import "@/registry/default/spellwork-foundations/spellwork-foundations.css";
 import s from "./spellwork.module.css";
@@ -14,7 +15,7 @@ const nav = [
 	["Blocks", "/spellwork/blocks"],
 	["Charts", "/spellwork/charts"],
 	["Skills", "/spellwork/skills"],
-];
+] as const;
 
 export default function SpellworkShell({ children }: { children: ReactNode }) {
 	return (
@@ -98,6 +99,7 @@ export default function SpellworkShell({ children }: { children: ReactNode }) {
 								},
 							]}
 						/>
+						<SiteMenu links={nav} />
 					</div>
 				</header>
 				{children}

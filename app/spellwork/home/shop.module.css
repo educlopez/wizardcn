@@ -149,13 +149,28 @@
 .all { padding-block: 1.6rem 1rem; text-align: center; }
 
 @media (max-width: 1180px) { .shelves { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* The first and last pile of a row keep clear of the window's edge. */
+@media (min-width: 761px) { .shelves { padding-inline: 1.1rem; } .pile::after { inset-inline: -1.2rem; } }
+@media (pointer: coarse) { .box { height: 2.75rem; } }
+/* Phones: one long shelf that slides sideways, so the wand and the boxes share the window. */
 @media (max-width: 760px) {
-	.shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.counter { grid-template-columns: minmax(0, 1fr); padding-top: 13rem; min-height: 0; }
-	.wand { inset: 0 -1rem auto; width: calc(100% + 2rem); height: 14rem; transform: none; }
-	.pile { min-height: 13rem; }
-	.pile:nth-child(n + 9) { display: none; }
-	.box { height: 2.75rem; }
+	.counter { grid-template-columns: minmax(0, 1fr); padding-top: 10.5rem; min-height: 0; gap: 1.1rem; }
+	.wand { inset: -1.2rem -1rem auto; width: calc(100% + 2rem); height: 13rem; transform: none; }
+	.ticket > :last-child { min-height: 3.1em; }
+	.wall { margin-top: 0; padding: 2.4rem 0 1.4rem; mask-image: linear-gradient(#0000, #000 4rem, #000 calc(100% - 2rem), #0000); }
+	.wall::after { background: radial-gradient(ellipse 58% 75% at 50% 55%, #bfe2ff14, #0b0f1200 50%, #070a0dc9 100%); }
+	.shelves {
+		display: flex;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		padding: 1rem 26vw 0;
+	}
+	.shelves::-webkit-scrollbar { display: none; }
+	.pile { flex: 0 0 48vw; min-height: 17rem; scroll-snap-align: center; }
+	.pile:first-child::after { inset-inline-start: -26vw; }
+	.pile:last-child::after { inset-inline-end: -26vw; }
 }
 @media (forced-colors: active) {
 	.box { border: 1px solid ButtonText; }

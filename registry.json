@@ -29,11 +29,12 @@
     {
       "name": "owl-post",
       "title": "Owl Post",
-      "description": "A barn owl flies in and drops a wax-sealed letter you can open.",
+      "description": "The owl familiar flies in and drops a wax-sealed letter you can open.",
       "type": "registry:component",
       "registryDependencies": [
         "@wizardcn/tokens",
-        "@wizardcn/sealed-letter"
+        "@wizardcn/sealed-letter",
+        "@wizardcn/spellwork-familiar"
       ],
       "files": [
         {
@@ -45,11 +46,6 @@
           "path": "registry/default/owl-post/owl-courier.tsx",
           "type": "registry:component",
           "target": "@components/wizardcn/owl-post/owl-courier.tsx"
-        },
-        {
-          "path": "registry/default/owl-post/owl-shader.ts",
-          "type": "registry:component",
-          "target": "@components/wizardcn/owl-post/owl-shader.ts"
         },
         {
           "path": "registry/default/owl-post/owl-engine.ts",

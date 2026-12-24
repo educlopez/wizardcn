@@ -60,13 +60,13 @@ export function Preview({ slug, compact }: { slug: Slug; compact?: boolean }) {
 						</SpellworkButton>
 					</div>
 					<p role="status" className={s.status}>
-						{open ? "Plate revealed · Copper, blue glass and silver ink." : ""}
+						{open ? "Plate revealed · Parchment, brass and candlelight." : ""}
 					</p>
 					{open && (
 						<img
 							className={s.revealedPlate}
-							src="/spellwork/art/atlas.svg"
-							alt="Engraved floor plan with a trail of ink footprints"
+							src="/spellwork/art/atlas.webp"
+							alt="A folded floor plan on a desk, weighed down by a compass, dividers and a candle"
 						/>
 					)}
 				</div>
@@ -137,10 +137,9 @@ export function Preview({ slug, compact }: { slug: Slug; compact?: boolean }) {
 						className={s.lanternPlate}
 						style={{ "--lamp-level": light / 100 } as CSSProperties}
 					>
-						<img
-							src="/spellwork/art/lantern.svg"
-							alt="Brass lantern blueprint"
-						/>
+						<img src="/spellwork/art/lantern-unlit.webp" width="1600" height="900" alt="A brass lantern on a desk in front of old books" />
+						<img className={s.lampLight} src="/spellwork/art/lantern-lit.webp" width="1600" height="900" alt="" />
+						<span className={s.lampFlame} aria-hidden="true" />
 					</div>
 					<SpellworkSlider
 						label="Light intensity"

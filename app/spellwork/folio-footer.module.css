@@ -1,57 +1,129 @@
 .footer {
 	position: relative;
 	isolation: isolate;
+	display: grid;
+	grid-template-rows: 1fr auto;
+	padding-top: clamp(5rem, 11svh, 7rem);
 	overflow: clip;
 	color: #ffecd7;
 	background: #0e171f;
 }
-.index {
+/* The ink above thins out into the clouds. */
+.sky {
+	position: absolute;
+	z-index: -1;
+	inset: 0 0 auto;
+	width: 100%;
+	height: min(100%, 92svh);
+	opacity: 0;
+	transition: opacity 900ms ease;
+	mask-image: linear-gradient(#0000, #000 clamp(8rem, 26svh, 16rem) 72%, #0000);
+}
+.sky[data-drawn] { opacity: 1; }
+.closing { display: grid; min-height: clamp(26rem, 60svh, 38rem); justify-items: center; align-content: center; gap: 0.9rem; padding-inline: var(--folio-pad); text-align: center; }
+
+/* The seal itself is in the sky; this is the part you can press. */
+.ring {
+	position: relative;
 	display: grid;
-	grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-	gap: clamp(1.7rem, 7vw, 8rem);
-	padding: clamp(8rem, 14vw, 13rem) var(--folio-gutter) clamp(2.8rem, 6vw, 6rem);
+	place-items: center;
+	width: clamp(9rem, 23svh, 14rem);
+	aspect-ratio: 1;
+	margin-bottom: 1.4rem;
+	border-radius: 50%;
+	cursor: pointer;
 }
-.group h2 {
-	color: #f0c894;
-	font: 600 .68rem/1.35 ui-monospace, monospace;
-	letter-spacing: .13em;
-	text-transform: uppercase;
+.ring img { width: 58%; height: auto; }
+.ring[data-drawn] img { visibility: hidden; }
+.ring span {
+	position: absolute;
+	top: 100%;
+	display: inline-flex;
+	align-items: center;
+	min-height: 2rem;
+	padding-inline: 0.9rem;
+	white-space: nowrap;
+	font-size: 0.875rem;
+	color: #dce7ee;
+	text-shadow: 0 0 0.8rem #05080c, 0 0 0.3rem #05080c;
 }
-.note p {
+.ring:hover span { color: #ffd2a0; }
+.ring:focus-visible { outline: 2px solid #ffe0a8; outline-offset: 0.2rem; }
+.last {
 	margin: 0;
-	font-family: var(--wz-font-engraved);
-	font-size: clamp(1.9rem, 3.6vw, 4.7rem);
-	letter-spacing: -.02em;
-	line-height: 1.14;
+	font: 500 clamp(1.5rem, 2.6vw, 2.25rem) / 1.12 var(--wz-font-engraved);
+	letter-spacing: -0.02em;
+	color: #fbeed2;
+	text-shadow: 0 0 1.6rem #05080c;
 	text-wrap: balance;
 }
-.index nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.group { display: grid; align-content: start; gap: .55rem; line-height: 1.5; }
-.group h2 { margin: 0 0 .45rem; }
-.group a, .bottom a { color: #dce7ee; text-decoration-color: #7999aa; text-underline-offset: .24em; }
-.group a:hover, .bottom a:hover { color: #ffd2a0; text-decoration-color: currentColor; }
-.signature {
-	display: block;
-	width: min(29rem, calc(100% - var(--folio-pad) * 2));
-	margin: auto;
+.ways { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem 1.6rem; }
+.ways a:last-child { display: inline-flex; align-items: center; min-height: 44px; color: #f0d5ac; text-underline-offset: 0.3em; text-decoration-color: #c08c4c80; }
+.ways a:last-child:hover { color: #fff1d4; }
+
+.base {
+	display: grid;
+	gap: 1.5rem;
+	padding: 2rem var(--folio-gutter) max(1.4rem, env(safe-area-inset-bottom));
+	background: linear-gradient(#04070a00, #04070ad9 5rem);
 }
-.signature img { display: block; width: 100%; height: auto; }
-.signature:focus-visible { outline-offset: .35rem; }
-.bottom {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
+/* Signed at the foot, the way a letter is. */
+.maker { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.maker p { margin: 0; font: 500 1rem/1.2 var(--wz-font-engraved); color: #dce7ee; }
+.maker p a {
+	display: inline-block;
+	padding: 0 0.12em 0.02em 0.1em;
+	font: 400 1.85rem/1 Italianno, cursive;
+	color: #ffd9a0;
+	vertical-align: -0.1em;
+	text-decoration: none;
+	background: linear-gradient(90deg, #d79a55, #d79a5500) 0 92% / 100% 1px no-repeat;
+	transition: color 160ms ease, background-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.post {
+	display: inline-flex;
 	align-items: center;
-	gap: .5rem 1.25rem;
-	margin: clamp(1.5rem, 3.5vw, 4rem) var(--folio-gutter) 0;
-	padding: .85rem 0;
-	border-top: 1px solid #aa855459;
-	font-size: .79rem;
-	color: #c1cfd7;
+	gap: 0.6rem;
+	min-height: 2.1rem;
+	font-size: 0.875rem;
+	color: #f0d5ac;
+	text-decoration: none;
+	transition: color 160ms ease;
 }
-.bottom p { margin: 0; }
-.bottom a { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
-@media (max-width: 720px) {
-	.index { grid-template-columns: minmax(0,1fr); }
-	.index nav { grid-template-columns: repeat(auto-fit,minmax(6.7rem,1fr)); }
+
+.workshop { padding-top: 1.4rem; border-top: 1px solid #aa855459; }
+.workshop h2 { margin: 0 0 0.5rem; color: #f0c894; font: 600 0.875rem/1.35 var(--wz-font-engraved); }
+.workshop ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.4rem, 3vw, 3rem); margin: 0; padding: 0; list-style: none; }
+.workshop li a { position: relative; display: grid; align-content: start; gap: 0.1rem; height: 100%; padding-block: 0.5rem; color: #b9c7cf; text-decoration: none; text-wrap: pretty; }
+/* A candle held behind the name you point at. */
+.workshop li a::before { content: ""; position: absolute; z-index: -1; inset: -0.6rem -1.4rem; background: radial-gradient(closest-side, #e9973a38, #e9973a00); opacity: 0; transition: opacity 260ms ease; }
+.workshop strong { font: 600 1rem/1.35 var(--wz-font-engraved); color: #fbeed2; transition: color 160ms ease; }
+.workshop span { font-size: 0.8125rem; line-height: 1.45; }
+@media (hover: hover) {
+	.maker p a:hover { color: #fff1d4; background-size: 0 1px; }
+	.post:hover { color: #fff1d4; }
+	.workshop li a:hover::before { opacity: 1; }
+	.workshop li a:hover strong { color: #ffd2a0; }
 }
+.maker a:focus-visible, .workshop a:focus-visible { outline: 2px solid #ffe0a8; outline-offset: 0.2rem; }
+
+.base nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; padding-top: 0.8rem; border-top: 1px solid #aa855459; }
+.base nav a { display: inline-flex; align-items: center; min-height: 2.1rem; font-size: 0.875rem; color: #dce7ee; text-decoration: none; }
+.base nav a:hover { color: #ffd2a0; text-decoration: underline; text-underline-offset: 0.24em; }
+.small { margin: -0.9rem 0 0; font-size: 0.75rem; line-height: 1.5; color: #b3c1c9; }
+
+/* Through the seal: the words step aside, the dark covers the jump. */
+.closing > :not(.ring), .ring span, .base { transition: opacity 380ms ease; }
+.footer[data-leaving] :is(.closing > :not(.ring), .ring span, .base) { opacity: 0; }
+/* The flight takes the whole window, wherever the page was. */
+.footer[data-leaving] .sky { position: fixed; z-index: 50; height: 100lvh; mask-image: none; }
+.veil { position: fixed; z-index: 60; inset: 0; background: #04070a; opacity: 0; pointer-events: none; transition: opacity 700ms ease; }
+.footer[data-leaving="dark"] .veil { opacity: 1; transition: none; }
+
+@media (pointer: coarse) { .base nav a, .post { min-height: 44px; } }
+@media (max-width: 700px) { .workshop ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) {
+	.base nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.workshop ul { gap: 0 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sky, .veil { transition: none; } }

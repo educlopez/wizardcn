@@ -18,6 +18,49 @@ type Sculpture = {
   paint: string;
 };
 
+/* The owl on the wing: the same head and belly, with the side wings opened out.
+   Both wings come from one side of the mirror. Part 1.4 is coat that keeps its shape. */
+const FLIGHT = {
+  uniforms: `uniform vec4 uWing; // shoulder, wrist, sweep, bend
+uniform vec4 uTrunk; // pitch, yaw, roll, feet`,
+  shapes: `mat3 trunk;
+vec4 feather(vec3 q, int i) { // direction and length of each quill, from the body to the tip
+  float t = float(i) / 10., out1 = smoothstep(.36, 1., t);
+  vec2 base = vec2(mix(.02, .60, min(1., t * 1.75)) + out1 * .10, -.02); float a = mix(-1.72, -1.42, min(1., t * 2.2)) + out1 * mix(1.35, 1.62, uWing.y * .5 + .5);
+  return vec4(base, a, mix(.40, .62, smoothstep(.1, .75, t)));
+}
+vec3 inWing(vec3 p) {
+  vec3 q = vec3(abs(p.x), p.yz) - vec3(.33, -.36, -.06); float a = uWing.x; q.xy = mat2(cos(a), -sin(a), sin(a), cos(a)) * q.xy;
+  if (q.x > .46) { q.x -= .46; float b = uWing.y * smoothstep(0., .25, q.x); q.xy = mat2(cos(b), -sin(b), sin(b), cos(b)) * q.xy; q.x += .46; }
+  q.z -= uWing.z * q.x + uWing.w * dot(q.xy, q.xy) * .5; return q;
+}
+vec3 quill(vec3 q) { // distance, which quill, how far along it
+  vec3 best = vec3(9., 0., 0.);
+  for (int i = 0; i < 11; i++) {
+    vec4 f = feather(q, i); vec2 d = vec2(cos(f.z), sin(f.z)), r = q.xy - f.xy; float along = clamp(dot(r, d), 0., f.w), wide = .078 * (.55 + .45 * smoothstep(0., .22, along));
+    vec2 e = vec2(length(r - d * along) - wide, abs(q.z + .012 * float(i) - .02 * dot(r, vec2(-d.y, d.x)) / wide) - .013); float v = min(max(e.x, e.y), 0.) + length(max(e, 0.)) - .012;
+    if (v < best.x) best = vec3(v, float(i), along / f.w);
+  }
+  return best;
+}
+float covert(vec3 q) { float d = rc(q, vec3(-.06, -.02, .02), vec3(.46, .0, .02), .15, .115); d = smin(d, rc(q, vec3(.46, .0, .02), vec3(.80, -.03, .01), .115, .055), .05); return d; }
+`,
+  body: `p = trunk * (p + vec3(0., .5, 0.)) - vec3(0., .5, 0.); vec3 q = vec3(abs(p.x), p.yz);
+      float d = ell(p - vec3(0., -.55, 0.), vec3(.44, .42, .38)); vec2 near = u(d, 1.);
+      float tail = max(ell(p - vec3(0., -.95, -.16), vec3(.27, .30, .07)), -9.); near = U(near, u(tail, 1.4));
+      vec3 g = inWing(p); float off = length(g - vec3(.55, -.22, 0.)) - .98;
+      if (off < .12) near = U(near, U(u(covert(g), 1.4), u(quill(g).x * .82, 1.4))); else near = U(near, u(off, 1.4));
+      float r = uTrunk.w; vec3 ankle = vec3(.15, -.97 + r * .1, .16 - r * .1);
+      float leg = min(rc(q, vec3(.15, -.80, .08), ankle, .075, .042), min(rc(q, ankle, ankle + vec3(-.055, -.03 + r * .02, .13), .042, .03), rc(q, ankle, ankle + vec3(.065, -.03 + r * .02, .125), .042, .03)));
+      return U(near, u(leg, 4.));`,
+  paint: `if (!onHead) { p = trunk * (p + vec3(0., .5, 0.)) - vec3(0., .5, 0.);
+        if (part > 1.3) { vec3 g = inWing(p); vec3 k = quill(g); float cover = covert(g), edge = smoothstep(.0, .05, k.x - cover);
+          vec3 vane = mix(gold, slate, smoothstep(.35, .8, sin(k.z * 17. + k.y * 1.3) * .5 + .5) * .85); vane = mix(vane, cream, smoothstep(.80, .97, k.z) * .75); vane *= .82 + .18 * mod(k.y, 2.);
+          vec3 down = mix(gold, slate, smoothstep(.42, .7, n3(p * vec3(9., 15., 9.)))); down = mix(down, cream, smoothstep(.70, .78, n3(p * vec3(12., 15., 12.) + 4.)) * .7);
+          c = p.y < -.86 && abs(p.x) < .3 ? vane = mix(gold, slate, smoothstep(.3, .7, sin(p.y * 42.) * .5 + .5)) : mix(vane, down, edge); }
+        else c = mix(cream, slate, smoothstep(.62, .72, n3(p * vec3(13., 17., 13.))) * .8); }`,
+};
+
 const PAWS = `u(rc(vec3(abs(p.x), p.yz), vec3(.17, -.80, .10), vec3(.20, -.90, .27), .115, .10), 1.)`;
 
 export const SCULPTURES: Record<FamiliarKind, Sculpture> = {
@@ -92,7 +135,8 @@ export const SCULPTURES: Record<FamiliarKind, Sculpture> = {
   },
 };
 
-export function fragment(kind: FamiliarKind) {
+/** Only the owl can fly: it carries the letters. */
+export function fragment(kind: FamiliarKind, flying = false) {
   const { eye, iris, slit, coat, head, body, paint } = SCULPTURES[kind];
   const scaled = kind === "serpent", wet = kind === "frog" || scaled;
   return `#version 300 es
@@ -101,6 +145,7 @@ uniform vec2 uSize; uniform vec4 uHead; // yaw, pitch, roll, lift
 uniform vec4 uEyes; // look x, look y, upper lid, lower lid
 uniform vec3 uRest; // squash, breath, glass
 uniform float uTongue; out vec4 o;
+${flying ? FLIGHT.uniforms : ""}
 const vec3 KEY = vec3(-.55, .56, .62); const vec4 EYE = ${eye};
 float hash(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + 1.), f.x), f.y), f.z); }
@@ -116,7 +161,7 @@ mat3 turn;
 const float SCALE = .80;
 vec3 toHead(vec3 p) { return (p - vec3(0., .20 + uHead.w, .06)) * turn / SCALE; }
 vec2 head(vec3 h) { vec3 m = vec3(abs(h.x), h.yz); ${head} }
-vec2 body(vec3 p) { ${body} }
+${flying ? FLIGHT.shapes : ""}vec2 body(vec3 p) { ${flying ? FLIGHT.body : body} }
 float comb(vec3 q) {
   ${scaled
     ? `vec2 g = vec2(atan(q.x, q.z) * 11., q.y * 26.); g.x += step(.5, fract(g.y * .5)) * .5; vec2 f = fract(g) - .5; return smoothstep(.55, .1, length(f * vec2(1., .8))) - .5;`
@@ -129,7 +174,7 @@ vec2 scene(vec3 p, bool fine) {
   vec3 h = toHead(p), b = p; b.xz /= 1. + uRest.y * .03;
   vec2 a = head(h); a.x *= SCALE; vec2 c = body(b); onHead = a.x < c.x;
   vec2 d = onHead ? a : c;
-  if (fine && uRest.z < .5 && (d.y < 1.5 || (d.y > 5.5 && d.y < 6.5)) && d.x < .12) d.x -= d.y > 5.5 ? strands(h) * .12 : comb(onHead ? h : b) * ${coat[0].toFixed(3)} * (onHead ? 1. - .8 * smoothstep(.12, .0, length(vec3(abs(h.x), h.yz) - EYE.xyz) - EYE.w) : 1.);
+  if (fine && uRest.z < .5 && (d.y < 1.5 || (d.y > 5.5 && d.y < 6.5)) && d.x < .12) d.x -= d.y > 5.5 ? strands(h) * .12 : comb(onHead ? h : b) * ${coat[0].toFixed(3)} * (d.y > 1.3 && d.y < 1.5 ? .3 : 1.) * (onHead ? 1. - .8 * smoothstep(.12, .0, length(vec3(abs(h.x), h.yz) - EYE.xyz) - EYE.w) : 1.);
   vec3 e = vec3(abs(h.x), h.yz) - EYE.xyz; float eye = (length(e) - EYE.w) * SCALE;
   if (eye < d.x) { d = vec2(eye, 2.); onHead = true; }
   return d;
@@ -139,17 +184,17 @@ vec3 room(vec3 r) {
   return vec3(1.6, 1.9, 2.1) * pane + vec3(1.5, .75, .28) * exp(-dot(r.xy - vec2(.62, .10), r.xy - vec2(.62, .10)) * 45.);
 }
 void main() {
-  vec2 uv = (gl_FragCoord.xy * 2. - uSize) / uSize.y * 1.06; turn = spin(vec3(uHead.y, uHead.x, uHead.z));
+  vec2 uv = (gl_FragCoord.xy * 2. - uSize) / uSize.y * 1.06; turn = spin(vec3(uHead.y, uHead.x, uHead.z));${flying ? " trunk = transpose(spin(uTrunk.xyz)); uv *= 1.22; uv.y += .02;" : ""}
   vec3 ro = vec3(uv, 2.2), p = ro; float t = 0., near = 9.; vec2 d = vec2(1.); bool hit = false; float px = 2.4 / uSize.y;
   for (int i = 0; i < 72; i++) { p = ro - vec3(0., 0., t); d = scene(p, true); near = min(near, d.x); if (d.x < .0022) { hit = true; break; } t += d.x * .78; if (t > 3.6) break; }
-  float ground = exp(-pow(length((uv - vec2(.05, -.955)) / vec2(.62, .075)), 2.) * 1.6) * .55;
+  float ground = ${flying ? "0. * " : ""}exp(-pow(length((uv - vec2(.05, -.955)) / vec2(.62, .075)), 2.) * 1.6) * .55;
   if (!hit) { o = vec4(0., 0., 0., ground); return; }
   bool top = onHead; float part = d.y; vec2 e = vec2(1., -1.) * .0045;
   vec3 n = normalize(e.xyy * scene(p + e.xyy, true).x + e.yyx * scene(p + e.yyx, true).x + e.yxy * scene(p + e.yxy, true).x + e.xxx * scene(p + e.xxx, true).x);
   float open = clamp(scene(p + n * .16, false).x / .16, 0., 1.); open = mix(.34, 1., open);
   onHead = top; vec3 b = p; b.y = (b.y + .95) / (1. - uRest.x) - .95; vec3 h = toHead(b), m = vec3(abs(h.x), h.yz), q = onHead ? h : b, c = vec3(.5); p = b;
   vec3 r = reflect(vec3(0., 0., -1.), n); float gloss = ${wet ? ".55" : ".05"}, key = max(0., dot(n, normalize(KEY)) * .74 + .26), candle = max(0., dot(n, normalize(vec3(.85, -.05, .35))));
-  { ${paint} }
+  { ${paint} ${flying ? FLIGHT.paint : ""} }
   if (uRest.z > .5) c = mix(c, vec3(dot(c, vec3(.33))), -.35);
   float shade = part > 5.5 ? strands(h) : comb(q);
   if (part > 6.5) c = vec3(.80, .78, .76);

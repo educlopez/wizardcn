@@ -257,18 +257,29 @@
 	isolation: isolate;
 }
 .lanternPlate img {
-	aspect-ratio: 16 / 7;
+	aspect-ratio: 16 / 9;
 	object-fit: cover;
 }
-.lanternPlate::after {
-	content: "";
+/* The same room twice: by moonlight, and with the candle lit. The slider mixes them. */
+.lanternPlate .lampLight {
 	position: absolute;
 	inset: 0;
-	pointer-events: none;
-	background: radial-gradient(ellipse at 50% 53%, #ffd486a0 0, transparent 58%);
-	mix-blend-mode: screen;
 	opacity: var(--lamp-level, 0.42);
 }
+.lampFlame {
+	position: absolute;
+	left: 48.5%;
+	top: 48.889%;
+	width: 3%;
+	aspect-ratio: 48 / 130;
+	background: url("/spellwork/art/lantern-flame.webp") 0 0 / 1600% 100%;
+	opacity: min(1, calc(var(--lamp-level, 0.42) * 3));
+	transform: scaleY(calc(0.72 + var(--lamp-level, 0.42) * 0.28));
+	transform-origin: 50% 92%;
+	animation: lamp-flame 1.6s steps(16, jump-none) infinite;
+}
+@keyframes lamp-flame { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .lampFlame { animation: none; } }
 .skeletonCard {
 	min-height: 12.5rem;
 	display: grid;

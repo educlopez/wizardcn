@@ -71,7 +71,7 @@ function Plate({
 }) {
 	return (
 		<figure>
-			<img src={art + file + ".svg"} alt={alt} />
+			<img src={art + file + ".webp"} alt={alt} />
 			<figcaption>{title}</figcaption>
 		</figure>
 	);
@@ -93,9 +93,9 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 				<div className={s.specimen}>
 					<SpellworkAttachment
 						name="Observatory elevation"
-						detail="SVG illustration"
-						href={art + "observatory.svg"}
-						image={art + "observatory.svg"}
+						detail="WebP image"
+						href={art + "observatory.webp"}
+						image={art + "observatory.webp"}
 					/>
 					<SpellworkAttachment
 						name="Survey notes"
@@ -161,7 +161,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 								content: (
 									<Plate
 										file="observatory"
-										alt="Nighttime observatory above a wooded ridge"
+										alt="A stone observatory with a brass dome and lit windows under a full moon"
 										title="Plate I · Observatory"
 									/>
 								),
@@ -171,7 +171,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 								content: (
 									<Plate
 										file="atlas"
-										alt="Vellum floor plan with an ink trail between rooms"
+										alt="A folded floor plan on a desk, weighed down by a compass, dividers and a candle"
 										title="Plate II · Passage chart"
 									/>
 								),
@@ -181,7 +181,7 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 								content: (
 									<Plate
 										file="lantern"
-										alt="An illuminated brass lantern with drafting marks"
+										alt="A lit brass lantern on a desk in front of old books"
 										title="Plate III · Survey lantern"
 									/>
 								),
@@ -296,12 +296,12 @@ export function PreviewFinal({ slug }: { slug: Slug }) {
 			demo = (
 				<SpellworkHoverCard
 					label="Preview the observatory plate"
-					href={art + "observatory.svg"}
+					href={art + "observatory.webp"}
 				>
-					<img className={s.hoverPlate} src={art + "observatory.svg"} alt="" />
+					<img className={s.hoverPlate} src={art + "observatory.webp"} alt="" />
 					<strong>Observatory elevation</strong>
 					<p>
-						An ink study of the north tower. Open the full illustration from the
+						The north tower and its brass dome by moonlight. Open the full illustration from the
 						link.
 					</p>
 				</SpellworkHoverCard>
