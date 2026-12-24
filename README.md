@@ -84,12 +84,14 @@ npx shadcn@latest registry add "@wizardcn=https://wizardcn.educalvolopez.com/r/{
 npx shadcn@latest add @wizardcn/sealed-letter
 ```
 
-## Skills for coding agents
+## For coding agents
 
 ```sh
 npx skills add wizardcn.educalvolopez.com
 npx skills update
 ```
+
+Without skills, point your agent at [llms.txt](https://wizardcn.educalvolopez.com/llms.txt), or at [llms-full.txt](https://wizardcn.educalvolopez.com/llms-full.txt) for every command, example and prop in one file. Add `.md` to any component page to read it as Markdown.
 
 ## Development
 

@@ -6,6 +6,7 @@ import registry from "@/registry.json";
 import { SpellworkAccordion } from "@/registry/default/spellwork-accordion/spellwork-accordion";
 import { SpellworkBreadcrumb } from "@/registry/default/spellwork-breadcrumb/spellwork-breadcrumb";
 import { SpellworkCodeBlock } from "@/registry/default/spellwork-code-block/spellwork-code-block";
+import { markdownPath } from "../../../agents";
 import { addCommand } from "../../../install";
 import { absolute, page, StructuredData } from "../../../seo";
 import { siteOrigin } from "../../../site";
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props) {
 		title: `${entry.title} for React and shadcn/ui`,
 		description: `${entry.description} Free React component, installed with the shadcn CLI.`,
 		image: `/social/components/${slug}.jpg`,
+		markdown: markdownPath(slug),
 	});
 }
 
@@ -118,6 +120,7 @@ export default async function SpellworkComponent({ params }: Props) {
 				<div className={s.elsewhere}>
 					<a href={`https://github.com/educlopez/wizardcn/blob/main/${item.source}`}>View on GitHub</a>
 					<a href={`/r/${item.name}.json`}>Registry JSON</a>
+						<a href={markdownPath(item.slug)}>Markdown for agents</a>
 				</div>
 				<Spellbook number={index + 1} />
 			</aside>
