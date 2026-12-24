@@ -1,6 +1,6 @@
 # Semantic tokens
 
-Import `spellwork-foundations.css` and add `sw-foundation` to the styled section or application. The [live Foundations page](../../app/spellwork/docs/system/page.tsx) shows the utilities. Standalone registry components carry core defaults; do not manually copy those defaults into a consumer.
+Import `spellwork-foundations.css` and add `sw-foundation` to the styled section or application. The [live Foundations page](../../app/(site)/docs/foundations/page.tsx) shows the utilities. Standalone registry components carry core defaults; do not manually copy those defaults into a consumer.
 
 ## Surface and text roles
 
@@ -50,7 +50,7 @@ These are public override names, read by [the core material aliases](../../publi
 | `--sw-menu-active-text` | `#ffe7c0` | Highlighted option text. |
 | `--sw-menu-active-border` | `#7a909d` | Highlighted or open menu edge. |
 
-Use the [Foundations plate](../../app/spellwork/docs/system/system.module.css) as the example: it reads `var(--sw-surface)`, `var(--sw-border)` and `var(--sw-paper)`. Do not paste the values above into a new selector. New gradients for particles, the ink trace and the date picker’s wash belong beside the effect, not in this role list.
+Use the [Foundations plate](../../app/(site)/docs/foundations/system.module.css) as the example: it reads `var(--sw-surface)`, `var(--sw-border)` and `var(--sw-paper)`. Do not paste the values above into a new selector. New gradients for particles, the ink trace and the date picker’s wash belong beside the effect, not in this role list.
 
 ## Size, space and typography
 
@@ -58,4 +58,4 @@ Use the [Foundations plate](../../app/spellwork/docs/system/system.module.css) a
 - Use `--sw-space-1`, `-2`, `-3`, `-4`, `-6`, `-8`: respectively 4, 8, 12, 16, 24 and 32 px at the default root size.
 - Use `--sw-font-display` (Georgia stack) for headings, `--sw-font-body` (system sans) for controls and prose, and `--sw-font-code` (platform monospace) for commands or key labels. Do not substitute the landing-only font.
 - `sw-text` styles body (1rem) by default. It also exposes `caption` (.8125rem), fluid `lead`, `title`, and `display`. Use `--sw-line-prose` (1.55) and `--sw-line-heading` (1.13). Use `sw-measure` for prose width and tabular digits for quantities that change.
-- See the [live size and type examples](../../app/spellwork/docs/system/page.tsx); wrapper CSS, not HTML heading level, sets the visual scale.
+- See the [live size and type examples](../../app/(site)/docs/foundations/page.tsx); wrapper CSS, not HTML heading level, sets the visual scale.

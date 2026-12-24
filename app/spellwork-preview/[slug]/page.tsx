@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { blocks } from "../../spellwork/blocks/catalog";
-import { BlockStudy } from "../../spellwork/blocks/studies";
+import { blocks } from "../../(site)/blocks/catalog";
+import { BlockStudy } from "../../(site)/blocks/studies";
 import "@/registry/default/spellwork-foundations/spellwork-foundations.css";
 import s from "./preview.module.css";
 

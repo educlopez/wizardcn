@@ -15,9 +15,9 @@ Destination?
 
 ```tsx
 // Correct: used in folio-gallery.tsx.
-<SpellworkButton as={Link} href="/spellwork/docs">Explore components</SpellworkButton>
+<SpellworkButton as={Link} href="/docs">Explore components</SpellworkButton>
 // Incorrect: loses native link semantics and invents a variant.
-<SpellworkButton variant="primary" onClick={() => router.push("/spellwork/docs")}>Explore components</SpellworkButton>
+<SpellworkButton variant="primary" onClick={() => router.push("/docs")}>Explore components</SpellworkButton>
 ```
 
 Default HTML type is `button`; specify `type="submit"` only when the form handles the submission. Reserve one full-intensity action per view; repeated sparks dilute feedback.

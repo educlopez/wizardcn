@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { skills } from "../../../spellwork/skills/names";
+import { skills } from "../../../(site)/skills/names";
 
 export const dynamic = "force-static";
 
@@ -16,7 +16,7 @@ export async function GET() {
 				name: id,
 				type: "skill-md",
 				description: description.trim().replace(/\s+/g, " "),
-				url: `/spellwork/skills/${id}`,
+				url: `/skills/${id}`,
 				digest: `sha256:${createHash("sha256").update(body).digest("hex")}`,
 			};
 		}),

@@ -1,8 +1,11 @@
 export const site = {
   name: "Wizardcn",
-  title: "Wizardcn — UI components, under a spell",
+  title: "Wizardcn: magical React components for shadcn/ui",
   description:
-    "Installable React components for real products, with a little magic. Try Sealed Letter, an invitation sealed in wax.",
+    "76 free React components from a school of magic, built on shadcn/ui: a letter with a wax seal, a map that unfolds and potions instead of progress bars.",
+  image: "/social/og-image.png",
+  imageAlt:
+    "Wizardcn: UI components, under a spell. A letter sealed in burgundy wax on a desk at night, under the shadow of an owl.",
 };
 
 const configuredOrigin =
