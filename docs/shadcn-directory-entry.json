@@ -1,7 +1,0 @@
-{
-  "name": "@wizardcn",
-  "homepage": "https://wizardcn.educalvolopez.com",
-  "url": "https://wizardcn.educalvolopez.com/r/{name}.json",
-  "description": "React components made of wax, ink, brass and glass: a sealed letter, a map that unfolds, potions that pour, seven familiars that act out agent states, and the everyday controls to match.",
-  "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><path fill='var(--foreground)' fill-rule='evenodd' d='M98 3c23-2 31 9 49 16 20 7 37 11 43 31 5 18-5 29-3 48 2 20 10 32 0 51-10 17-28 14-44 26-14 10-25 25-45 24-20-1-27-15-44-23-18-8-36-9-44-27-9-19 4-31 3-50C12 81 1 68 9 50c8-18 28-17 43-26C68 14 77 5 98 3Zm2 27a71 71 0 1 0 0 142 71 71 0 0 0 0-142Z'/><path fill='none' stroke='var(--foreground)' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' d='m53 74 24 64 23-49 23 49 24-64'/><path fill='var(--foreground)' d='M100 39q2 16 16 18-14 2-16 18-2-16-16-18 14-2 16-18Z'/></svg>"
-}
