@@ -2,7 +2,7 @@
 name: spellwork-design-system
 description: >-
   Build screens with Wizardcn, a shadcn registry of components made of wax, ink, brass and glass. Use when installing a Wizardcn component, block or chart, or when deciding which control, material or motion a screen needs.
-version: "0.3.0"
+version: "0.3.1"
 metadata:
   category: Design systems
   summary: Compose Wizardcn screens from installed components and six materials.
@@ -12,7 +12,7 @@ metadata:
 Use this workflow for screens built with Wizardcn. It does not restyle your shadcn theme, and it does not invent product actions.
 
 1. Find the mechanic in the request or the product spec. Look for a component, block or chart that already does that job in the catalog at `https://wizardcn.educalvolopez.com/docs`. Ask when a product rule has no source.
-2. Install only what you need with `npx shadcn@latest add "https://wizardcn.educalvolopez.com/r/<item>.json"`. Files land in `components/wizardcn/`, except Sealed Letter, which lands in `components/sealed-letter/`. Read the new files before importing them.
+2. Install only what you need with `npx shadcn@latest add @wizardcn/<item>`. Files land in `components/wizardcn/`, except Sealed Letter, which lands in `components/sealed-letter/`. Read the new files before importing them.
 3. Choose the material by what the part does:
    - **Well**, dark with a brass lip: you write or choose here.
    - **Plate**, enamel set in brass: you press it. A held plate stays down and lit.

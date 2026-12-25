@@ -12,7 +12,7 @@ Built on [shadcn/ui](https://ui.shadcn.com). Installed one at a time, and yours 
 </div>
 
 ```sh
-npx shadcn@latest add https://wizardcn.educalvolopez.com/r/sealed-letter.json
+npx shadcn@latest add @wizardcn/sealed-letter
 ```
 
 ## The pieces you came for
@@ -68,20 +68,13 @@ It suits invitations, portfolios, events, games and 404 pages. It may be too muc
 In a React and TypeScript project set up for shadcn:
 
 ```sh
-npx shadcn@latest add https://wizardcn.educalvolopez.com/r/potion-meter.json
+npx shadcn@latest add @wizardcn/potion-meter
 ```
 
 ```tsx
 import { PotionMeter } from "@/components/wizardcn/potion-meter/potion-meter";
 
 <PotionMeter label="Storage used" value={64} tone="moonwater" />;
-```
-
-Or register the short name once per project:
-
-```sh
-npx shadcn@latest registry add "@wizardcn=https://wizardcn.educalvolopez.com/r/{name}.json"
-npx shadcn@latest add @wizardcn/sealed-letter
 ```
 
 ## For coding agents

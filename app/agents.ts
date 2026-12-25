@@ -23,8 +23,7 @@ export const setup = [
 		"- Components keep your shadcn theme. Their own variables start with `--wz-` and `--sw-`.",
 		"- Read the copied files before you change them, and run the project's type check afterwards.",
 	].join("\n"),
-	"To use short names, register them once per project:",
-	block("sh", `npx shadcn@latest registry add "@wizardcn=${siteOrigin}/r/{name}.json"\nnpx shadcn@latest add @wizardcn/sealed-letter`),
+	`\`@wizardcn\` is in the shadcn registry directory, so the short name works without configuration. If an older project does not find it, use the full address: \`${siteOrigin}/r/<item>.json\`.`,
 ].join("\n\n");
 
 /** The types a component declares and the props each exported component takes, read from its source. */
