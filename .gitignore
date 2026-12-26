@@ -16,3 +16,6 @@
 
 # Working notes
 /landing/
+
+# Temporary registry consumer regression fixture
+/.owl-post-consumer-*/
