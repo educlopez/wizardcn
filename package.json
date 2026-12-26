@@ -15,7 +15,8 @@
     "build": "pnpm registry:build && next build",
     "start": "next start",
     "registry:build": "node scripts/build-spellwork-core.mjs && shadcn build && node scripts/sync-registry-origin.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:owl-post": "pnpm registry:build && node scripts/check-owl-post-consumer.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "5.3.1",

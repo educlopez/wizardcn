@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentPropsWithRef } from "react";
 import "../tokens/tokens.css";
 import styles from "./owl-post.module.css";
@@ -12,6 +14,7 @@ export type OwlPostProps = ComponentPropsWithRef<"div"> & {
   animateDelivery?: boolean;
   openLabel?: string;
   sound?: boolean;
+  /** Called when the seal opens. In Next.js, pass this and other function props from a Client Component. */
   onLetterOpen?: () => void;
 };
 

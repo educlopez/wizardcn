@@ -105,6 +105,8 @@ pnpm dev
 
 To add a component, declare it in `registry.json`, add its usage to `app/(site)/docs/catalog.ts` and its preview to `app/(site)/docs/preview.tsx`, then run `node scripts/document-spellwork-catalog.mjs`. `pnpm registry:build` writes the registry to `public/r/`.
 
+Run `pnpm test:owl-post` to build the registry and prerender its Owl Post example in a temporary Next.js App Router consumer, including a client caller with a callback.
+
 Found a bug or want a new piece? [Open an issue](https://github.com/educlopez/wizardcn/issues). Read [DESIGN.md](DESIGN.md) before designing something new. Set `SITE_URL` to the public address when you deploy it (see `.env.example`).
 
 ## License
