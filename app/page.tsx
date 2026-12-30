@@ -1,5 +1,6 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { StructuredData } from "./seo";
+import { getProjects } from "./projects";
 import { site, siteOrigin } from "./site";
 import { FolioAtmosphere } from "./(site)/folio-atmosphere";
 import { InkEdges } from "./(site)/ink-edge";
@@ -23,7 +24,8 @@ export async function generateMetadata(_: unknown, parent: ResolvingMetadata): P
 	};
 }
 
-export default function WizardcnHome() {
+export default async function WizardcnHome() {
+	const projects = await getProjects();
 	return (
 		<SpellworkShell>
 			<StructuredData
@@ -61,7 +63,7 @@ export default function WizardcnHome() {
 					</section>
 					<Cabinet />
 					<WandShop />
-					<FolioFooter />
+					<FolioFooter projects={projects} />
 				</FolioMotionProvider>
 			</main>
 		</SpellworkShell>
