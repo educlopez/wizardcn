@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/" },
-      { userAgent: ["Googlebot", "Bingbot"], allow: "/", disallow: ["/r/", "/*.md$"] },
+      { userAgent: ["Googlebot", "Bingbot"], allow: "/", disallow: ["/r/", "/*.md$", "/*.md?"] },
     ],
     sitemap: absolute("/sitemap.xml"),
   };
