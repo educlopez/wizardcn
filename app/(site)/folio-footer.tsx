@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import "@fontsource/italianno/latin-400.css";
 import { SpellworkButton } from "@/registry/default/spellwork-button/spellwork-button";
+import type { Project } from "../projects";
 import { portraitCredits } from "./portraits";
 import { play } from "./sound/sound";
 import { still } from "./scrub";
@@ -16,21 +17,8 @@ const links = [
 	["Foundations", "/docs/foundations"], ["Compared with shadcn/ui", "/docs/coverage"], ["Source code", source], ["Photo credits", portraitCredits],
 ] as const;
 
-/** Other work by the same author. */
-const workshop = [
-	{ name: "Orbis", note: "Run several coding agents at once, straight from Linear", url: "https://orbis.educalvolopez.com" },
-	{ name: "SmoothUI", note: "Animated React components for shadcn/ui", url: "https://smoothui.dev" },
-	{ name: "The Gridcn", note: "A Tron UI kit for React on shadcn/ui", url: "https://thegridcn.com" },
-	{ name: "UI Craft", note: "Design taste for coding agents, as a skill you can fail a build on", url: "https://ui-craft.smoothui.dev" },
-	{ name: "Mallard", note: "One CLI that keeps skills and subagents in sync across agents", url: "https://mallard.educalvolopez.com" },
-	{ name: "Codevator", note: "Background music while your agent codes, silence when it\u2019s done", url: "https://codevator.dev" },
-	{ name: "Telltale", note: "Every routine and background job on your Mac, explained", url: "https://telltale.educalvolopez.com" },
-	{ name: "Wingtics", note: "One dashboard for any analytics tool", url: "https://wingtics.com" },
-	{ name: "Sparkbites", note: "A curated directory of web design inspiration", url: "https://sparkbites.dev" },
-] as const;
-
 /** The page ends in the storm it began with. The seal hangs there, and flying through it leads back to the top. */
-export function FolioFooter() {
+export function FolioFooter({ projects }: { projects: Project[] }) {
 	const footer = useRef<HTMLElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const ring = useRef<HTMLButtonElement>(null);
@@ -113,7 +101,7 @@ export function FolioFooter() {
 				<section className={s.workshop} aria-labelledby="footer-workshop">
 					<h2 id="footer-workshop">More from the same workshop</h2>
 					<ul>
-						{workshop.map((project) => (
+						{projects.map((project) => (
 							<li key={project.name}>
 								<a href={project.url}>
 									<strong>{project.name}</strong>
